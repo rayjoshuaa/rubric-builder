@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rubric Builder — a general rubric maker for teachers</title>
+<style>
+  :root{
+    --burgundy:#7b1e2b;
+    --burgundy-dark:#5e1621;
+    --gold:#c9a227;
+    --ink:#22242a;
+    --muted:#6b7280;
+    --line:#e3e0d8;
+    --paper:#ffffff;
+    --bg:#f6f3ec;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Georgia,'Times New Roman',serif;
+    background:var(--bg);
+    color:var(--ink);
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
+  header.app{
+    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+    border-bottom:3px solid var(--burgundy);padding-bottom:12px;margin-bottom:20px;
+  }
+  header.app h1{margin:0;font-size:30px;color:var(--burgundy);letter-spacing:.3px}
+  header.app p{margin:0;color:var(--muted);font-size:15px}
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:10px;
+    padding:20px;margin-bottom:20px;
+    box-shadow:0 1px 3px rgba(0,0,0,.05);
+  }
+  .fields{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
+  .fields .full{grid-column:1 / -1}
+  label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+  input[type="text"],input[type="number"],textarea{
+    width:100%;border:1px solid var(--line);border-radius:6px;
+    padding:8px 10px;font:inherit;font-size:15px;background:#fff;color:var(--ink);
+  }
+  input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:0;border-color:var(--gold)}
+  textarea{resize:vertical;min-height:64px;font-size:14px;line-height:1.45}
+  table{width:100%;border-collapse:collapse}
+  th,td{border:1px solid var(--line);vertical-align:top;padding:8px}
+  thead th{background:var(--burgundy);color:#fff}
+  thead th input{
+    background:transparent;border:none;color:#fff;text-align:center;
+    font-weight:bold;font-size:15px;padding:2px;
+  }
+  thead th input:focus{outline:2px solid var(--gold)}
+  thead th .pts{display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;color:#f3d27a;margin-top:3px}
+  thead th .pts input{width:46px;text-align:center;background:#fff;color:var(--ink);border-radius:4px;font-size:13px}
+  tbody th{background:#faf7f0;text-align:left;width:170px}
+  tbody th input{font-weight:bold}
+  td textarea{min-height:74px;border:none;padding:2px}
+  td textarea:focus{outline:2px solid var(--gold)}
+  .total{
+    display:flex;justify-content:flex-end;align-items:center;gap:12px;
+    font-size:18px;margin-top:14px;
+  }
+  .total strong{
+    background:var(--burgundy);color:#fff;border-radius:8px;
+    padding:8px 16px;font-size:20px;
+  }
+  .hint{color:var(--muted);font-size:13px;margin-top:10px}
+  footer.app{color:var(--muted);font-size:13px;text-align:center;margin-top:8px}
+  @media (max-width:760px){
+    .fields{grid-template-columns:1fr}
+    tbody th{width:110px}
+    header.app h1{font-size:24px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app">
+    <h1>Rubric Builder</h1>
+    <p>A general rubric maker for teachers. Type into any box, the total updates itself.</p>
+  </header>
+
+  <section class="card">
+    <div class="fields">
+      <div class="full">
+        <label for="rubricTitle">Rubric title</label>
+        <input type="text" id="rubricTitle" value="Assessment Rubric">
+      </div>
+      <div>
+        <label for="subjectField">Subject</label>
+        <input type="text" id="subjectField" placeholder="e.g. English">
+      </div>
+      <div>
+        <label for="classField">Class</label>
+        <input type="text" id="classField" placeholder="e.g. Year 5">
+      </div>
+      <div>
+        <label for="teacherField">Teacher</label>
+        <input type="text" id="teacherField" placeholder="Teacher name">
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <table id="rubricTable" aria-label="Rubric grid">
+      <thead>
+        <tr>
+          <th>Criterion</th>
+          <th>
+            <input type="text" class="level-name" value="Excellent">
+            <span class="pts"><input type="number" class="level-points" value="4" min="0"> pts</span>
+          </th>
+          <th>
+            <input type="text" class="level-name" value="Good">
+            <span class="pts"><input type="number" class="level-points" value="3" min="0"> pts</span>
+          </th>
+          <th>
+            <input type="text" class="level-name" value="Fair">
+            <span class="pts"><input type="number" class="level-points" value="2" min="0"> pts</span>
+          </th>
+          <th>
+            <input type="text" class="level-name" value="Needs Improvement">
+            <span class="pts"><input type="number" class="level-points" value="1" min="0"> pts</span>
+          </th>
+        </tr>
+      </thead>
+      <tbody id="rubricBody">
+        <tr>
+          <th><input type="text" class="criterion-name" value="Criterion 1"></th>
+          <td><textarea placeholder="Describe this level"></textarea></td>
+          <td><textarea placeholder="Describe this level"></textarea></td>
+          <td><textarea placeholder="Describe this level"></textarea></td>
+          <td><textarea placeholder="Describe this level"></textarea></td>
+        </tr>
+        <tr>
+          <th><input type="text" class="criterion-name" value="Criterion 2"></th>
+          <td><textarea placeholder="Describe this level"></textarea></td>
+          <td><textarea placeholder="Describe this level"></textarea></td>
+          <td><textarea placeholder="Describe this level"></textarea></td>
+          <td><textarea placeholder="Describe this level"></textarea></td>
+        </tr>
+        <tr>
+          <th><input type="text" class="criterion-name" value="Criterion 3"></th>
+          <td><textarea placeholder="Describe this level"></textarea></td>
+          <td><textarea placeholder="Describe this level"></textarea></td>
+          <td><textarea placeholder="Describe this level"></textarea></td>
+          <td><textarea placeholder="Describe this level"></textarea></td>
+        </tr>
+        <tr>
+          <th><input type="text" class="criterion-name" value="Criterion 4"></th>
+          <td><textarea placeholder="Describe this level"></textarea></td>
+          <td><textarea placeholder="Describe this level"></textarea></td>
+          <td><textarea placeholder="Describe this level"></textarea></td>
+          <td><textarea placeholder="Describe this level"></textarea></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="total">
+      <span>Maximum score</span>
+      <strong><span id="maxScore">16</span> points</strong>
+    </div>
+    <p class="hint">The maximum score is the number of criteria times the highest level points. Change any points box and it updates right away.</p>
+  </section>
+
+  <footer class="app">Rubric Builder — made by Ray Joshua and Rica Mae Supa, for teachers everywhere.</footer>
+
+</div>
+
+<script>
+  function recalc(){
+    var points = Array.prototype.map.call(
+      document.querySelectorAll('.level-points'),
+      function(el){ return parseFloat(el.value) || 0; }
+    );
+    var highest = points.length ? Math.max.apply(null, points) : 0;
+    var criteria = document.querySelectorAll('#rubricBody tr').length;
+    document.getElementById('maxScore').textContent = highest * criteria;
+  }
+  document.querySelectorAll('.level-points').forEach(function(el){
+    el.addEventListener('input', recalc);
+  });
+  recalc();
+</script>
+</body>
+</html>
