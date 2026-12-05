@@ -10,7 +10,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 ## Current task
 - **Task:** 1 of 48 — v1 grid + totals
 - **Branch:** `pair/01-v1-grid`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** index.html with the rubric grid — title, subject, class and teacher fields; 4 criteria rows; 4 level columns (Excellent 4, Good 3, Fair 2, Needs Improvement 1) with editable names and points; every description box editable; maximum score adds itself up.
 - **Rica's part (to do):**
   1. In index.html, replace the placeholder criterion names (Criterion 1 to 4) with four general criteria any teacher can use: Content Knowledge, Quality of Work, Presentation, Effort and Participation. Write a short, clear description in every one of the 16 level boxes.
