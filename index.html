@@ -152,50 +152,50 @@
           <th>Criterion</th>
           <th>
             <input type="text" class="level-name" value="Excellent">
-            <span class="pts"><input type="number" class="level-points" value="4" min="0"> pts</span>
+            <span class="pts"><input type="number" class="level-points" value="4" min="0"> points</span>
             <br><button type="button" class="remove-btn remove-level" title="Remove this level">Remove level</button>
           </th>
           <th>
             <input type="text" class="level-name" value="Good">
-            <span class="pts"><input type="number" class="level-points" value="3" min="0"> pts</span>
+            <span class="pts"><input type="number" class="level-points" value="3" min="0"> points</span>
             <br><button type="button" class="remove-btn remove-level" title="Remove this level">Remove level</button>
           </th>
           <th>
             <input type="text" class="level-name" value="Fair">
-            <span class="pts"><input type="number" class="level-points" value="2" min="0"> pts</span>
+            <span class="pts"><input type="number" class="level-points" value="2" min="0"> points</span>
             <br><button type="button" class="remove-btn remove-level" title="Remove this level">Remove level</button>
           </th>
           <th>
             <input type="text" class="level-name" value="Needs Improvement">
-            <span class="pts"><input type="number" class="level-points" value="1" min="0"> pts</span>
+            <span class="pts"><input type="number" class="level-points" value="1" min="0"> points</span>
             <br><button type="button" class="remove-btn remove-level" title="Remove this level">Remove level</button>
           </th>
         </tr>
       </thead>
       <tbody id="rubricBody">
         <tr>
-          <th><input type="text" class="criterion-name" value="Content Knowledge"><br><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove</button></th>
+          <th><input type="text" class="criterion-name" value="Content Knowledge"><br><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
           <td><textarea placeholder="Describe this level">Shows a deep and correct understanding of the topic. Explains ideas clearly and uses facts and examples well.</textarea></td>
           <td><textarea placeholder="Describe this level">Shows a good understanding of the topic. Most ideas are correct and clearly explained.</textarea></td>
           <td><textarea placeholder="Describe this level">Shows a basic understanding of the topic. Some ideas are correct, but others are missing or unclear.</textarea></td>
           <td><textarea placeholder="Describe this level">Shows little understanding of the topic. Ideas are missing, incorrect, or very unclear.</textarea></td>
         </tr>
         <tr>
-          <th><input type="text" class="criterion-name" value="Quality of Work"><br><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove</button></th>
+          <th><input type="text" class="criterion-name" value="Quality of Work"><br><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
           <td><textarea placeholder="Describe this level">Work is complete, careful, and correct. It is finished to a high standard.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is mostly complete and careful, with only a few small mistakes.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is partly complete. Several mistakes or missing parts make it hard to follow.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is incomplete or rushed, with many mistakes and missing parts.</textarea></td>
         </tr>
         <tr>
-          <th><input type="text" class="criterion-name" value="Presentation"><br><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove</button></th>
+          <th><input type="text" class="criterion-name" value="Presentation"><br><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
           <td><textarea placeholder="Describe this level">Work is neat, well organised, and easy to read or follow.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is mostly neat and organised, and easy to follow.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is sometimes hard to read or follow. The layout is unclear in places.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is messy or hard to follow, and the layout is unclear.</textarea></td>
         </tr>
         <tr>
-          <th><input type="text" class="criterion-name" value="Effort and Participation"><br><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove</button></th>
+          <th><input type="text" class="criterion-name" value="Effort and Participation"><br><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
           <td><textarea placeholder="Describe this level">Always tries hard, stays focused, and joins in fully.</textarea></td>
           <td><textarea placeholder="Describe this level">Usually tries hard and joins in, and stays focused most of the time.</textarea></td>
           <td><textarea placeholder="Describe this level">Sometimes tries hard and joins in, but needs reminders to stay focused.</textarea></td>
@@ -208,7 +208,7 @@
       <span>Maximum score</span>
       <strong><span id="maxScore">16</span> points</strong>
     </div>
-    <p class="hint no-print">The maximum score is the number of criteria times the highest level points. Change any points box and it updates right away.</p>
+    <p class="hint no-print">The maximum score is the number of criteria times the highest level points. Change any points box and it updates right away. Use + Add criterion to add a row and + Add level to add a column. Each row and column has its own Remove button, and at least one row and one column always stay.</p>
   </section>
 
   <footer class="app">Rubric Builder — made by Ray Joshua and Rica Mae Supa, for teachers everywhere.</footer>
@@ -259,7 +259,7 @@
     remove.type = 'button';
     remove.className = 'remove-btn remove-criterion';
     remove.title = 'Remove this criterion';
-    remove.textContent = 'Remove';
+    remove.textContent = 'Remove criterion';
     remove.addEventListener('click', function(){ removeCriterion(row); });
     th.appendChild(remove);
     row.appendChild(th);
@@ -297,7 +297,7 @@
     points.min = '0';
     bindPointsInput(points);
     pts.appendChild(points);
-    pts.appendChild(document.createTextNode(' pts'));
+    pts.appendChild(document.createTextNode(' points'));
     th.appendChild(pts);
     th.appendChild(document.createElement('br'));
     var remove = document.createElement('button');
