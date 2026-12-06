@@ -367,7 +367,7 @@
   }
   function formatSaveTime(iso){
     try {
-      return new Date(iso).toLocaleTimeString('en-US', {hour: 'numeric', minute: '2-digit'});
+      return new Date(iso).toLocaleString('en-US', {day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit'});
     } catch (e) {
       return '';
     }
@@ -377,7 +377,7 @@
     try {
       var data = collectRubric();
       localStorage.setItem(SAVE_KEY, JSON.stringify(data));
-      note.textContent = 'Saved at ' + formatSaveTime(data.savedAt) + '. It will open again next time you visit this page.';
+      note.textContent = 'Saved on ' + formatSaveTime(data.savedAt) + '. It will open again next time you visit this page.';
     } catch (e) {
       note.textContent = 'Could not save in this browser. Your rubric is still on this page.';
     }
