@@ -10,7 +10,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 ## Current task
 - **Task:** 2 of 48 — PDF export + print layout
 - **Branch:** `pair/02-pdf-export`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** a "Print / Save as PDF" button above the rubric, plus a clean print layout in index.html: buttons and screen-only notes are hidden on paper, input boxes print borderless, the burgundy header and the Maximum score chip keep their colours, and page margins are set so the rubric fits one page.
 - **Rica's part (to do):**
   1. Add a short section to README.md called "Print or save as PDF": click the Print / Save as PDF button, then pick a printer or "Save as PDF". Note that the buttons do not appear on the printed page.
