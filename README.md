@@ -21,6 +21,15 @@ A free, simple rubric maker for teachers. Build a grading rubric in your browser
 
 The maximum score is the number of criteria times the points of the highest level. For example, 4 criteria with a top level worth 4 points gives a maximum score of 16 points. Change any points box and the total updates right away.
 
+## Add or remove rows and columns
+
+- Click **+ Add criterion** above the rubric to add a new row. Type a name for it and write a description in each box.
+- Click **+ Add level** to add a new column. Give it a name and points — a new level starts at 0 points.
+- Every row has a **Remove criterion** button under its name, and every column has a **Remove level** button under its points. Removing a row or a column updates the maximum score right away.
+- At least one row and one column always stay: when only one is left, its Remove button is greyed out and does nothing.
+
+Tested in the browser on 2026-12-06: adding and removing a row and a column both worked, and the maximum score updated correctly each time. No problems found.
+
 ## Print or save as PDF
 
 1. Click the **Print / Save as PDF** button above the rubric.

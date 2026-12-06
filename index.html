@@ -66,6 +66,22 @@
     padding:8px 16px;font-size:20px;
   }
   .hint{color:var(--muted);font-size:13px;margin-top:10px}
+  .grid-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .grid-tools button{
+    font:inherit;font-size:14px;cursor:pointer;
+    background:#fff;color:var(--burgundy);border:1px solid var(--burgundy);border-radius:8px;
+    padding:8px 14px;
+  }
+  .grid-tools button:hover{background:#f7ecee}
+  .remove-btn{
+    font:inherit;font-size:13px;cursor:pointer;
+    background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7);border-radius:6px;
+    padding:2px 8px;margin-top:6px;
+  }
+  .remove-btn:hover{background:rgba(255,255,255,.18)}
+  tbody th .remove-btn{color:var(--burgundy);border-color:var(--burgundy)}
+  tbody th .remove-btn:hover{background:#f7ecee}
+  .remove-btn:disabled{opacity:.35;cursor:not-allowed}
   .actions{display:flex;gap:10px;margin-bottom:20px}
   .actions button{
     font:inherit;font-size:15px;cursor:pointer;
@@ -78,6 +94,7 @@
     .wrap{max-width:none;padding:0}
     .card{border:none;box-shadow:none;padding:0;margin-bottom:14px}
     .no-print{display:none !important}
+    .remove-btn{display:none !important}
     input[type="text"],input[type="number"],textarea{border:none;padding:2px}
     thead th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .total strong{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -125,52 +142,60 @@
   </section>
 
   <section class="card">
+    <div class="grid-tools no-print">
+      <button type="button" id="addCriterionBtn">+ Add criterion</button>
+      <button type="button" id="addLevelBtn">+ Add level</button>
+    </div>
     <table id="rubricTable" aria-label="Rubric grid">
       <thead>
         <tr>
           <th>Criterion</th>
           <th>
             <input type="text" class="level-name" value="Excellent">
-            <span class="pts"><input type="number" class="level-points" value="4" min="0"> pts</span>
+            <span class="pts"><input type="number" class="level-points" value="4" min="0"> points</span>
+            <br><button type="button" class="remove-btn remove-level" title="Remove this level">Remove level</button>
           </th>
           <th>
             <input type="text" class="level-name" value="Good">
-            <span class="pts"><input type="number" class="level-points" value="3" min="0"> pts</span>
+            <span class="pts"><input type="number" class="level-points" value="3" min="0"> points</span>
+            <br><button type="button" class="remove-btn remove-level" title="Remove this level">Remove level</button>
           </th>
           <th>
             <input type="text" class="level-name" value="Fair">
-            <span class="pts"><input type="number" class="level-points" value="2" min="0"> pts</span>
+            <span class="pts"><input type="number" class="level-points" value="2" min="0"> points</span>
+            <br><button type="button" class="remove-btn remove-level" title="Remove this level">Remove level</button>
           </th>
           <th>
             <input type="text" class="level-name" value="Needs Improvement">
-            <span class="pts"><input type="number" class="level-points" value="1" min="0"> pts</span>
+            <span class="pts"><input type="number" class="level-points" value="1" min="0"> points</span>
+            <br><button type="button" class="remove-btn remove-level" title="Remove this level">Remove level</button>
           </th>
         </tr>
       </thead>
       <tbody id="rubricBody">
         <tr>
-          <th><input type="text" class="criterion-name" value="Content Knowledge"></th>
+          <th><input type="text" class="criterion-name" value="Content Knowledge"><br><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
           <td><textarea placeholder="Describe this level">Shows a deep and correct understanding of the topic. Explains ideas clearly and uses facts and examples well.</textarea></td>
           <td><textarea placeholder="Describe this level">Shows a good understanding of the topic. Most ideas are correct and clearly explained.</textarea></td>
           <td><textarea placeholder="Describe this level">Shows a basic understanding of the topic. Some ideas are correct, but others are missing or unclear.</textarea></td>
           <td><textarea placeholder="Describe this level">Shows little understanding of the topic. Ideas are missing, incorrect, or very unclear.</textarea></td>
         </tr>
         <tr>
-          <th><input type="text" class="criterion-name" value="Quality of Work"></th>
+          <th><input type="text" class="criterion-name" value="Quality of Work"><br><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
           <td><textarea placeholder="Describe this level">Work is complete, careful, and correct. It is finished to a high standard.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is mostly complete and careful, with only a few small mistakes.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is partly complete. Several mistakes or missing parts make it hard to follow.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is incomplete or rushed, with many mistakes and missing parts.</textarea></td>
         </tr>
         <tr>
-          <th><input type="text" class="criterion-name" value="Presentation"></th>
+          <th><input type="text" class="criterion-name" value="Presentation"><br><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
           <td><textarea placeholder="Describe this level">Work is neat, well organised, and easy to read or follow.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is mostly neat and organised, and easy to follow.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is sometimes hard to read or follow. The layout is unclear in places.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is messy or hard to follow, and the layout is unclear.</textarea></td>
         </tr>
         <tr>
-          <th><input type="text" class="criterion-name" value="Effort and Participation"></th>
+          <th><input type="text" class="criterion-name" value="Effort and Participation"><br><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
           <td><textarea placeholder="Describe this level">Always tries hard, stays focused, and joins in fully.</textarea></td>
           <td><textarea placeholder="Describe this level">Usually tries hard and joins in, and stays focused most of the time.</textarea></td>
           <td><textarea placeholder="Describe this level">Sometimes tries hard and joins in, but needs reminders to stay focused.</textarea></td>
@@ -183,7 +208,7 @@
       <span>Maximum score</span>
       <strong><span id="maxScore">16</span> points</strong>
     </div>
-    <p class="hint no-print">The maximum score is the number of criteria times the highest level points. Change any points box and it updates right away.</p>
+    <p class="hint no-print">The maximum score is the number of criteria times the highest level points. Change any points box and it updates right away. Use + Add criterion to add a row and + Add level to add a column. Each row and column has its own Remove button, and at least one row and one column always stay.</p>
   </section>
 
   <footer class="app">Rubric Builder — made by Ray Joshua and Rica Mae Supa, for teachers everywhere.</footer>
@@ -191,19 +216,129 @@
 </div>
 
 <script>
+  var table = document.getElementById('rubricTable');
+  var body = document.getElementById('rubricBody');
+
+  function levelCount(){
+    return table.querySelectorAll('thead tr th').length - 1;
+  }
+  function criterionCount(){
+    return body.querySelectorAll('tr').length;
+  }
   function recalc(){
     var points = Array.prototype.map.call(
       document.querySelectorAll('.level-points'),
       function(el){ return parseFloat(el.value) || 0; }
     );
     var highest = points.length ? Math.max.apply(null, points) : 0;
-    var criteria = document.querySelectorAll('#rubricBody tr').length;
-    document.getElementById('maxScore').textContent = highest * criteria;
+    document.getElementById('maxScore').textContent = highest * criterionCount();
   }
-  document.querySelectorAll('.level-points').forEach(function(el){
-    el.addEventListener('input', recalc);
+  function updateRemoveButtons(){
+    var canRemoveLevel = levelCount() > 1;
+    document.querySelectorAll('.remove-level').forEach(function(btn){
+      btn.disabled = !canRemoveLevel;
+    });
+    var canRemoveCriterion = criterionCount() > 1;
+    document.querySelectorAll('.remove-criterion').forEach(function(btn){
+      btn.disabled = !canRemoveCriterion;
+    });
+  }
+  function bindPointsInput(input){
+    input.addEventListener('input', recalc);
+  }
+  function addCriterion(){
+    var row = document.createElement('tr');
+    var th = document.createElement('th');
+    var name = document.createElement('input');
+    name.type = 'text';
+    name.className = 'criterion-name';
+    name.value = 'New criterion';
+    th.appendChild(name);
+    th.appendChild(document.createElement('br'));
+    var remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'remove-btn remove-criterion';
+    remove.title = 'Remove this criterion';
+    remove.textContent = 'Remove criterion';
+    remove.addEventListener('click', function(){ removeCriterion(row); });
+    th.appendChild(remove);
+    row.appendChild(th);
+    for (var i = 0; i < levelCount(); i++){
+      var cell = document.createElement('td');
+      var area = document.createElement('textarea');
+      area.placeholder = 'Describe this level';
+      cell.appendChild(area);
+      row.appendChild(cell);
+    }
+    body.appendChild(row);
+    recalc();
+    updateRemoveButtons();
+  }
+  function removeCriterion(row){
+    if (criterionCount() <= 1) return;
+    row.remove();
+    recalc();
+    updateRemoveButtons();
+  }
+  function addLevel(){
+    var headerRow = table.querySelector('thead tr');
+    var th = document.createElement('th');
+    var name = document.createElement('input');
+    name.type = 'text';
+    name.className = 'level-name';
+    name.value = 'New level';
+    th.appendChild(name);
+    var pts = document.createElement('span');
+    pts.className = 'pts';
+    var points = document.createElement('input');
+    points.type = 'number';
+    points.className = 'level-points';
+    points.value = '0';
+    points.min = '0';
+    bindPointsInput(points);
+    pts.appendChild(points);
+    pts.appendChild(document.createTextNode(' points'));
+    th.appendChild(pts);
+    th.appendChild(document.createElement('br'));
+    var remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'remove-btn remove-level';
+    remove.title = 'Remove this level';
+    remove.textContent = 'Remove level';
+    remove.addEventListener('click', function(){ removeLevel(th); });
+    th.appendChild(remove);
+    headerRow.appendChild(th);
+    body.querySelectorAll('tr').forEach(function(row){
+      var cell = document.createElement('td');
+      var area = document.createElement('textarea');
+      area.placeholder = 'Describe this level';
+      cell.appendChild(area);
+      row.appendChild(cell);
+    });
+    recalc();
+    updateRemoveButtons();
+  }
+  function removeLevel(headerCell){
+    if (levelCount() <= 1) return;
+    var index = Array.prototype.indexOf.call(headerCell.parentNode.children, headerCell);
+    headerCell.remove();
+    body.querySelectorAll('tr').forEach(function(row){
+      row.children[index].remove();
+    });
+    recalc();
+    updateRemoveButtons();
+  }
+  document.querySelectorAll('.level-points').forEach(bindPointsInput);
+  document.querySelectorAll('.remove-level').forEach(function(btn){
+    btn.addEventListener('click', function(){ removeLevel(btn.closest('th')); });
   });
+  document.querySelectorAll('.remove-criterion').forEach(function(btn){
+    btn.addEventListener('click', function(){ removeCriterion(btn.closest('tr')); });
+  });
+  document.getElementById('addCriterionBtn').addEventListener('click', addCriterion);
+  document.getElementById('addLevelBtn').addEventListener('click', addLevel);
   recalc();
+  updateRemoveButtons();
 </script>
 </body>
 </html>

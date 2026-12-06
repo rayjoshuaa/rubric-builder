@@ -10,7 +10,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 ## Current task
 - **Task:** 3 of 48 — Add/remove rows and columns
 - **Branch:** `pair/03-add-remove-rows-columns`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** "+ Add criterion" and "+ Add level" buttons above the rubric, a Remove button on every criterion row and a "Remove level" button on every level column, with the maximum score updating as rows and columns change; at least one criterion and one level always stay.
 - **Rica's part (to do):**
 1. Check the labels on the new buttons and the hint text under the rubric. Fix any word that is not clear, simple English, in index.html.
