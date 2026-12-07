@@ -10,7 +10,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 ## Current task
 - **Task:** 4 of 48 — Save rubric in browser
 - **Branch:** `pair/04-save-rubric-browser`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** A "Save rubric" button that stores the whole rubric in the browser (title, subject, class, teacher, level names and points, criteria and all cell text) and loads it back when the page opens again, with a note showing the saved time; if the saved data is broken, the page just shows the default rubric.
 - **Rica's part (to do):**
 1. Test saving, closing the page, and opening it again. Check the rubric comes back exactly as saved.

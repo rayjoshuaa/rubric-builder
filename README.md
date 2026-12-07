@@ -30,6 +30,15 @@ The maximum score is the number of criteria times the points of the highest leve
 
 Tested in the browser on 2026-12-06: adding and removing a row and a column both worked, and the maximum score updated correctly each time. No problems found.
 
+## Save your rubric
+
+- Click **Save rubric** above the rubric to save it in your browser. You will see a note like "Saved on Dec 6, 2026, 11:58 AM. It will open again next time you visit this page."
+- The next time you open the page, your saved rubric loads by itself — the title, subject, class, teacher name, level names and points, criteria, and all the descriptions come back exactly as you saved them.
+- The saved rubric stays in this browser only. If you open the page in a different browser or on a different computer, you will see the starting rubric instead.
+- If the saved data is damaged, the page just shows the starting rubric.
+
+Tested on 2026-12-06: saved a rubric with a new title, a renamed level, changed points, an added row, and an added column, closed the page, and opened it again — everything came back exactly as saved, and the note showed the saved date and time. Saving again and reopening a second time worked too. No problems found.
+
 ## Print or save as PDF
 
 1. Click the **Print / Save as PDF** button above the rubric.

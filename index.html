@@ -66,6 +66,7 @@
     padding:8px 16px;font-size:20px;
   }
   .hint{color:var(--muted);font-size:13px;margin-top:10px}
+  .save-note{color:var(--muted);font-size:13px;margin:-8px 0 20px;min-height:18px}
   .grid-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
   .grid-tools button{
     font:inherit;font-size:14px;cursor:pointer;
@@ -118,7 +119,9 @@
 
   <div class="actions no-print">
     <button type="button" onclick="window.print()">Print / Save as PDF</button>
+    <button type="button" id="saveRubricBtn">Save rubric</button>
   </div>
+  <p id="saveNote" class="save-note no-print" aria-live="polite"></p>
 
   <section class="card">
     <div class="fields">
@@ -328,6 +331,102 @@
     recalc();
     updateRemoveButtons();
   }
+  var SAVE_KEY = 'rubricBuilderSavedRubric';
+  function collectRubric(){
+    var levels = Array.prototype.map.call(
+      table.querySelectorAll('thead tr th:not(:first-child)'),
+      function(th){
+        return {
+          name: th.querySelector('.level-name').value,
+          points: th.querySelector('.level-points').value
+        };
+      }
+    );
+    var criteria = Array.prototype.map.call(
+      body.querySelectorAll('tr'),
+      function(row){
+        return {
+          name: row.querySelector('.criterion-name').value,
+          cells: Array.prototype.map.call(
+            row.querySelectorAll('td textarea'),
+            function(area){ return area.value; }
+          )
+        };
+      }
+    );
+    return {
+      version: 1,
+      title: document.getElementById('rubricTitle').value,
+      subject: document.getElementById('subjectField').value,
+      className: document.getElementById('classField').value,
+      teacher: document.getElementById('teacherField').value,
+      levels: levels,
+      criteria: criteria,
+      savedAt: new Date().toISOString()
+    };
+  }
+  function formatSaveTime(iso){
+    try {
+      return new Date(iso).toLocaleString('en-US', {day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit'});
+    } catch (e) {
+      return '';
+    }
+  }
+  function saveRubric(){
+    var note = document.getElementById('saveNote');
+    try {
+      var data = collectRubric();
+      localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+      note.textContent = 'Saved on ' + formatSaveTime(data.savedAt) + '. It will open again next time you visit this page.';
+    } catch (e) {
+      note.textContent = 'Could not save in this browser. Your rubric is still on this page.';
+    }
+  }
+  function loadSavedRubric(){
+    var raw = null;
+    try { raw = localStorage.getItem(SAVE_KEY); } catch (e) { raw = null; }
+    if (!raw) return false;
+    var data;
+    try { data = JSON.parse(raw); } catch (e) { return false; }
+    if (!data || !Array.isArray(data.levels) || !data.levels.length ||
+        !Array.isArray(data.criteria) || !data.criteria.length) return false;
+    while (levelCount() < data.levels.length) addLevel();
+    while (levelCount() > data.levels.length) {
+      removeLevel(table.querySelector('thead tr').lastElementChild);
+    }
+    while (criterionCount() < data.criteria.length) addCriterion();
+    while (criterionCount() > data.criteria.length) {
+      removeCriterion(body.lastElementChild);
+    }
+    document.getElementById('rubricTitle').value = data.title || '';
+    document.getElementById('subjectField').value = data.subject || '';
+    document.getElementById('classField').value = data.className || '';
+    document.getElementById('teacherField').value = data.teacher || '';
+    var headerCells = table.querySelectorAll('thead tr th:not(:first-child)');
+    data.levels.forEach(function(level, i){
+      var th = headerCells[i];
+      if (!th) return;
+      th.querySelector('.level-name').value = level.name || '';
+      th.querySelector('.level-points').value = level.points || 0;
+    });
+    var rows = body.querySelectorAll('tr');
+    data.criteria.forEach(function(criterion, i){
+      var row = rows[i];
+      if (!row) return;
+      row.querySelector('.criterion-name').value = criterion.name || '';
+      var areas = row.querySelectorAll('td textarea');
+      (criterion.cells || []).forEach(function(text, j){
+        if (areas[j]) areas[j].value = text || '';
+      });
+    });
+    recalc();
+    updateRemoveButtons();
+    var note = document.getElementById('saveNote');
+    if (note && data.savedAt) {
+      note.textContent = 'Loaded your saved rubric from ' + formatSaveTime(data.savedAt) + '.';
+    }
+    return true;
+  }
   document.querySelectorAll('.level-points').forEach(bindPointsInput);
   document.querySelectorAll('.remove-level').forEach(function(btn){
     btn.addEventListener('click', function(){ removeLevel(btn.closest('th')); });
@@ -337,8 +436,10 @@
   });
   document.getElementById('addCriterionBtn').addEventListener('click', addCriterion);
   document.getElementById('addLevelBtn').addEventListener('click', addLevel);
+  document.getElementById('saveRubricBtn').addEventListener('click', saveRubric);
   recalc();
   updateRemoveButtons();
+  loadSavedRubric();
 </script>
 </body>
 </html>
