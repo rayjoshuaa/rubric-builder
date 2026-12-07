@@ -39,6 +39,16 @@ Tested in the browser on 2026-12-06: adding and removing a row and a column both
 
 Tested on 2026-12-06: saved a rubric with a new title, a renamed level, changed points, an added row, and an added column, closed the page, and opened it again — everything came back exactly as saved, and the note showed the saved date and time. Saving again and reopening a second time worked too. No problems found.
 
+## My Rubrics
+
+- Click **Save a copy of this rubric** under My Rubrics to keep a copy of the rubric you are working on. Each copy is listed with its name and the date you saved it.
+- Saving a copy with the same name as one already in the list updates that copy instead of adding a second one.
+- Click **Open** next to a saved copy to work on it again. It becomes the rubric that opens next time you visit the page.
+- Click **Delete** next to a saved copy to remove it. The page asks first, so you cannot delete one by mistake.
+- Saved copies stay in this browser only, just like the single saved rubric above. If the saved copies are damaged, the list just shows as empty.
+
+Tested on 2026-12-07: saved two copies with different names, opened each one back and the right rubric came back each time, saved a copy with the same name and it updated instead of adding a second one, and deleted one copy and then the last one — the list updated each time and the "no saved rubrics yet" message came back when the list was empty. No problems found.
+
 ## Print or save as PDF
 
 1. Click the **Print / Save as PDF** button above the rubric.

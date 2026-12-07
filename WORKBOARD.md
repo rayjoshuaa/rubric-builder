@@ -10,7 +10,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 ## Current task
 - **Task:** 5 of 48 — My Rubrics list (load/delete)
 - **Branch:** `pair/05-my-rubrics-list`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** A "My Rubrics" section below the Save button. "Save a copy of this rubric" saves the current rubric under its title, and the list shows each saved copy with its name and saved date, a Load button and a Delete button. Saving a copy with the same name updates it instead of adding a second one. Loading a copy puts it in the grid and makes it the saved rubric that opens next time. Deleting asks first. If saved data is broken, the page just shows the default rubric and an empty list.
 - **Rica's part (to do):**
 1. Test saving two copies, loading one back, and deleting one. Check the right rubric loads and the list updates.

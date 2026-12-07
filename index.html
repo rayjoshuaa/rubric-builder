@@ -67,6 +67,28 @@
   }
   .hint{color:var(--muted);font-size:13px;margin-top:10px}
   .save-note{color:var(--muted);font-size:13px;margin:-8px 0 20px;min-height:18px}
+  .rubrics-list{list-style:none;margin:14px 0 0;padding:0}
+  .rubrics-list li{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;
+  }
+  .rubrics-list .rubric-name{font-weight:bold;flex:1;min-width:160px}
+  .rubrics-list .rubric-date{color:var(--muted);font-size:13px}
+  .rubrics-list button{
+    font:inherit;font-size:13px;cursor:pointer;border-radius:6px;padding:6px 12px;
+  }
+  .rubrics-list .load-btn{background:var(--burgundy);color:#fff;border:none}
+  .rubrics-list .load-btn:hover{background:var(--burgundy-dark)}
+  .rubrics-list .delete-btn{background:#fff;color:var(--burgundy);border:1px solid var(--burgundy)}
+  .rubrics-list .delete-btn:hover{background:#f7ecee}
+  .rubrics-empty{color:var(--muted);font-size:14px;margin:12px 0 0}
+  .rubrics-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .rubrics-head h2{margin:0;font-size:20px;color:var(--burgundy)}
+  .rubrics-head button{
+    font:inherit;font-size:14px;cursor:pointer;
+    background:var(--burgundy);color:#fff;border:none;border-radius:8px;padding:8px 14px;
+  }
+  .rubrics-head button:hover{background:var(--burgundy-dark)}
   .grid-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
   .grid-tools button{
     font:inherit;font-size:14px;cursor:pointer;
@@ -122,6 +144,16 @@
     <button type="button" id="saveRubricBtn">Save rubric</button>
   </div>
   <p id="saveNote" class="save-note no-print" aria-live="polite"></p>
+
+  <section class="card no-print" aria-label="My rubrics">
+    <div class="rubrics-head">
+      <h2>My Rubrics</h2>
+      <button type="button" id="saveCopyBtn">Save a copy of this rubric</button>
+    </div>
+    <p id="myRubricsEmpty" class="rubrics-empty">You have no saved rubrics yet. When you like this rubric, click "Save a copy of this rubric" above to keep it here, and open it again any time.</p>
+    <ul id="myRubricsList" class="rubrics-list"></ul>
+    <p class="hint">Saved copies stay in this browser only. Open one to work on it again, or delete one you no longer need.</p>
+  </section>
 
   <section class="card">
     <div class="fields">
@@ -382,12 +414,7 @@
       note.textContent = 'Could not save in this browser. Your rubric is still on this page.';
     }
   }
-  function loadSavedRubric(){
-    var raw = null;
-    try { raw = localStorage.getItem(SAVE_KEY); } catch (e) { raw = null; }
-    if (!raw) return false;
-    var data;
-    try { data = JSON.parse(raw); } catch (e) { return false; }
+  function applyRubric(data){
     if (!data || !Array.isArray(data.levels) || !data.levels.length ||
         !Array.isArray(data.criteria) || !data.criteria.length) return false;
     while (levelCount() < data.levels.length) addLevel();
@@ -421,11 +448,98 @@
     });
     recalc();
     updateRemoveButtons();
+    return true;
+  }
+  function loadSavedRubric(){
+    var raw = null;
+    try { raw = localStorage.getItem(SAVE_KEY); } catch (e) { raw = null; }
+    if (!raw) return false;
+    var data;
+    try { data = JSON.parse(raw); } catch (e) { return false; }
+    if (!applyRubric(data)) return false;
     var note = document.getElementById('saveNote');
     if (note && data.savedAt) {
       note.textContent = 'Loaded your saved rubric from ' + formatSaveTime(data.savedAt) + '.';
     }
     return true;
+  }
+  var LIST_KEY = 'rubricBuilderMyRubrics';
+  function readMyRubrics(){
+    var raw = null;
+    try { raw = localStorage.getItem(LIST_KEY); } catch (e) { raw = null; }
+    if (!raw) return [];
+    try {
+      var list = JSON.parse(raw);
+      return Array.isArray(list) ? list : [];
+    } catch (e) { return []; }
+  }
+  function writeMyRubrics(list){
+    try { localStorage.setItem(LIST_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+  function renderMyRubrics(){
+    var list = readMyRubrics();
+    var ul = document.getElementById('myRubricsList');
+    var empty = document.getElementById('myRubricsEmpty');
+    if (!ul) return;
+    ul.innerHTML = '';
+    if (empty) empty.style.display = list.length ? 'none' : '';
+    list.forEach(function(entry, index){
+      var item = document.createElement('li');
+      var name = document.createElement('span');
+      name.className = 'rubric-name';
+      name.textContent = entry.name || 'Untitled rubric';
+      item.appendChild(name);
+      var date = document.createElement('span');
+      date.className = 'rubric-date';
+      date.textContent = entry.savedAt ? 'Saved ' + formatSaveTime(entry.savedAt) : '';
+      item.appendChild(date);
+      var load = document.createElement('button');
+      load.type = 'button';
+      load.className = 'load-btn';
+      load.textContent = 'Open';
+      load.addEventListener('click', function(){ loadMyRubric(index); });
+      item.appendChild(load);
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'delete-btn';
+      del.textContent = 'Delete';
+      del.addEventListener('click', function(){ deleteMyRubric(index); });
+      item.appendChild(del);
+      ul.appendChild(item);
+    });
+  }
+  function saveCopyRubric(){
+    var data = collectRubric();
+    var name = (data.title || '').trim() || 'Untitled rubric';
+    var list = readMyRubrics();
+    var found = -1;
+    list.forEach(function(entry, i){ if (entry.name === name) found = i; });
+    var entry = {name: name, savedAt: data.savedAt, data: data};
+    if (found >= 0) list[found] = entry;
+    else list.unshift(entry);
+    writeMyRubrics(list);
+    renderMyRubrics();
+    var note = document.getElementById('saveNote');
+    if (note) note.textContent = 'Saved a copy of "' + name + '" in My Rubrics.';
+  }
+  function loadMyRubric(index){
+    var list = readMyRubrics();
+    var entry = list[index];
+    if (!entry || !entry.data) return;
+    if (!applyRubric(entry.data)) return;
+    saveRubric();
+    renderMyRubrics();
+    var note = document.getElementById('saveNote');
+    if (note) note.textContent = 'Opened "' + (entry.name || 'Untitled rubric') + '" from My Rubrics.';
+  }
+  function deleteMyRubric(index){
+    var list = readMyRubrics();
+    var entry = list[index];
+    if (!entry) return;
+    if (!window.confirm('Delete "' + (entry.name || 'Untitled rubric') + '" from My Rubrics?')) return;
+    list.splice(index, 1);
+    writeMyRubrics(list);
+    renderMyRubrics();
   }
   document.querySelectorAll('.level-points').forEach(bindPointsInput);
   document.querySelectorAll('.remove-level').forEach(function(btn){
@@ -437,9 +551,12 @@
   document.getElementById('addCriterionBtn').addEventListener('click', addCriterion);
   document.getElementById('addLevelBtn').addEventListener('click', addLevel);
   document.getElementById('saveRubricBtn').addEventListener('click', saveRubric);
+  var saveCopyBtn = document.getElementById('saveCopyBtn');
+  if (saveCopyBtn) saveCopyBtn.addEventListener('click', saveCopyRubric);
   recalc();
   updateRemoveButtons();
   loadSavedRubric();
+  renderMyRubrics();
 </script>
 </body>
 </html>
