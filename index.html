@@ -150,9 +150,9 @@
       <h2>My Rubrics</h2>
       <button type="button" id="saveCopyBtn">Save a copy of this rubric</button>
     </div>
-    <p id="myRubricsEmpty" class="rubrics-empty">No saved rubrics yet.</p>
+    <p id="myRubricsEmpty" class="rubrics-empty">You have no saved rubrics yet. When you like this rubric, click "Save a copy of this rubric" above to keep it here, and open it again any time.</p>
     <ul id="myRubricsList" class="rubrics-list"></ul>
-    <p class="hint">Saved copies stay in this browser only. Load one to work on it again, or delete one you no longer need.</p>
+    <p class="hint">Saved copies stay in this browser only. Open one to work on it again, or delete one you no longer need.</p>
   </section>
 
   <section class="card">
@@ -496,7 +496,7 @@
       var load = document.createElement('button');
       load.type = 'button';
       load.className = 'load-btn';
-      load.textContent = 'Load';
+      load.textContent = 'Open';
       load.addEventListener('click', function(){ loadMyRubric(index); });
       item.appendChild(load);
       var del = document.createElement('button');
@@ -530,7 +530,7 @@
     saveRubric();
     renderMyRubrics();
     var note = document.getElementById('saveNote');
-    if (note) note.textContent = 'Loaded "' + (entry.name || 'Untitled rubric') + '" from My Rubrics.';
+    if (note) note.textContent = 'Opened "' + (entry.name || 'Untitled rubric') + '" from My Rubrics.';
   }
   function deleteMyRubric(index){
     var list = readMyRubrics();
