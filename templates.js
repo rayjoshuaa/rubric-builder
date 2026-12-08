@@ -1,9 +1,8 @@
 // Ready-made rubric templates for Rubric Builder.
 // Each template has an id, a name shown in the Templates list, and a rubric
 // in the same shape the app saves: title, levels and criteria.
-// The Project work template below was written by Rica in plain, friendly
-// teacher words. The Presentation template is a starter draft: Rica will
-// write the real text for it. New templates start as a starter draft until
+// The Project work and Presentation templates below were written by Rica in
+// plain, friendly teacher words. New templates start as a starter draft until
 // Rica writes the real text for them.
 window.RUBRIC_TEMPLATES = [
   {
@@ -89,46 +88,46 @@ window.RUBRIC_TEMPLATES = [
         {
           name: 'Content and Knowledge',
           cells: [
-            'Draft: knows the topic well and shares correct facts and examples.',
-            'Draft: knows the topic and shares mostly correct facts.',
-            'Draft: knows some of the topic, but some facts are missing or wrong.',
-            'Draft: shows little knowledge of the topic.'
+            'Knows the topic really well and shares correct facts and examples that make the ideas clear.',
+            'Knows the topic well and shares mostly correct facts and examples.',
+            'Knows some of the topic, but some facts are missing or wrong.',
+            'Shows little knowledge of the topic, and most facts are missing or wrong.'
           ]
         },
         {
           name: 'Organisation',
           cells: [
-            'Draft: clear beginning, middle and end, easy to follow.',
-            'Draft: mostly clear order, easy to follow most of the time.',
-            'Draft: order is unclear in places, hard to follow.',
-            'Draft: no clear order, hard to follow.'
+            'Has a clear beginning, middle and end, and the talk is easy to follow from start to finish.',
+            'Has a mostly clear order, and the talk is easy to follow most of the time.',
+            'The order is unclear in places, and parts of the talk are hard to follow.',
+            'Has no clear order, and the talk is hard to follow.'
           ]
         },
         {
           name: 'Speaking and Delivery',
           cells: [
-            'Draft: speaks clearly and loudly enough, good pace, looks at the audience.',
-            'Draft: speaks clearly most of the time, looks at the audience.',
-            'Draft: sometimes hard to hear or too fast or slow, reads from notes a lot.',
-            'Draft: hard to hear or understand, reads everything from notes.'
+            'Speaks clearly and loudly enough for everyone to hear, at a good pace, and looks at the audience.',
+            'Speaks clearly most of the time, at a steady pace, and looks at the audience.',
+            'Sometimes hard to hear, too fast or too slow, and reads from notes a lot.',
+            'Hard to hear or understand, and reads everything from notes without looking at the audience.'
           ]
         },
         {
           name: 'Visual Aids',
           cells: [
-            'Draft: slides or poster are clear, neat and help explain the talk.',
-            'Draft: slides or poster are mostly clear and help the talk.',
-            'Draft: slides or poster are messy or hard to read in places.',
-            'Draft: slides or poster are missing, messy or do not help the talk.'
+            'Slides or poster are clear, neat and well made, and help explain the talk.',
+            'Slides or poster are mostly clear and neat, and help the talk.',
+            'Slides or poster are messy or hard to read in places, and only help the talk a little.',
+            'Slides or poster are missing, messy or hard to read, and do not help the talk.'
           ]
         },
         {
           name: 'Answering Questions',
           cells: [
-            'Draft: listens carefully and answers questions clearly and correctly.',
-            'Draft: answers most questions clearly.',
-            'Draft: answers some questions, but some answers are unclear.',
-            'Draft: cannot answer questions or does not listen to them.'
+            'Listens carefully to each question and answers clearly and correctly.',
+            'Listens well and answers most questions clearly.',
+            'Answers some questions, but some answers are unclear or incomplete.',
+            'Cannot answer questions, or does not listen to them.'
           ]
         }
       ]
