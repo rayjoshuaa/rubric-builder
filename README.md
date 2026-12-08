@@ -51,9 +51,9 @@ Tested on 2026-12-07: saved two copies with different names, opened each one bac
 
 ## Start from a template
 
-- Under **Start from a template**, pick a ready-made rubric from the list — for example Project work, Presentation, or Essay / writing — and click **Load template**.
+- Under **Start from a template**, pick a ready-made rubric from the list — for example Project work, Presentation, Essay / writing, or Group work — and click **Load template**.
 - The page asks first, because loading a template replaces the rubric on the page. If you cancel, your rubric stays exactly as it is.
-- When you load a template, the whole grid fills with that template: its title, levels, criteria, and the description for every level. The maximum score updates to match the new rubric. All three templates have 5 criteria and 4 levels, so each one has a maximum score of 20 points.
+- When you load a template, the whole grid fills with that template: its title, levels, criteria, and the description for every level. The maximum score updates to match the new rubric. All four templates have 5 criteria and 4 levels, so each one has a maximum score of 20 points.
 - After loading a template, change anything you like — the words are a starting point, not fixed. Click **Save rubric** to keep the template, or **Save a copy of this rubric** to keep it in My Rubrics.
 - If the templates file is missing, the Templates section hides itself and the rest of the page still works.
 
@@ -62,6 +62,8 @@ Tested on 2026-12-07: loaded the Project work template and the grid filled with 
 Tested on 2026-12-08: loaded the Presentation template and the grid filled with all 5 criteria and all 20 descriptions, the title changed to Presentation Rubric, and the maximum score updated to 20 points. Cancelling the confirm left the rubric exactly as it was. The Project work template still loads with Rica's text. No problems found.
 
 Tested on 2026-12-08: loaded the Essay / writing template and the grid filled with all 5 criteria and all 20 descriptions, the title changed to Essay Writing Rubric, and the maximum score updated to 20 points. Cancelling the confirm left the rubric exactly as it was. The Project work and Presentation templates still load with Rica's text. No problems found.
+
+Tested on 2026-12-08: loaded the Group work template and the grid filled with all 5 criteria and all 20 descriptions, the title changed to Group Work Rubric, and the maximum score updated to 20 points. Cancelling the confirm left the rubric exactly as it was. The Project work, Presentation and Essay / writing templates still load with Rica's text. No problems found.
 
 ## Print or save as PDF
 

@@ -1,9 +1,9 @@
 // Ready-made rubric templates for Rubric Builder.
 // Each template has an id, a name shown in the Templates list, and a rubric
 // in the same shape the app saves: title, levels and criteria.
-// The Project work, Presentation and Essay / writing templates below were
-// written by Rica in plain, friendly teacher words. New templates start as
-// a starter draft until Rica writes the real text for them.
+// The Project work, Presentation, Essay / writing and Group work templates
+// below were written by Rica in plain, friendly teacher words. New templates
+// start as a starter draft until Rica writes the real text for them.
 window.RUBRIC_TEMPLATES = [
   {
     id: 'project-work',
@@ -216,46 +216,46 @@ window.RUBRIC_TEMPLATES = [
         {
           name: 'Working Together',
           cells: [
-            'Draft: Everyone works together well, and the group gets along and helps each other.',
-            'Draft: The group works together well most of the time.',
-            'Draft: The group sometimes works together, but there are disagreements.',
-            'Draft: The group rarely works together, and members work on their own.'
+            'Everyone in the group joins in, helps each other, and works together so the group finishes as a team.',
+            'The group works together well most of the time, and members help each other.',
+            'The group sometimes works together, but some members work on their own and need reminders to join in.',
+            'The group rarely works together, and members mostly work on their own.'
           ]
         },
         {
           name: 'Sharing the Work Fairly',
           cells: [
-            'Draft: Everyone does a fair share of the work, and no one is left out.',
-            'Draft: Most members do a fair share of the work.',
-            'Draft: The work is uneven, and one or two members do most of it.',
-            'Draft: The work is not shared, and one member does almost everything.'
+            'Everyone does a fair share of the work, and no one is left with nothing to do or too much to do.',
+            'Most members do a fair share of the work, with only small differences.',
+            'The work is uneven, and one or two members do most of it while others do very little.',
+            'The work is not shared at all, and one member does almost everything.'
           ]
         },
         {
           name: 'Listening and Respect',
           cells: [
-            'Draft: Everyone listens to each other, and every idea is treated with respect.',
-            'Draft: Members listen to each other most of the time.',
-            'Draft: Members sometimes interrupt or ignore each other.',
-            'Draft: Members do not listen to each other, and ideas are dismissed.'
+            'Everyone listens carefully to each other, and every idea is treated with respect, even when the group disagrees.',
+            'Members listen to each other most of the time, and ideas are usually treated with respect.',
+            'Members sometimes interrupt or ignore each other, and some ideas are not heard.',
+            'Members do not listen to each other, and ideas are dismissed or talked over.'
           ]
         },
         {
           name: 'Solving Problems Together',
           cells: [
-            'Draft: The group talks through problems calmly and finds a solution together.',
-            'Draft: The group usually finds a solution when a problem comes up.',
-            'Draft: The group struggles to agree on a solution, and problems slow the work down.',
-            'Draft: The group cannot solve problems, and arguments stop the work.'
+            'When a problem comes up, the group talks it through calmly and finds a solution together.',
+            'The group usually finds a solution together when a problem comes up.',
+            'The group struggles to agree on a solution, and problems slow the work down.',
+            'The group cannot solve problems together, and arguments stop the work.'
           ]
         },
         {
           name: 'Finishing on Time',
           cells: [
-            'Draft: The group plans its time well and finishes the work on time.',
-            'Draft: The group mostly keeps to its plan and finishes nearly on time.',
-            'Draft: The group rushes at the end, and the work is only just finished.',
-            'Draft: The group does not finish the work on time.'
+            'The group plans its time well, keeps to the plan, and finishes the work on time.',
+            'The group mostly keeps to its plan and finishes nearly on time.',
+            'The group rushes at the end, and the work is only just finished in time.',
+            'The group does not plan its time, and the work is not finished on time.'
           ]
         }
       ]
