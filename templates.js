@@ -1,9 +1,9 @@
 // Ready-made rubric templates for Rubric Builder.
 // Each template has an id, a name shown in the Templates list, and a rubric
 // in the same shape the app saves: title, levels and criteria.
-// The Project work template below was written by Rica in plain, friendly
-// teacher words. New templates start as a starter draft until Rica writes
-// the real text for them.
+// The Project work and Presentation templates below were written by Rica in
+// plain, friendly teacher words. New templates start as a starter draft until
+// Rica writes the real text for them.
 window.RUBRIC_TEMPLATES = [
   {
     id: 'project-work',
@@ -64,6 +64,70 @@ window.RUBRIC_TEMPLATES = [
             'Worked well with the team most of the time, and did a fair share of the work.',
             'Sometimes worked with the team, but needed reminders to share the work.',
             'Rarely worked with the team, and did not share the work fairly.'
+          ]
+        }
+      ]
+    }
+  },
+  {
+    id: 'presentation',
+    name: 'Presentation',
+    rubric: {
+      version: 1,
+      title: 'Presentation Rubric',
+      subject: '',
+      className: '',
+      teacher: '',
+      levels: [
+        { name: 'Excellent', points: '4' },
+        { name: 'Good', points: '3' },
+        { name: 'Fair', points: '2' },
+        { name: 'Needs Improvement', points: '1' }
+      ],
+      criteria: [
+        {
+          name: 'Content and Knowledge',
+          cells: [
+            'Knows the topic really well and shares correct facts and examples that make the ideas clear.',
+            'Knows the topic well and shares mostly correct facts and examples.',
+            'Knows some of the topic, but some facts are missing or wrong.',
+            'Shows little knowledge of the topic, and most facts are missing or wrong.'
+          ]
+        },
+        {
+          name: 'Organisation',
+          cells: [
+            'Has a clear beginning, middle and end, and the talk is easy to follow from start to finish.',
+            'Has a mostly clear order, and the talk is easy to follow most of the time.',
+            'The order is unclear in places, and parts of the talk are hard to follow.',
+            'Has no clear order, and the talk is hard to follow.'
+          ]
+        },
+        {
+          name: 'Speaking and Delivery',
+          cells: [
+            'Speaks clearly and loudly enough for everyone to hear, at a good pace, and looks at the audience.',
+            'Speaks clearly most of the time, at a steady pace, and looks at the audience.',
+            'Sometimes hard to hear, too fast or too slow, and reads from notes a lot.',
+            'Hard to hear or understand, and reads everything from notes without looking at the audience.'
+          ]
+        },
+        {
+          name: 'Visual Aids',
+          cells: [
+            'Slides or poster are clear, neat and well made, and help explain the talk.',
+            'Slides or poster are mostly clear and neat, and help the talk.',
+            'Slides or poster are messy or hard to read in places, and only help the talk a little.',
+            'Slides or poster are missing, messy or hard to read, and do not help the talk.'
+          ]
+        },
+        {
+          name: 'Answering Questions',
+          cells: [
+            'Listens carefully to each question and answers clearly and correctly.',
+            'Listens well and answers most questions clearly.',
+            'Answers some questions, but some answers are unclear or incomplete.',
+            'Cannot answer questions, or does not listen to them.'
           ]
         }
       ]

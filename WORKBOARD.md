@@ -10,7 +10,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 ## Current task
 - **Task:** 7 of 48 — Template: Presentation
 - **Branch:** `pair/07-template-presentation`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added a second template, Presentation, to templates.js. The Templates dropdown already lists every template in templates.js, so no page change was needed. Loading it asks first, then fills the whole grid with that template (title, levels, criteria and descriptions) and updates the maximum score. The Presentation template has 5 starter criteria (Content and Knowledge, Organisation, Speaking and Delivery, Visual Aids, Answering Questions) with draft descriptions marked "Draft:" in templates.js for Rica to write properly. Verified locally: the dropdown shows both templates, loading Presentation fills the grid with 5 criteria and the title Presentation Rubric, cancelling leaves the rubric unchanged, and the Project work template still loads with Rica's text.
 - **Rica's part (to do):**
 1. Write the real content for the Presentation template in templates.js: check the 5 criterion names (Content and Knowledge, Organisation, Speaking and Delivery, Visual Aids, Answering Questions) and write the level descriptions for each one in plain, friendly teacher words. Replace the starter drafts, keep 4 levels (Excellent, Good, Fair, Needs Improvement).

@@ -51,13 +51,15 @@ Tested on 2026-12-07: saved two copies with different names, opened each one bac
 
 ## Start from a template
 
-- Under **Start from a template**, pick a ready-made rubric from the list — for example Project work — and click **Load template**.
+- Under **Start from a template**, pick a ready-made rubric from the list — for example Project work or Presentation — and click **Load template**.
 - The page asks first, because loading a template replaces the rubric on the page. If you cancel, your rubric stays exactly as it is.
-- When you load a template, the whole grid fills with that template: its title, levels, criteria, and the description for every level. The maximum score updates to match the new rubric. The Project work template has 5 criteria and 4 levels, so its maximum score is 20 points.
+- When you load a template, the whole grid fills with that template: its title, levels, criteria, and the description for every level. The maximum score updates to match the new rubric. Both templates have 5 criteria and 4 levels, so each one has a maximum score of 20 points.
 - After loading a template, change anything you like — the words are a starting point, not fixed. Click **Save rubric** to keep the template, or **Save a copy of this rubric** to keep it in My Rubrics.
 - If the templates file is missing, the Templates section hides itself and the rest of the page still works.
 
 Tested on 2026-12-07: loaded the Project work template and the grid filled with all 5 criteria and all 20 descriptions, the title changed to Project Work Rubric, and the maximum score updated to 20 points. Cancelling the confirm left the rubric exactly as it was. Loading the template a second time did not duplicate anything, and with templates.js missing the Templates section hid itself while the rest of the page still worked. No problems found.
+
+Tested on 2026-12-08: loaded the Presentation template and the grid filled with all 5 criteria and all 20 descriptions, the title changed to Presentation Rubric, and the maximum score updated to 20 points. Cancelling the confirm left the rubric exactly as it was. The Project work template still loads with Rica's text. No problems found.
 
 ## Print or save as PDF
 
