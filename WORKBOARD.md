@@ -10,7 +10,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 ## Current task
 - **Task:** 6 of 48 — Template: Project work
 - **Branch:** `pair/06-template-project-work`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** A "Start from a template" section below the Save button, with a dropdown list of ready-made templates and a Load template button. The templates live in a new file, templates.js. Loading a template asks first, then fills the whole grid with that template (title, levels, criteria and descriptions) and updates the maximum score. It reuses the same fill-in logic as loading a saved rubric. If templates.js is missing, the Templates section hides itself instead of breaking the page. The first template is Project work, with 5 starter criteria and draft descriptions in templates.js for Rica to write properly.
 - **Rica's part (to do):**
 1. Write the real content for the Project work template in templates.js: check the 5 criterion names (Research and Planning, Content and Understanding, Making the Project, Presentation, Teamwork) and write the level descriptions for each one in plain, friendly teacher words. Replace the starter drafts, keep 4 levels (Excellent, Good, Fair, Needs Improvement).

@@ -112,6 +112,18 @@
     padding:10px 18px;
   }
   .actions button:hover{background:var(--burgundy-dark)}
+
+  .template-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .template-row strong{font-size:16px;color:var(--burgundy)}
+  .template-row select{
+    font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;
+    padding:8px 10px;background:#fff;color:var(--ink);min-width:220px;
+  }
+  .template-row button{
+    font:inherit;font-size:14px;cursor:pointer;
+    background:var(--burgundy);color:#fff;border:none;border-radius:8px;padding:8px 14px;
+  }
+  .template-row button:hover{background:var(--burgundy-dark)}
   @media print{
     body{background:#fff}
     .wrap{max-width:none;padding:0}
@@ -144,6 +156,15 @@
     <button type="button" id="saveRubricBtn">Save rubric</button>
   </div>
   <p id="saveNote" class="save-note no-print" aria-live="polite"></p>
+  <section class="card no-print" aria-label="Templates" id="templatesSection">
+    <div class="template-row">
+      <strong>Start from a template</strong>
+      <select id="templateSelect" aria-label="Choose a template"></select>
+      <button type="button" id="loadTemplateBtn">Load template</button>
+    </div>
+    <p class="hint">Pick a template and click Load template to fill in the grid with a ready-made rubric. It replaces the rubric on this page, so save your work first if you want to keep it.</p>
+  </section>
+
 
   <section class="card no-print" aria-label="My rubrics">
     <div class="rubrics-head">
@@ -250,6 +271,7 @@
 
 </div>
 
+<script src="templates.js"></script>
 <script>
   var table = document.getElementById('rubricTable');
   var body = document.getElementById('rubricBody');
@@ -541,6 +563,34 @@
     writeMyRubrics(list);
     renderMyRubrics();
   }
+  function fillTemplateSelect(){
+    var select = document.getElementById('templateSelect');
+    var templates = window.RUBRIC_TEMPLATES || [];
+    templates.forEach(function(template){
+      var option = document.createElement('option');
+      option.value = template.id;
+      option.textContent = template.name;
+      select.appendChild(option);
+    });
+    if (!templates.length) {
+      document.getElementById('templatesSection').style.display = 'none';
+    }
+  }
+  function loadTemplate(){
+    var select = document.getElementById('templateSelect');
+    var templates = window.RUBRIC_TEMPLATES || [];
+    var chosen = null;
+    templates.forEach(function(template){
+      if (template.id === select.value) chosen = template;
+    });
+    if (!chosen || !chosen.rubric) return;
+    if (!window.confirm('Loading the "' + chosen.name + '" template will replace the rubric on this page. Continue?')) return;
+    if (!applyRubric(chosen.rubric)) return;
+    var note = document.getElementById('saveNote');
+    if (note) {
+      note.textContent = 'Loaded the "' + chosen.name + '" template. Click Save rubric to keep it.';
+    }
+  }
   document.querySelectorAll('.level-points').forEach(bindPointsInput);
   document.querySelectorAll('.remove-level').forEach(function(btn){
     btn.addEventListener('click', function(){ removeLevel(btn.closest('th')); });
@@ -551,6 +601,8 @@
   document.getElementById('addCriterionBtn').addEventListener('click', addCriterion);
   document.getElementById('addLevelBtn').addEventListener('click', addLevel);
   document.getElementById('saveRubricBtn').addEventListener('click', saveRubric);
+  document.getElementById('loadTemplateBtn').addEventListener('click', loadTemplate);
+  fillTemplateSelect();
   var saveCopyBtn = document.getElementById('saveCopyBtn');
   if (saveCopyBtn) saveCopyBtn.addEventListener('click', saveCopyRubric);
   recalc();
