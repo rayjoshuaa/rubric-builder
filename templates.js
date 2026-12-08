@@ -132,5 +132,69 @@ window.RUBRIC_TEMPLATES = [
         }
       ]
     }
+  },
+  {
+    id: 'essay-writing',
+    name: 'Essay / writing',
+    rubric: {
+      version: 1,
+      title: 'Essay Writing Rubric',
+      subject: '',
+      className: '',
+      teacher: '',
+      levels: [
+        { name: 'Excellent', points: '4' },
+        { name: 'Good', points: '3' },
+        { name: 'Fair', points: '2' },
+        { name: 'Needs Improvement', points: '1' }
+      ],
+      criteria: [
+        {
+          name: 'Ideas and Content',
+          cells: [
+            'Draft: Clear main idea with strong, well-chosen details and examples.',
+            'Draft: Clear main idea with some good details and examples.',
+            'Draft: Main idea is unclear in places, with few details.',
+            'Draft: No clear main idea, and almost no details.'
+          ]
+        },
+        {
+          name: 'Organisation and Structure',
+          cells: [
+            'Draft: Clear beginning, middle and end, with ideas in a sensible order.',
+            'Draft: Mostly clear order, with a beginning, middle and end.',
+            'Draft: Order is unclear in places, and some parts do not fit together.',
+            'Draft: No clear order, and the writing is hard to follow.'
+          ]
+        },
+        {
+          name: 'Language and Vocabulary',
+          cells: [
+            'Draft: Uses varied, well-chosen words that make the writing interesting to read.',
+            'Draft: Uses some good words, and the writing reads well most of the time.',
+            'Draft: Uses simple words, and the writing is plain in places.',
+            'Draft: Uses very simple or repeated words, and the writing is hard to read.'
+          ]
+        },
+        {
+          name: 'Spelling and Grammar',
+          cells: [
+            'Draft: Almost no spelling or grammar mistakes.',
+            'Draft: A few small spelling or grammar mistakes.',
+            'Draft: Several spelling or grammar mistakes that make some sentences unclear.',
+            'Draft: Many spelling or grammar mistakes that make the writing hard to understand.'
+          ]
+        },
+        {
+          name: 'Presentation and Neatness',
+          cells: [
+            'Draft: Neat and easy to read, with clear paragraphs and tidy handwriting or formatting.',
+            'Draft: Mostly neat and easy to read.',
+            'Draft: Messy in places, and some parts are hard to read.',
+            'Draft: Very messy and hard to read.'
+          ]
+        }
+      ]
+    }
   }
 ];
