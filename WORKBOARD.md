@@ -10,7 +10,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 ## Current task
 - **Task:** 8 of 48 — Template: Essay / writing
 - **Branch:** `pair/08-template-essay-writing`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added a third template, Essay / writing, to templates.js. The Templates dropdown already lists every template in templates.js, so no page change was needed. Loading it asks first, then fills the whole grid with that template (title, levels, criteria and descriptions) and updates the maximum score. The Essay / writing template has 5 starter criteria (Ideas and Content, Organisation and Structure, Language and Vocabulary, Spelling and Grammar, Presentation and Neatness) with draft descriptions marked "Draft:" in templates.js for Rica to write properly. Verified locally: the dropdown shows all three templates, loading Essay / writing fills the grid with 5 criteria and the title Essay Writing Rubric, cancelling leaves the rubric unchanged, and the Project work and Presentation templates still load with Rica's text.
 - **Rica's part (to do):**
 1. Write the real content for the Essay / writing template in templates.js: check the 5 criterion names (Ideas and Content, Organisation and Structure, Language and Vocabulary, Spelling and Grammar, Presentation and Neatness) and write the level descriptions for each one in plain, friendly teacher words. Replace the starter drafts, keep 4 levels (Excellent, Good, Fair, Needs Improvement).

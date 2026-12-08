@@ -1,9 +1,9 @@
 // Ready-made rubric templates for Rubric Builder.
 // Each template has an id, a name shown in the Templates list, and a rubric
 // in the same shape the app saves: title, levels and criteria.
-// The Project work and Presentation templates below were written by Rica in
-// plain, friendly teacher words. New templates start as a starter draft until
-// Rica writes the real text for them.
+// The Project work, Presentation and Essay / writing templates below were
+// written by Rica in plain, friendly teacher words. New templates start as
+// a starter draft until Rica writes the real text for them.
 window.RUBRIC_TEMPLATES = [
   {
     id: 'project-work',
@@ -128,6 +128,70 @@ window.RUBRIC_TEMPLATES = [
             'Listens well and answers most questions clearly.',
             'Answers some questions, but some answers are unclear or incomplete.',
             'Cannot answer questions, or does not listen to them.'
+          ]
+        }
+      ]
+    }
+  },
+  {
+    id: 'essay-writing',
+    name: 'Essay / writing',
+    rubric: {
+      version: 1,
+      title: 'Essay Writing Rubric',
+      subject: '',
+      className: '',
+      teacher: '',
+      levels: [
+        { name: 'Excellent', points: '4' },
+        { name: 'Good', points: '3' },
+        { name: 'Fair', points: '2' },
+        { name: 'Needs Improvement', points: '1' }
+      ],
+      criteria: [
+        {
+          name: 'Ideas and Content',
+          cells: [
+            'Has a clear main idea and backs it up with strong, well-chosen details and examples that make the writing interesting to read.',
+            'Has a clear main idea with some good details and examples.',
+            'Has a main idea, but it is unclear in places and there are only a few details.',
+            'Has no clear main idea, and almost no details or examples.'
+          ]
+        },
+        {
+          name: 'Organisation and Structure',
+          cells: [
+            'Has a clear beginning, middle and end, with ideas in a sensible order and paragraphs that flow well.',
+            'Has a beginning, middle and end, and the ideas are in a mostly sensible order.',
+            'The order is unclear in places, and some parts do not fit together well.',
+            'Has no clear order, and the writing is hard to follow.'
+          ]
+        },
+        {
+          name: 'Language and Vocabulary',
+          cells: [
+            'Uses varied, well-chosen words that make the writing lively and interesting to read.',
+            'Uses some good words, and the writing reads well most of the time.',
+            'Uses simple, everyday words, and the writing is plain in places.',
+            'Uses very simple or repeated words, and the writing is hard to read.'
+          ]
+        },
+        {
+          name: 'Spelling and Grammar',
+          cells: [
+            'Almost no spelling or grammar mistakes, so the writing is easy to read all the way through.',
+            'Only a few small spelling or grammar mistakes.',
+            'Several spelling or grammar mistakes that make some sentences unclear.',
+            'Many spelling or grammar mistakes that make the writing hard to understand.'
+          ]
+        },
+        {
+          name: 'Presentation and Neatness',
+          cells: [
+            'Neat and easy to read, with clear paragraphs and tidy handwriting or formatting.',
+            'Mostly neat and easy to read.',
+            'Messy in places, and some parts are hard to read.',
+            'Very messy and hard to read, with no clear paragraphs.'
           ]
         }
       ]
