@@ -196,5 +196,69 @@ window.RUBRIC_TEMPLATES = [
         }
       ]
     }
+  },
+  {
+    id: 'group-work',
+    name: 'Group work',
+    rubric: {
+      version: 1,
+      title: 'Group Work Rubric',
+      subject: '',
+      className: '',
+      teacher: '',
+      levels: [
+        { name: 'Excellent', points: '4' },
+        { name: 'Good', points: '3' },
+        { name: 'Fair', points: '2' },
+        { name: 'Needs Improvement', points: '1' }
+      ],
+      criteria: [
+        {
+          name: 'Working Together',
+          cells: [
+            'Draft: Everyone works together well, and the group gets along and helps each other.',
+            'Draft: The group works together well most of the time.',
+            'Draft: The group sometimes works together, but there are disagreements.',
+            'Draft: The group rarely works together, and members work on their own.'
+          ]
+        },
+        {
+          name: 'Sharing the Work Fairly',
+          cells: [
+            'Draft: Everyone does a fair share of the work, and no one is left out.',
+            'Draft: Most members do a fair share of the work.',
+            'Draft: The work is uneven, and one or two members do most of it.',
+            'Draft: The work is not shared, and one member does almost everything.'
+          ]
+        },
+        {
+          name: 'Listening and Respect',
+          cells: [
+            'Draft: Everyone listens to each other, and every idea is treated with respect.',
+            'Draft: Members listen to each other most of the time.',
+            'Draft: Members sometimes interrupt or ignore each other.',
+            'Draft: Members do not listen to each other, and ideas are dismissed.'
+          ]
+        },
+        {
+          name: 'Solving Problems Together',
+          cells: [
+            'Draft: The group talks through problems calmly and finds a solution together.',
+            'Draft: The group usually finds a solution when a problem comes up.',
+            'Draft: The group struggles to agree on a solution, and problems slow the work down.',
+            'Draft: The group cannot solve problems, and arguments stop the work.'
+          ]
+        },
+        {
+          name: 'Finishing on Time',
+          cells: [
+            'Draft: The group plans its time well and finishes the work on time.',
+            'Draft: The group mostly keeps to its plan and finishes nearly on time.',
+            'Draft: The group rushes at the end, and the work is only just finished.',
+            'Draft: The group does not finish the work on time.'
+          ]
+        }
+      ]
+    }
   }
 ];
