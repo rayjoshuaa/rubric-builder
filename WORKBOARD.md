@@ -10,7 +10,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 ## Current task
 - **Task:** 9 of 48 — Template: Group work
 - **Branch:** `pair/09-template-group-work`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added a fourth template, Group work, to templates.js. The Templates dropdown already lists every template in templates.js, so no page change was needed. Loading it asks first, then fills the whole grid with that template (title, levels, criteria and descriptions) and updates the maximum score. The Group work template has 5 starter criteria (Working Together, Sharing the Work Fairly, Listening and Respect, Solving Problems Together, Finishing on Time) with draft descriptions marked "Draft:" in templates.js for Rica to write properly. Verified locally: the dropdown shows all four templates, loading Group work fills the grid with 5 criteria and the title Group Work Rubric, cancelling leaves the rubric unchanged, and the Project work, Presentation and Essay / writing templates still load with Rica's text.
 - **Rica's part (to do):**
 1. Write the real content for the Group work template in templates.js: check the 5 criterion names (Working Together, Sharing the Work Fairly, Listening and Respect, Solving Problems Together, Finishing on Time) and write the level descriptions for each one in plain, friendly teacher words. Replace the starter drafts, keep 4 levels (Excellent, Good, Fair, Needs Improvement).
