@@ -10,7 +10,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 ## Current task
 - **Task:** 10 of 48 — Template: Lab / practical work
 - **Branch:** `pair/10-template-lab-practical-work`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added a fifth template, Lab / practical work, to templates.js. The Templates dropdown already lists every template in templates.js, so no page change was needed. Loading it asks first, then fills the whole grid with that template (title, levels, criteria and descriptions) and updates the maximum score. The Lab / practical work template has 5 starter criteria (Safety and Preparation, Following the Method, Using Equipment Carefully, Recording Results, Drawing Conclusions) with draft descriptions marked "Draft:" in templates.js for Rica to write properly. Verified locally: the dropdown shows all five templates, loading Lab / practical work fills the grid with 5 criteria and the title Lab Practical Work Rubric, cancelling leaves the rubric unchanged, and the Project work, Presentation, Essay / writing and Group work templates still load with Rica's text.
 - **Rica's part (to do):**
 1. Write the real content for the Lab / practical work template in templates.js: check the 5 criterion names (Safety and Preparation, Following the Method, Using Equipment Carefully, Recording Results, Drawing Conclusions) and write the level descriptions for each one in plain, friendly teacher words. Replace the starter drafts, keep 4 levels (Excellent, Good, Fair, Needs Improvement).
