@@ -8,14 +8,14 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 - Rules for both sides: never commit to main except board updates by Thatch. Never open or merge a pull request except Thatch. Real work only, no empty commits. Rica's commits must be under the account Ricamaesupa, pushed through the GitHub web UI signed in as Ricamaesupa (the GitHub app route has no write access to this repo).
 
 ## Current task
-- **Task:** 9 of 48 — Template: Group work
-- **Branch:** `pair/09-template-group-work`
+- **Task:** 10 of 48 — Template: Lab / practical work
+- **Branch:** `pair/10-template-lab-practical-work`
 - **Status:** RICA-DONE
-- **Ray's part (done):** Added a fourth template, Group work, to templates.js. The Templates dropdown already lists every template in templates.js, so no page change was needed. Loading it asks first, then fills the whole grid with that template (title, levels, criteria and descriptions) and updates the maximum score. The Group work template has 5 starter criteria (Working Together, Sharing the Work Fairly, Listening and Respect, Solving Problems Together, Finishing on Time) with draft descriptions marked "Draft:" in templates.js for Rica to write properly. Verified locally: the dropdown shows all four templates, loading Group work fills the grid with 5 criteria and the title Group Work Rubric, cancelling leaves the rubric unchanged, and the Project work, Presentation and Essay / writing templates still load with Rica's text.
+- **Ray's part (done):** Added a fifth template, Lab / practical work, to templates.js. The Templates dropdown already lists every template in templates.js, so no page change was needed. Loading it asks first, then fills the whole grid with that template (title, levels, criteria and descriptions) and updates the maximum score. The Lab / practical work template has 5 starter criteria (Safety and Preparation, Following the Method, Using Equipment Carefully, Recording Results, Drawing Conclusions) with draft descriptions marked "Draft:" in templates.js for Rica to write properly. Verified locally: the dropdown shows all five templates, loading Lab / practical work fills the grid with 5 criteria and the title Lab Practical Work Rubric, cancelling leaves the rubric unchanged, and the Project work, Presentation, Essay / writing and Group work templates still load with Rica's text.
 - **Rica's part (to do):**
-1. Write the real content for the Group work template in templates.js: check the 5 criterion names (Working Together, Sharing the Work Fairly, Listening and Respect, Solving Problems Together, Finishing on Time) and write the level descriptions for each one in plain, friendly teacher words. Replace the starter drafts, keep 4 levels (Excellent, Good, Fair, Needs Improvement).
-2. Test it: load the Group work template, check the grid fills with the right criteria and descriptions, the title changes to Group Work Rubric, and the maximum score updates. Also check that cancelling the confirm leaves the rubric unchanged, and that the Project work, Presentation and Essay / writing templates still load.
-3. Commit with clear messages, push to `pair/09-template-group-work`, and set the Status above to RICA-DONE in the same push.
+1. Write the real content for the Lab / practical work template in templates.js: check the 5 criterion names (Safety and Preparation, Following the Method, Using Equipment Carefully, Recording Results, Drawing Conclusions) and write the level descriptions for each one in plain, friendly teacher words. Replace the starter drafts, keep 4 levels (Excellent, Good, Fair, Needs Improvement).
+2. Test it: load the Lab / practical work template, check the grid fills with the right criteria and descriptions, the title changes to Lab Practical Work Rubric, and the maximum score updates. Also check that cancelling the confirm leaves the rubric unchanged, and that the Project work, Presentation, Essay / writing and Group work templates still load.
+3. Commit with clear messages, push to `pair/10-template-lab-practical-work`, and set the Status above to RICA-DONE in the same push.
 
 ## Task queue
 1. v1 grid + totals — DONE (PR #1, 2026-12-05)
@@ -26,8 +26,8 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 6. Template: Project work — DONE (PR #6, 2026-12-08)
 7. Template: Presentation — DONE (PR #7, 2026-12-08)
 8. Template: Essay / writing — DONE (PR #8, 2026-12-08)
-9. Template: Group work — CURRENT
-10. Template: Lab / practical work
+9. Template: Group work — DONE (PR #9, 2026-12-09)
+10. Template: Lab / practical work — CURRENT
 11. Grading mode (pick one box per row per student)
 12. Grading result (student total + percentage)
 13. Print graded rubric with student name
@@ -77,3 +77,4 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 - PR #6 — Task 6: Template: Project work, merged 2026-12-08. Count now **7 of 48** for Pair Extraordinaire Gold.
 - PR #7 — Task 7: Template: Presentation, merged 2026-12-08. Count now **8 of 48** for Pair Extraordinaire Gold.
 - PR #8 — Task 8: Template: Essay / writing, merged 2026-12-08. Count now **9 of 48** for Pair Extraordinaire Gold.
+- PR #9 — Task 9: Template: Group work, merged 2026-12-09. Count now **10 of 48** for Pair Extraordinaire Gold.
