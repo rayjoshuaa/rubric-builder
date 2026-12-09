@@ -74,10 +74,21 @@ Tested on 2026-12-09: loaded the Lab / practical work template and the grid fill
 - Click **Clear picks** to clear every row at once.
 - While grading mode is on, the boxes cannot be edited — click to pick instead of typing. Click **Exit grading mode** to go back to editing; your picks are cleared.
 - Adding or removing a row or column, or loading a template or a saved rubric, also clears your picks.
-- Your picks are not saved with the rubric yet, and they do not change the maximum score. The score total from your picks comes in the next step.
+- Your picks are not saved with the rubric yet, and they do not change the maximum score. The total from your picks appears as a Student score line below the grid — see **Student score** below.
 - Picked boxes keep their gold highlight on the printout, so you can print the graded rubric.
 
 Tested on 2026-12-09: turned grading mode on and picked one box in each row — only one box stayed picked per row, and clicking the picked box again cleared that row. Clear picks cleared every row. Exiting grading mode cleared the picks and the boxes were editable again. Adding a row, adding a column, and loading the Lab / practical work template each cleared the picks. No problems found.
+
+## Student score
+
+- While grading mode is on, a gold **Student score** line appears below the **Maximum score** line, under the grid. It shows the total for this student, for example "10 of 16 points (63%)".
+- The total is the points of the picked box in each row added together. Picking Excellent (4 points) in one row and Good (3 points) in another gives 7 points so far. Rows with no picked box add nothing.
+- The percentage is the total compared with the maximum score. For example, 10 points out of a maximum of 16 is 63%.
+- The total updates right away: every time you pick a box, move a pick to another box in the same row, or clear a row. Clicking **Clear picks** resets it to 0. Changing the points of a level updates it too, and adding or removing a row or column clears your picks, so the total starts again.
+- The Student score line is hidden when grading mode is off. It shows on the printout with the picked boxes, so you can print the graded rubric.
+- Your picks — and the score total — are not saved with the rubric yet. Saving the rubric saves the rubric itself, not the picks.
+
+Tested on 2026-12-09: turned grading mode on and picked one box in each row — Excellent, Good, Fair and Needs Improvement added up to 10 of 16 points (63%). Moving a pick updated the total, clicking the picked box again cleared that row and dropped the total, and Clear picks reset it to 0. Exiting grading mode hid the score line. Changing a level's points updated the total and the maximum score. Adding or removing a row or column, and loading the Lab / practical work template, each cleared the picks and reset the score to 0. With every level worth 0 points the score showed 0 of 0 points (0%). Saving the rubric saved no picks. No problems found.
 
 ## Print or save as PDF
 
