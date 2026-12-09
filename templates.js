@@ -1,9 +1,10 @@
 // Ready-made rubric templates for Rubric Builder.
 // Each template has an id, a name shown in the Templates list, and a rubric
 // in the same shape the app saves: title, levels and criteria.
-// The Project work, Presentation, Essay / writing and Group work templates
-// below were written by Rica in plain, friendly teacher words. The Lab /
-// practical work template is a starter draft for Rica to write properly.
+// The Project work, Presentation, Essay / writing, Group work and Lab /
+// practical work templates below were written by Rica in plain, friendly
+// teacher words. New templates start as a starter draft until Rica writes
+// the real text for them.
 window.RUBRIC_TEMPLATES = [
   {
     id: 'project-work',
@@ -280,46 +281,46 @@ window.RUBRIC_TEMPLATES = [
         {
           name: 'Safety and Preparation',
           cells: [
-            'Draft: Follows every safety rule, wears the right gear, and sets up the workspace carefully before starting.',
-            'Draft: Follows most safety rules and sets up the workspace with only small reminders.',
-            'Draft: Needs reminders about safety rules and sets up the workspace with help.',
-            'Draft: Ignores safety rules or starts without setting up properly.'
+            'Follows every safety rule, wears the right safety gear, and sets up the workspace carefully before starting.',
+            'Follows most safety rules, wears the right safety gear, and sets up the workspace with only a small reminder.',
+            'Needs reminders about safety rules, and sets up the workspace with help.',
+            'Ignores safety rules, or starts without setting up the workspace properly.'
           ]
         },
         {
           name: 'Following the Method',
           cells: [
-            'Draft: Follows every step of the method in order and does not skip anything.',
-            'Draft: Follows most steps of the method in order, with only small mistakes.',
-            'Draft: Misses some steps of the method or does them out of order.',
-            'Draft: Does not follow the method and skips important steps.'
+            'Follows every step of the method in order, and does not skip or rush any step.',
+            'Follows most steps of the method in order, with only small mistakes.',
+            'Misses some steps of the method, or does them out of order.',
+            'Does not follow the method, and skips important steps.'
           ]
         },
         {
           name: 'Using Equipment Carefully',
           cells: [
-            'Draft: Uses all equipment correctly and carefully, and puts it away clean and tidy.',
-            'Draft: Uses equipment correctly most of the time, and puts it away neatly.',
-            'Draft: Needs help to use equipment correctly, and leaves it untidy.',
-            'Draft: Uses equipment carelessly or breaks the rules for handling it.'
+            'Uses all equipment correctly and carefully, and puts it away clean and tidy.',
+            'Uses equipment correctly most of the time, and puts it away neatly.',
+            'Needs help to use equipment correctly, and leaves it untidy.',
+            'Uses equipment carelessly, or breaks the rules for handling it.'
           ]
         },
         {
           name: 'Recording Results',
           cells: [
-            'Draft: Records every result clearly and correctly, with neat tables or notes.',
-            'Draft: Records most results clearly, with only a few small gaps.',
-            'Draft: Records some results, but notes are messy or incomplete.',
-            'Draft: Records very few results, or the notes are missing.'
+            'Records every result clearly and correctly, with neat tables or notes that are easy to read.',
+            'Records most results clearly, with only a few small gaps.',
+            'Records some results, but the notes are messy or incomplete.',
+            'Records very few results, or the notes are missing.'
           ]
         },
         {
           name: 'Drawing Conclusions',
           cells: [
-            'Draft: Explains clearly what the results mean and links the conclusion to the evidence.',
-            'Draft: Explains what the results mean, with a mostly clear conclusion.',
-            'Draft: Gives a simple conclusion, but it is only weakly linked to the results.',
-            'Draft: Gives no clear conclusion, or the conclusion does not match the results.'
+            'Explains clearly what the results mean, and links the conclusion to the evidence.',
+            'Explains what the results mean, and gives a mostly clear conclusion.',
+            'Gives a simple conclusion, but it is only weakly linked to the results.',
+            'Gives no clear conclusion, or the conclusion does not match the results.'
           ]
         }
       ]
