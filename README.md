@@ -67,6 +67,18 @@ Tested on 2026-12-08: loaded the Group work template and the grid filled with al
 
 Tested on 2026-12-09: loaded the Lab / practical work template and the grid filled with all 5 criteria and all 20 descriptions, the title changed to Lab Practical Work Rubric, and the maximum score updated to 20 points. Cancelling the confirm left the rubric exactly as it was. The Project work, Presentation, Essay / writing and Group work templates still load with Rica's text. No problems found.
 
+## Grading mode
+
+- Click **Grading mode** above the rubric to turn grading on. The button changes to **Exit grading mode**, and a **Clear picks** button appears.
+- Click one box in each row to choose the level for this student. Only one box stays picked in each row — the picked box turns gold. Click the picked box again to clear that row.
+- Click **Clear picks** to clear every row at once.
+- While grading mode is on, the boxes cannot be edited — click to pick instead of typing. Click **Exit grading mode** to go back to editing; your picks are cleared.
+- Adding or removing a row or column, or loading a template or a saved rubric, also clears your picks.
+- Your picks are not saved with the rubric yet, and they do not change the maximum score. The score total from your picks comes in the next step.
+- Picked boxes keep their gold highlight on the printout, so you can print the graded rubric.
+
+Tested on 2026-12-09: turned grading mode on and picked one box in each row — only one box stayed picked per row, and clicking the picked box again cleared that row. Clear picks cleared every row. Exiting grading mode cleared the picks and the boxes were editable again. Adding a row, adding a column, and loading the Lab / practical work template each cleared the picks. No problems found.
+
 ## Print or save as PDF
 
 1. Click the **Print / Save as PDF** button above the rubric.

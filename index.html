@@ -96,6 +96,9 @@
     padding:8px 14px;
   }
   .grid-tools button:hover{background:#f7ecee}
+  td.picked{background:#fdf3d7;box-shadow:inset 0 0 0 2px var(--gold)}
+  td.picked textarea{background:transparent}
+  table.grading td{cursor:pointer}
   .remove-btn{
     font:inherit;font-size:13px;cursor:pointer;
     background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7);border-radius:6px;
@@ -132,6 +135,7 @@
     .remove-btn{display:none !important}
     input[type="text"],input[type="number"],textarea{border:none;padding:2px}
     thead th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    td.picked{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .total strong{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     @page{margin:14mm}
   }
@@ -201,7 +205,10 @@
     <div class="grid-tools no-print">
       <button type="button" id="addCriterionBtn">+ Add criterion</button>
       <button type="button" id="addLevelBtn">+ Add level</button>
+      <button type="button" id="gradingModeBtn">Grading mode</button>
+      <button type="button" id="clearPicksBtn" style="display:none">Clear picks</button>
     </div>
+    <p class="hint no-print" id="gradingHint" style="display:none">Grading mode is on. Click one box in each row to choose the level for this student. Click the gold box again to clear that row, or click Clear picks to start over. Adding or removing a row or column clears your picks.</p>
     <table id="rubricTable" aria-label="Rubric grid">
       <thead>
         <tr>
@@ -303,6 +310,42 @@
   function bindPointsInput(input){
     input.addEventListener('input', recalc);
   }
+  var gradingMode = false;
+  function clearPicks(){
+    body.querySelectorAll('td.picked').forEach(function(td){
+      td.classList.remove('picked');
+    });
+  }
+  function togglePick(td){
+    if (!td) return;
+    if (td.classList.contains('picked')) {
+      td.classList.remove('picked');
+      return;
+    }
+    Array.prototype.forEach.call(td.parentNode.querySelectorAll('td'), function(cell){
+      cell.classList.remove('picked');
+    });
+    td.classList.add('picked');
+  }
+  function setGradingMode(on){
+    gradingMode = !!on;
+    table.classList.toggle('grading', gradingMode);
+    body.querySelectorAll('td textarea').forEach(function(area){
+      area.readOnly = gradingMode;
+    });
+    var btn = document.getElementById('gradingModeBtn');
+    if (btn) btn.textContent = gradingMode ? 'Exit grading mode' : 'Grading mode';
+    var clearBtn = document.getElementById('clearPicksBtn');
+    if (clearBtn) clearBtn.style.display = gradingMode ? '' : 'none';
+    var hint = document.getElementById('gradingHint');
+    if (hint) hint.style.display = gradingMode ? '' : 'none';
+    if (!gradingMode) clearPicks();
+  }
+  body.addEventListener('click', function(e){
+    if (!gradingMode) return;
+    var td = e.target.closest ? e.target.closest('td') : null;
+    if (td) togglePick(td);
+  });
   function addCriterion(){
     var row = document.createElement('tr');
     var th = document.createElement('th');
@@ -324,16 +367,19 @@
       var cell = document.createElement('td');
       var area = document.createElement('textarea');
       area.placeholder = 'Describe this level';
+      area.readOnly = gradingMode;
       cell.appendChild(area);
       row.appendChild(cell);
     }
     body.appendChild(row);
+    clearPicks();
     recalc();
     updateRemoveButtons();
   }
   function removeCriterion(row){
     if (criterionCount() <= 1) return;
     row.remove();
+    clearPicks();
     recalc();
     updateRemoveButtons();
   }
@@ -369,9 +415,11 @@
       var cell = document.createElement('td');
       var area = document.createElement('textarea');
       area.placeholder = 'Describe this level';
+      area.readOnly = gradingMode;
       cell.appendChild(area);
       row.appendChild(cell);
     });
+    clearPicks();
     recalc();
     updateRemoveButtons();
   }
@@ -382,6 +430,7 @@
     body.querySelectorAll('tr').forEach(function(row){
       row.children[index].remove();
     });
+    clearPicks();
     recalc();
     updateRemoveButtons();
   }
@@ -439,6 +488,7 @@
   function applyRubric(data){
     if (!data || !Array.isArray(data.levels) || !data.levels.length ||
         !Array.isArray(data.criteria) || !data.criteria.length) return false;
+    clearPicks();
     while (levelCount() < data.levels.length) addLevel();
     while (levelCount() > data.levels.length) {
       removeLevel(table.querySelector('thead tr').lastElementChild);
@@ -600,6 +650,8 @@
   });
   document.getElementById('addCriterionBtn').addEventListener('click', addCriterion);
   document.getElementById('addLevelBtn').addEventListener('click', addLevel);
+  document.getElementById('gradingModeBtn').addEventListener('click', function(){ setGradingMode(!gradingMode); });
+  document.getElementById('clearPicksBtn').addEventListener('click', clearPicks);
   document.getElementById('saveRubricBtn').addEventListener('click', saveRubric);
   document.getElementById('loadTemplateBtn').addEventListener('click', loadTemplate);
   fillTemplateSelect();

@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 11 of 48 — Grading mode (pick one box per row per student)
 - **Branch:** `pair/11-grading-mode`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added Grading mode to index.html. A 'Grading mode' button in the grid tools turns grading on: each cell in the grid becomes clickable, clicking one box in a row picks it (gold highlight) and only one box per row stays picked, clicking the picked box again clears that row, and a 'Clear picks' button clears every row. While grading is on, the cell text boxes are read-only so clicks pick instead of editing. Exiting grading mode clears the picks. Adding or removing a row or column, or loading a template or saved rubric, also clears the picks. Picked boxes keep their gold highlight on the printout. Verified locally: 40 jsdom tests pass (pick, move and clear per row, two rows at once, Clear picks, read-only while grading, exit restores editing, grid changes and template load clear picks, Lab template still loads with Rica's text, save still works).
 - **Rica's part (to do):**
   1. Check the grading-mode wording on the page: the hint under the grid tools ('Grading mode is on. Click one box in each row to pick the level for this student. Click the picked box again to clear that row. Adding or removing a row or column clears your picks.') — rewrite it in plain, friendly teacher words if it can be clearer, keeping it short.
