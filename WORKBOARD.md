@@ -10,15 +10,15 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 ## Current task
 
-- **Task:** 11 of 48 — Grading mode (pick one box per row per student)
-- **Branch:** `pair/11-grading-mode`
-- **Status:** RICA-DONE
-- **Ray's part (done):** Added Grading mode to index.html. A 'Grading mode' button in the grid tools turns grading on: each cell in the grid becomes clickable, clicking one box in a row picks it (gold highlight) and only one box per row stays picked, clicking the picked box again clears that row, and a 'Clear picks' button clears every row. While grading is on, the cell text boxes are read-only so clicks pick instead of editing. Exiting grading mode clears the picks. Adding or removing a row or column, or loading a template or saved rubric, also clears the picks. Picked boxes keep their gold highlight on the printout. Verified locally: 40 jsdom tests pass (pick, move and clear per row, two rows at once, Clear picks, read-only while grading, exit restores editing, grid changes and template load clear picks, Lab template still loads with Rica's text, save still works).
+- **Task:** 12 of 48 — Score total from picks (adds up the picked boxes)
+- **Branch:** `pair/12-score-total-from-picks`
+- **Status:** WAITING
+- **Ray's part (done):** Added a 'Student score' result line to index.html. In grading mode, a gold 'Student score' line under the Maximum score shows the total points of the picked boxes, out of the maximum score, with a percentage (for example '10 of 16 points (63%)'). It updates on every pick, when a pick is moved or cleared, when 'Clear picks' is used, when the level points change, and when rows or columns are added or removed (which clear the picks). It is hidden when grading mode is off, and it shows on the printout with the picked boxes. Verified locally: 30 jsdom tests pass (totals, percentage rounding, move and clear picks, points change, add and remove row, template load clears the score, Lab template still loads with Rica's text, save still works, zero-maximum edge case).
 - **Rica's part (to do):**
-  1. Check the grading-mode wording on the page: the hint under the grid tools ('Grading mode is on. Click one box in each row to pick the level for this student. Click the picked box again to clear that row. Adding or removing a row or column clears your picks.') — rewrite it in plain, friendly teacher words if it can be clearer, keeping it short.
-  2. Test it: turn grading mode on, pick one box in each row, check only one box stays picked per row, clicking the picked box again clears that row, 'Clear picks' clears every row, and exiting grading mode clears the picks and the boxes are editable again. Also check that loading a template clears the picks.
-  3. Write a short 'Grading mode' guide in README.md: how to turn it on, pick one box per row, clear picks, and that picks are not saved with the rubric yet (the score total comes in the next task).
-  4. Commit with clear messages, push to pair/11-grading-mode, and set the Status above to RICA-DONE in the same push.
+  1. Check the Student score wording on the page ('Student score' and 'X of Y points (Z%)') — rewrite it in plain, friendly teacher words if it can be clearer, keeping it short.
+  2. Test it: turn grading mode on, pick one box in each row, check the total adds up the picked boxes' points, the percentage matches the maximum score, moving a pick in a row updates the total, clicking the picked box again clears that row and drops the total, 'Clear picks' resets it to 0, and exiting grading mode hides the score line.
+  3. Write a short 'Student score' guide in README.md: how the total is worked out from the picked boxes, what the percentage means, and that picks are not saved with the rubric yet.
+  4. Commit with clear messages, push to pair/12-score-total-from-picks, and set the Status above to RICA-DONE in the same push.
 
 ## Task queue
 
@@ -32,8 +32,8 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 8. Template: Assignment (starter template) — DONE (PR #8, 2026-12-08)
 9. Template: Quiz / test — DONE (PR #9, 2026-12-08)
 10. Template: Lab / practical work — DONE (PR #10, 2026-12-09)
-11. Grading mode (pick one box per row per student) — CURRENT
-12. Score total from picks (adds up the picked boxes)
+11. Grading mode (pick one box per row per student) — DONE (PR #11, 2026-12-09)
+12. Score total from picks (adds up the picked boxes) — CURRENT
 13. Student name field on the rubric
 14. Comment box per row
 15. Template: Project / performance task
@@ -83,3 +83,4 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 - PR #8 — Task 8: Template: Assignment, merged 2026-12-08. Count now **9 of 48** for Pair Extraordinaire Gold.
 - PR #9 — Task 9: Template: Quiz / test, merged 2026-12-08. Count now **10 of 48** for Pair Extraordinaire Gold.
 - PR #10 — Task 10: Template: Lab / practical work, merged 2026-12-09. Count now **11 of 48** for Pair Extraordinaire Gold.
+- PR #11 — Task 11: Grading mode (pick one box per row per student), merged 2026-12-09. Count now **12 of 48** for Pair Extraordinaire Gold.
