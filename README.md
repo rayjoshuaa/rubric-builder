@@ -100,6 +100,24 @@ Tested on 2026-12-09: turned grading mode on and picked one box in each row — 
 
 Tested on 2026-12-09: turned grading mode on and picked one box in each row — Excellent, Good, Fair and Needs Improvement added up to 10 of 16 points (63%). Moving a pick updated the total, clicking the picked box again cleared that row and dropped the total, and Clear picks reset it to 0. Exiting grading mode hid the score line. Changing a level's points updated the total and the maximum score. Adding or removing a row or column, and loading the Lab / practical work template, each cleared the picks and reset the score to 0. With every level worth 0 points the score showed 0 of 0 points (0%). Saving the rubric saved no picks. No problems found.
 
+## Grade
+
+- While grading mode is on, a **Grade** line appears below the **Student score** line, under the grid. It shows a letter, a plain word, and Pass or Fail — for example "A · Excellent · Pass".
+- The grade comes from the percentage of the maximum score. The cut-offs are:
+  - 90% and up — A · Excellent · Pass
+  - 80–89% — B · Good · Pass
+  - 70–79% — C · Satisfactory · Pass
+  - 60–69% — D · Needs improvement · Pass
+  - 50–59% — F · Just passing · Pass
+  - Below 50% — F · Not yet passing · Fail
+- A student passes at 50% and up. Below 50% the grade is Fail.
+- 50–59% says "Just passing" rather than "Not yet passing", because the student has passed at 50% — the word now matches the Pass result.
+- With no boxes picked yet, the Grade line asks you to pick a box in each row. It updates right away every time you pick a box, move a pick to another box, or clear a row, and **Clear picks** brings the prompt back.
+- The Grade line is hidden when grading mode is off. It shows on the printout with the score and the picked boxes, so you can print the graded rubric.
+- The grade is worked out from your picks, so it is not saved with the rubric yet — just like the picks and the score total.
+
+Tested on 2026-12-10: turned grading mode on and picked the best box in every row — 16 of 16 points (100%) showed "A · Excellent · Pass". Picking the lowest box in every row gave 4 of 16 points (25%) and "F · Not yet passing · Fail". Picking 4+3+2+1 gave 10 of 16 points (63%) and "D · Needs improvement · Pass", and 3+2+2+1 gave 8 of 16 points (50%) and "F · Just passing · Pass". Moving a pick updated the grade, clearing all picks brought back the "Pick a box in each row to see the grade." prompt, and exiting grading mode hid the Grade line. No problems found.
+
 ## Comment box
 
 - Under each criterion name there is a comment box — a short note about this student on that criterion, for example "Great progress on explaining ideas — keep practising the examples."
