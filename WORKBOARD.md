@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 12 of 48 — Score total from picks (adds up the picked boxes)
 - **Branch:** `pair/12-score-total-from-picks`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added a 'Student score' result line to index.html. In grading mode, a gold 'Student score' line under the Maximum score shows the total points of the picked boxes, out of the maximum score, with a percentage (for example '10 of 16 points (63%)'). It updates on every pick, when a pick is moved or cleared, when 'Clear picks' is used, when the level points change, and when rows or columns are added or removed (which clear the picks). It is hidden when grading mode is off, and it shows on the printout with the picked boxes. Verified locally: 30 jsdom tests pass (totals, percentage rounding, move and clear picks, points change, add and remove row, template load clears the score, Lab template still loads with Rica's text, save still works, zero-maximum edge case).
 - **Rica's part (to do):**
   1. Check the Student score wording on the page ('Student score' and 'X of Y points (Z%)') — rewrite it in plain, friendly teacher words if it can be clearer, keeping it short.
