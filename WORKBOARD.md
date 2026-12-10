@@ -10,15 +10,15 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 ## Current task
 
-- **Task:** 13 of 48 — Student name field on the rubric
-- **Branch:** `pair/13-student-name-field`
+- **Task:** 14 of 48 — Comment box per row
+- **Branch:** `pair/14-comment-box-per-row`
 - **Status:** RICA-DONE
-- **Ray's part (done):** Added a Student name field to index.html. A full-width Student name box sits under Subject, Class and Teacher in the rubric header, so it shows on the printout with the rubric. In grading mode the gold Student score line shows the student's name when one is typed (for example "Student score: Maria Santos"), updating live as the name is typed, and it goes back to plain "Student score" when the name is cleared. The name is saved with the rubric (Save rubric and My Rubrics copies) and comes back on reload; loading a template clears it for a fresh student. Verified locally: 21 jsdom tests pass (field present and printable, label shows and hides with the name, score totals still work, save and reload round-trip, template load clears the name, Lab template still loads with Rica's text, My Rubrics copy keeps the name).
+- **Ray's part (done):** Added a comment box under each criterion name in index.html. Every row has a short comment box under its name, for a short note about this student on that criterion. The comment prints with the rubric and is saved with it (Save rubric and My Rubrics copies) and comes back on reload; loading a template clears the comments for a fresh student. Adding a row adds an empty comment box, and removing a row removes its comment. In grading mode the comment boxes stay editable, and clicking one does not pick a cell. Verified locally: 28 jsdom tests pass (one box per row, save and reload round-trip, My Rubrics copy keeps comments, template load clears them, add and remove rows, editable in grading mode, score totals still work, Lab template still loads with Rica's text, older saves without comments still load).
 - **Rica's part (to do):**
-  1. Check the Student name label and placeholder ("e.g. Maria Santos") and rewrite it in plain, friendly teacher words if it can be clearer, keeping it short.
-  2. Test it: type a student name, turn grading mode on, check the score line shows the name, pick boxes and check the total still adds up, clear the name and check the label goes back to plain "Student score", save the rubric and reload the page to check the name comes back, load a template and check the name clears.
-  3. Write a short "Student name" guide in README.md: where to type the name, that it shows on the printout and with the score in grading mode, and that it is saved with the rubric.
-  4. Commit with clear messages, push to pair/13-student-name-field, and set the Status above to RICA-DONE in the same push.
+  1. Check the comment box placeholder ("Add a comment for this criterion (optional)") and rewrite it in plain, friendly teacher words if it can be clearer, keeping it short.
+  2. Test it: type a short comment under a criterion, turn grading mode on and check the box stays editable and clicking it does not pick a cell, pick boxes and check the total still adds up, save the rubric and reload the page to check the comment comes back, load a template and check the comments clear.
+  3. Write a short "Comment box" guide in README.md: where to type the comment, that it prints with the rubric and is saved with it.
+  4. Commit with clear messages, push to pair/14-comment-box-per-row, and set the Status above to RICA-DONE in the same push.
 
 ## Task queue
 
@@ -34,8 +34,8 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 10. Template: Lab / practical work — DONE (PR #10, 2026-12-09)
 11. Grading mode (pick one box per row per student) — DONE (PR #11, 2026-12-09)
 12. Score total from picks (adds up the picked boxes) — DONE (PR #12, 2026-12-10)
-13. Student name field on the rubric — CURRENT
-14. Comment box per row
+13. Student name field on the rubric — DONE (PR #13, 2026-12-10)
+14. Comment box per row — CURRENT
 15. Grade descriptors (A/B/C/D or Pass/Fail) per total
 16. Rubric duplication (copy a rubric)
 17. Rubric templates gallery (more templates)
@@ -85,3 +85,4 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 - PR #10 — Task 10: Template: Lab / practical work, merged 2026-12-09. Count now **11 of 48** for Pair Extraordinaire Gold.
 - PR #11 — Task 11: Grading mode (pick one box per row per student), merged 2026-12-09. Count now **12 of 48** for Pair Extraordinaire Gold.
 - PR #12 — Task 12: Score total from picks (adds up the picked boxes), merged 2026-12-10. Count now 13 of 48 for Pair Extraordinaire Gold.
+- PR #13 — Task 13: Student name field on the rubric, merged 2026-12-10. Count now 14 of 48 for Pair Extraordinaire Gold.
