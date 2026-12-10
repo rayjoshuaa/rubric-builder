@@ -199,6 +199,10 @@
         <label for="teacherField">Teacher</label>
         <input type="text" id="teacherField" placeholder="Teacher name">
       </div>
+      <div class="full">
+        <label for="studentField">Student name</label>
+        <input type="text" id="studentField" placeholder="e.g. Maria Santos">
+      </div>
     </div>
   </section>
 
@@ -209,7 +213,7 @@
       <button type="button" id="gradingModeBtn">Grading mode</button>
       <button type="button" id="clearPicksBtn" style="display:none">Clear picks</button>
     </div>
-    <p class="hint no-print" id="gradingHint" style="display:none">Grading mode is on. Click one box in each row to choose the level for this student. Click the gold box again to clear that row, or click Clear picks to start over. Your total appears below the grid as you pick. Adding or removing a row or column clears your picks.</p>
+    <p class="hint no-print" id="gradingHint" style="display:none">Grading mode is on. Click one box in each row to choose the level for this student. Click the gold box again to clear that row, or click Clear picks to start over. Your total appears below the grid as you pick. If you typed the student's name above, it shows next to the total. Adding or removing a row or column clears your picks.</p>
     <table id="rubricTable" aria-label="Rubric grid">
       <thead>
         <tr>
@@ -273,7 +277,7 @@
       <strong><span id="maxScore">16</span> points</strong>
     </div>
     <div class="total score" id="scoreResult" style="display:none">
-      <span>Student score</span>
+      <span id="scoreLabel">Student score</span>
       <strong><span id="pickedScore">0</span> of <span id="pickedMax">16</span> points (<span id="pickedPct">0</span>%)</strong>
     </div>
     <p class="hint no-print">The maximum score is the number of criteria times the highest level points. Change any points box and it updates right away. Use + Add criterion to add a row and + Add level to add a column. Each row and column has its own Remove button, and at least one row and one column always stay.</p>
@@ -307,6 +311,9 @@
     var result = document.getElementById('scoreResult');
     if (!result) return;
     result.style.display = gradingMode ? '' : 'none';
+    var name = (document.getElementById('studentField').value || '').trim();
+    var label = document.getElementById('scoreLabel');
+    if (label) label.textContent = name ? 'Student score: ' + name : 'Student score';
     if (!gradingMode) return;
     var max = parseFloat(document.getElementById('maxScore').textContent) || 0;
     var total = 0;
@@ -491,6 +498,7 @@
       subject: document.getElementById('subjectField').value,
       className: document.getElementById('classField').value,
       teacher: document.getElementById('teacherField').value,
+      studentName: document.getElementById('studentField').value,
       levels: levels,
       criteria: criteria,
       savedAt: new Date().toISOString()
@@ -529,6 +537,7 @@
     document.getElementById('subjectField').value = data.subject || '';
     document.getElementById('classField').value = data.className || '';
     document.getElementById('teacherField').value = data.teacher || '';
+    document.getElementById('studentField').value = data.studentName || '';
     var headerCells = table.querySelectorAll('thead tr th:not(:first-child)');
     data.levels.forEach(function(level, i){
       var th = headerCells[i];
@@ -670,6 +679,7 @@
     }
   }
   document.querySelectorAll('.level-points').forEach(bindPointsInput);
+  document.getElementById('studentField').addEventListener('input', updateScore);
   document.querySelectorAll('.remove-level').forEach(function(btn){
     btn.addEventListener('click', function(){ removeLevel(btn.closest('th')); });
   });

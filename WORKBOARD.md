@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 13 of 48 — Student name field on the rubric
 - **Branch:** `pair/13-student-name-field`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added a Student name field to index.html. A full-width Student name box sits under Subject, Class and Teacher in the rubric header, so it shows on the printout with the rubric. In grading mode the gold Student score line shows the student's name when one is typed (for example "Student score: Maria Santos"), updating live as the name is typed, and it goes back to plain "Student score" when the name is cleared. The name is saved with the rubric (Save rubric and My Rubrics copies) and comes back on reload; loading a template clears it for a fresh student. Verified locally: 21 jsdom tests pass (field present and printable, label shows and hides with the name, score totals still work, save and reload round-trip, template load clears the name, Lab template still loads with Rica's text, My Rubrics copy keeps the name).
 - **Rica's part (to do):**
   1. Check the Student name label and placeholder ("e.g. Maria Santos") and rewrite it in plain, friendly teacher words if it can be clearer, keeping it short.
