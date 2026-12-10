@@ -10,15 +10,15 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 ## Current task
 
-- **Task:** 14 of 48 — Comment box per row
-- **Branch:** `pair/14-comment-box-per-row`
+- **Task:** 15 of 48 — Grade descriptors (A/B/C/D or Pass/Fail) per total
+- **Branch:** `pair/15-grade-descriptors`
 - **Status:** RICA-DONE
-- **Ray's part (done):** Added a comment box under each criterion name in index.html. Every row has a short comment box under its name, for a short note about this student on that criterion. The comment prints with the rubric and is saved with it (Save rubric and My Rubrics copies) and comes back on reload; loading a template clears the comments for a fresh student. Adding a row adds an empty comment box, and removing a row removes its comment. In grading mode the comment boxes stay editable, and clicking one does not pick a cell. Verified locally: 28 jsdom tests pass (one box per row, save and reload round-trip, My Rubrics copy keeps comments, template load clears them, add and remove rows, editable in grading mode, score totals still work, Lab template still loads with Rica's text, older saves without comments still load).
+- **Ray's part (done):** Added a Grade line under the Student score in index.html. In grading mode, once at least one box is picked, it shows the letter grade, a plain word, and Pass/Fail from the percentage: 90%+ = A · Excellent · Pass, 80%+ = B · Good · Pass, 70%+ = C · Satisfactory · Pass, 60%+ = D · Needs improvement · Pass, 50-59% = F · Not yet passing · Pass, under 50% = F · Not yet passing · Fail. With no picks it asks to pick a box in each row. It updates on every pick/move/clear, shows only in grading mode, and prints with the score. Verified locally: 10 jsdom tests pass (hidden before grading, prompt with no picks, 100% = A Excellent Pass, 25% = F Not yet passing Fail, Clear picks resets the prompt, hidden after exiting grading mode, comment boxes from Task 14 still present).
 - **Rica's part (to do):**
-  1. Check the comment box placeholder ("Add a comment for this criterion (optional)") and rewrite it in plain, friendly teacher words if it can be clearer, keeping it short.
-  2. Test it: type a short comment under a criterion, turn grading mode on and check the box stays editable and clicking it does not pick a cell, pick boxes and check the total still adds up, save the rubric and reload the page to check the comment comes back, load a template and check the comments clear.
-  3. Write a short "Comment box" guide in README.md: where to type the comment, that it prints with the rubric and is saved with it.
-  4. Commit with clear messages, push to pair/14-comment-box-per-row, and set the Status above to RICA-DONE in the same push.
+  1. Check the grade words (Excellent / Good / Satisfactory / Needs improvement / Not yet passing) and the cut-offs (90/80/70/60, Pass at 50%) and rewrite any word in plain, friendly teacher words if it can be clearer.
+  2. Test it: turn grading mode on, pick the best box in each row and check it shows A · Excellent · Pass, pick the lowest boxes and check the grade drops, clear the picks and check the prompt comes back, and check the Grade line prints with the score.
+  3. Write a short "Grade" guide in README.md: where the grade shows, what the letters and Pass/Fail mean, and the percentage cut-offs.
+  4. Commit with clear messages, push to pair/15-grade-descriptors, and set the Status above to RICA-DONE in the same push.
 
 ## Task queue
 
@@ -35,8 +35,8 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 11. Grading mode (pick one box per row per student) — DONE (PR #11, 2026-12-09)
 12. Score total from picks (adds up the picked boxes) — DONE (PR #12, 2026-12-10)
 13. Student name field on the rubric — DONE (PR #13, 2026-12-10)
-14. Comment box per row — CURRENT
-15. Grade descriptors (A/B/C/D or Pass/Fail) per total
+14. Comment box per row — DONE (PR #14, 2026-12-10)
+15. Grade descriptors (A/B/C/D or Pass/Fail) per total — CURRENT
 16. Rubric duplication (copy a rubric)
 17. Rubric templates gallery (more templates)
 18. Export rubric as PDF (browser print to PDF)
@@ -86,3 +86,4 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 - PR #11 — Task 11: Grading mode (pick one box per row per student), merged 2026-12-09. Count now **12 of 48** for Pair Extraordinaire Gold.
 - PR #12 — Task 12: Score total from picks (adds up the picked boxes), merged 2026-12-10. Count now 13 of 48 for Pair Extraordinaire Gold.
 - PR #13 — Task 13: Student name field on the rubric, merged 2026-12-10. Count now 14 of 48 for Pair Extraordinaire Gold.
+- PR #14 — Task 14: Comment box per row, merged 2026-12-10. Count now 15 of 48 for Pair Extraordinaire Gold.
