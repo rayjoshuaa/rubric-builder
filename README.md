@@ -11,11 +11,21 @@ A free, simple rubric maker for teachers. Build a grading rubric in your browser
 ## How to build a rubric
 
 1. Open `index.html` in your browser.
-2. Type a title, subject, class, and your name at the top.
+2. Type a title, subject, class, your name, and the student's name at the top.
 3. Rename the criteria to match what you are grading, for example Content Knowledge or Presentation.
 4. Write a short description in each box to say what that level looks like.
 5. Change the level names or points if you want different ones.
 6. Print it or save it as a PDF when you are done (see below).
+
+## Student name
+
+- Type the student's name in the **Student name** box at the top of the rubric, under Subject, Class and Teacher.
+- The name shows on the printout with the rest of the rubric, so each printed copy is marked with who it is for.
+- In grading mode, the name shows next to the score — for example "Student score: Maria Santos". Clear the name and the line goes back to plain "Student score".
+- The name is saved with the rubric. It comes back when you open the page again, and it is kept in a saved copy in My Rubrics.
+- Loading a template clears the name, so you start fresh for the next student.
+
+Tested on 2026-12-10: typed a student name, turned grading mode on and the score line showed the name, picked one box in each row and the total still added up to 10 of 16 points (63%), changed the name and the score line updated right away, cleared the name and the line went back to plain "Student score", saved the rubric and opened the page again and the name came back, saved a copy in My Rubrics and the name was kept, and loaded the Lab / practical work template and the name cleared. No problems found.
 
 ## How the maximum score works
 
@@ -33,7 +43,7 @@ Tested in the browser on 2026-12-06: adding and removing a row and a column both
 ## Save your rubric
 
 - Click **Save rubric** above the rubric to save it in your browser. You will see a note like "Saved on Dec 6, 2026, 11:58 AM. It will open again next time you visit this page."
-- The next time you open the page, your saved rubric loads by itself — the title, subject, class, teacher name, level names and points, criteria, and all the descriptions come back exactly as you saved them.
+- The next time you open the page, your saved rubric loads by itself — the title, subject, class, teacher name, student name, level names and points, criteria, and all the descriptions come back exactly as you saved them.
 - The saved rubric stays in this browser only. If you open the page in a different browser or on a different computer, you will see the starting rubric instead.
 - If the saved data is damaged, the page just shows the starting rubric.
 
