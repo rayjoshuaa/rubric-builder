@@ -43,7 +43,7 @@ Tested in the browser on 2026-12-06: adding and removing a row and a column both
 ## Save your rubric
 
 - Click **Save rubric** above the rubric to save it in your browser. You will see a note like "Saved on Dec 6, 2026, 11:58 AM. It will open again next time you visit this page."
-- The next time you open the page, your saved rubric loads by itself — the title, subject, class, teacher name, student name, level names and points, criteria, and all the descriptions come back exactly as you saved them.
+- The next time you open the page, your saved rubric loads by itself — the title, subject, class, teacher name, student name, level names and points, criteria, and all the descriptions and comments come back exactly as you saved them.
 - The saved rubric stays in this browser only. If you open the page in a different browser or on a different computer, you will see the starting rubric instead.
 - If the saved data is damaged, the page just shows the starting rubric.
 
@@ -99,6 +99,16 @@ Tested on 2026-12-09: turned grading mode on and picked one box in each row — 
 - Your picks — and the score total — are not saved with the rubric yet. Saving the rubric saves the rubric itself, not the picks.
 
 Tested on 2026-12-09: turned grading mode on and picked one box in each row — Excellent, Good, Fair and Needs Improvement added up to 10 of 16 points (63%). Moving a pick updated the total, clicking the picked box again cleared that row and dropped the total, and Clear picks reset it to 0. Exiting grading mode hid the score line. Changing a level's points updated the total and the maximum score. Adding or removing a row or column, and loading the Lab / practical work template, each cleared the picks and reset the score to 0. With every level worth 0 points the score showed 0 of 0 points (0%). Saving the rubric saved no picks. No problems found.
+
+## Comment box
+
+- Under each criterion name there is a comment box — a short note about this student on that criterion, for example "Great progress on explaining ideas — keep practising the examples."
+- The comment prints with the rubric, so it shows on the printed copy and in the PDF.
+- The comment is saved with the rubric. It comes back when you open the page again, and it is kept in a saved copy in My Rubrics.
+- Loading a template clears the comments, so you start fresh for the next student.
+- In grading mode the comment boxes still work — click one to type a note, and it will not pick a box. Adding a row adds an empty comment box, and removing a row removes its comment too.
+
+Tested on 2026-12-10: typed a short comment under a criterion, turned grading mode on and the box stayed editable and clicking it picked no box, picked one box in each row and the total still added up to 10 of 16 points (63%), saved the rubric and opened the page again and the comment came back, saved a copy in My Rubrics and the comment was kept, and loaded the Lab / practical work template and the comments cleared. No problems found.
 
 ## Print or save as PDF
 

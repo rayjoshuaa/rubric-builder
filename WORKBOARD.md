@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 14 of 48 — Comment box per row
 - **Branch:** `pair/14-comment-box-per-row`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added a comment box under each criterion name in index.html. Every row has a short comment box under its name, for a short note about this student on that criterion. The comment prints with the rubric and is saved with it (Save rubric and My Rubrics copies) and comes back on reload; loading a template clears the comments for a fresh student. Adding a row adds an empty comment box, and removing a row removes its comment. In grading mode the comment boxes stay editable, and clicking one does not pick a cell. Verified locally: 28 jsdom tests pass (one box per row, save and reload round-trip, My Rubrics copy keeps comments, template load clears them, add and remove rows, editable in grading mode, score totals still work, Lab template still loads with Rica's text, older saves without comments still load).
 - **Rica's part (to do):**
   1. Check the comment box placeholder ("Add a comment for this criterion (optional)") and rewrite it in plain, friendly teacher words if it can be clearer, keeping it short.

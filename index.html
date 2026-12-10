@@ -55,6 +55,11 @@
   thead th .pts input{width:46px;text-align:center;background:#fff;color:var(--ink);border-radius:4px;font-size:13px}
   tbody th{background:#faf7f0;text-align:left;width:170px}
   tbody th input{font-weight:bold}
+  .criterion-comment{
+    width:100%;min-height:44px;margin-top:6px;
+    font-size:13px;font-weight:normal;line-height:1.4;
+    border:1px solid var(--line);border-radius:6px;padding:6px 8px;
+  }
   td textarea{min-height:74px;border:none;padding:2px}
   td textarea:focus{outline:2px solid var(--gold)}
   .total{
@@ -213,7 +218,7 @@
       <button type="button" id="gradingModeBtn">Grading mode</button>
       <button type="button" id="clearPicksBtn" style="display:none">Clear picks</button>
     </div>
-    <p class="hint no-print" id="gradingHint" style="display:none">Grading mode is on. Click one box in each row to choose the level for this student. Click the gold box again to clear that row, or click Clear picks to start over. Your total appears below the grid as you pick. If you typed the student's name above, it shows next to the total. Adding or removing a row or column clears your picks.</p>
+    <p class="hint no-print" id="gradingHint" style="display:none">Grading mode is on. Click one box in each row to choose the level for this student. Click the gold box again to clear that row, or click Clear picks to start over. Your total appears below the grid as you pick. If you typed the student's name above, it shows next to the total. The comment box under each criterion name still works in grading mode — click it to type a note, and it will not pick a box. Adding or removing a row or column clears your picks.</p>
     <table id="rubricTable" aria-label="Rubric grid">
       <thead>
         <tr>
@@ -242,28 +247,28 @@
       </thead>
       <tbody id="rubricBody">
         <tr>
-          <th><input type="text" class="criterion-name" value="Content Knowledge"><br><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
+          <th><input type="text" class="criterion-name" value="Content Knowledge"><br><textarea class="criterion-comment" placeholder="Add a short note about this student (optional)"></textarea><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
           <td><textarea placeholder="Describe this level">Shows a deep and correct understanding of the topic. Explains ideas clearly and uses facts and examples well.</textarea></td>
           <td><textarea placeholder="Describe this level">Shows a good understanding of the topic. Most ideas are correct and clearly explained.</textarea></td>
           <td><textarea placeholder="Describe this level">Shows a basic understanding of the topic. Some ideas are correct, but others are missing or unclear.</textarea></td>
           <td><textarea placeholder="Describe this level">Shows little understanding of the topic. Ideas are missing, incorrect, or very unclear.</textarea></td>
         </tr>
         <tr>
-          <th><input type="text" class="criterion-name" value="Quality of Work"><br><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
+          <th><input type="text" class="criterion-name" value="Quality of Work"><br><textarea class="criterion-comment" placeholder="Add a short note about this student (optional)"></textarea><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
           <td><textarea placeholder="Describe this level">Work is complete, careful, and correct. It is finished to a high standard.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is mostly complete and careful, with only a few small mistakes.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is partly complete. Several mistakes or missing parts make it hard to follow.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is incomplete or rushed, with many mistakes and missing parts.</textarea></td>
         </tr>
         <tr>
-          <th><input type="text" class="criterion-name" value="Presentation"><br><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
+          <th><input type="text" class="criterion-name" value="Presentation"><br><textarea class="criterion-comment" placeholder="Add a short note about this student (optional)"></textarea><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
           <td><textarea placeholder="Describe this level">Work is neat, well organised, and easy to read or follow.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is mostly neat and organised, and easy to follow.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is sometimes hard to read or follow. The layout is unclear in places.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is messy or hard to follow, and the layout is unclear.</textarea></td>
         </tr>
         <tr>
-          <th><input type="text" class="criterion-name" value="Effort and Participation"><br><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
+          <th><input type="text" class="criterion-name" value="Effort and Participation"><br><textarea class="criterion-comment" placeholder="Add a short note about this student (optional)"></textarea><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
           <td><textarea placeholder="Describe this level">Always tries hard, stays focused, and joins in fully.</textarea></td>
           <td><textarea placeholder="Describe this level">Usually tries hard and joins in, and stays focused most of the time.</textarea></td>
           <td><textarea placeholder="Describe this level">Sometimes tries hard and joins in, but needs reminders to stay focused.</textarea></td>
@@ -280,7 +285,7 @@
       <span id="scoreLabel">Student score</span>
       <strong><span id="pickedScore">0</span> of <span id="pickedMax">16</span> points (<span id="pickedPct">0</span>%)</strong>
     </div>
-    <p class="hint no-print">The maximum score is the number of criteria times the highest level points. Change any points box and it updates right away. Use + Add criterion to add a row and + Add level to add a column. Each row and column has its own Remove button, and at least one row and one column always stay.</p>
+    <p class="hint no-print">The maximum score is the number of criteria times the highest level points. Change any points box and it updates right away. Use + Add criterion to add a row and + Add level to add a column. Each row and column has its own Remove button, and at least one row and one column always stay. Each row has a comment box under its name for a short note about this student on that criterion — it prints with the rubric and is saved with it.</p>
   </section>
 
   <footer class="app">Rubric Builder — made by Ray Joshua and Rica Mae Supa, for teachers everywhere.</footer>
@@ -390,6 +395,10 @@
     name.value = 'New criterion';
     th.appendChild(name);
     th.appendChild(document.createElement('br'));
+    var comment = document.createElement('textarea');
+    comment.className = 'criterion-comment';
+    comment.placeholder = 'Add a short note about this student (optional)';
+    th.appendChild(comment);
     var remove = document.createElement('button');
     remove.type = 'button';
     remove.className = 'remove-btn remove-criterion';
@@ -485,6 +494,10 @@
       function(row){
         return {
           name: row.querySelector('.criterion-name').value,
+          comment: (function(){
+            var box = row.querySelector('.criterion-comment');
+            return box ? box.value : '';
+          })(),
           cells: Array.prototype.map.call(
             row.querySelectorAll('td textarea'),
             function(area){ return area.value; }
@@ -550,6 +563,8 @@
       var row = rows[i];
       if (!row) return;
       row.querySelector('.criterion-name').value = criterion.name || '';
+      var commentBox = row.querySelector('.criterion-comment');
+      if (commentBox) commentBox.value = criterion.comment || '';
       var areas = row.querySelectorAll('td textarea');
       (criterion.cells || []).forEach(function(text, j){
         if (areas[j]) areas[j].value = text || '';
