@@ -10,16 +10,15 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 ## Current task
 
-- **Task:** 17 of 48 — Rubric templates gallery (more templates)
-- **Branch:** `pair/17-templates-gallery`
+- **Task:** 18 of 48 — Export rubric as PDF (browser print to PDF)
+- **Branch:** `pair/18-export-pdf`
 - **Status:** RICA-DONE
-- **Ray's part (done):** Replaced the template dropdown with a gallery: one card per template showing its name, how many criteria it has and its maximum points, each with a "Use this template" button (loading still asks first, and cancelling leaves the page unchanged). Also added two new starter templates to the gallery, Reading comprehension and Math problem solving, each with 5 criteria whose cell text is still "Draft:" placeholder text. Verified locally: 15 jsdom tests pass (7 gallery cards in order, each card shows 5 criteria and 20 points maximum, old dropdown gone, Reading and Math templates load with the right title and criteria, cancel keeps the current rubric, Project work template still loads with Rica's text, My Rubrics and grading mode still present).
+- **Ray's part (done):** Split the old "Print / Save as PDF" button into separate Print and Export as PDF buttons. Export as PDF opens the browser print window with the page title set from the rubric title, plus the student name if one is typed (for example "Essay Rubric - Maria Santos"), so the saved PDF gets a clear file name; unsafe file-name characters are removed, a blank title falls back to "Rubric", and the original page title is restored after printing. Print/PDF pages are now landscape so the wide grid fits better. Verified locally: 12 jsdom tests pass (both buttons present, export hint present, landscape page rule, print called with the right title with and without a student name, unsafe characters stripped, blank-title fallback, title restored after print, plain Print leaves the title unchanged, template gallery still shows 7 cards, grading mode still present).
 - **Rica's part (to do):**
-  1. Write the real cell descriptions for the two new templates in templates.js (Reading comprehension and Math problem solving), replacing every "Draft:" placeholder with plain, friendly teacher words, like the five finished templates. Update the comment at the top of templates.js so it says all seven templates were written by you.
-  2. Check the gallery wording and rewrite the hint under the gallery in plain, friendly teacher words if it can be clearer.
-  3. Test it: check all 7 cards show in the gallery, load Reading comprehension and Math problem solving and check the title, criteria and maximum score look right, cancel a load and check nothing changes, and load one older template to check it still works.
-  4. Write a short "Templates gallery" guide in README.md: where the gallery is, what each card shows, how to use a template, and name all seven templates.
-  5. Commit with clear messages, push to pair/17-templates-gallery, and set the Status above to RICA-DONE in the same push.
+  1. Rewrite the hint under the buttons (it starts with "Draft:") in plain, friendly teacher words: where Export as PDF is, choose "Save as PDF" in the print window, and the file name comes from the rubric title plus the student name if typed.
+  2. Test it: click Export as PDF and check the print window opens in landscape, the grid, title, student name, score and grade look right, and saving gives a clear file name. Try it once with a student name typed and once without. Also check the plain Print button still works.
+  3. Write a short "Export as PDF" guide in README.md: where the button is, the steps to save the PDF, how the file name is made, and that it works in grading mode too so a graded rubric can be saved for each student.
+  4. Commit with clear messages, push to pair/18-export-pdf, and set the Status above to RICA-DONE in the same push.
 
 ## Task queue
 
@@ -39,8 +38,8 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 14. Comment box per row — DONE (PR #14, 2026-12-10)
 15. Grade descriptors (A/B/C/D or Pass/Fail) per total — DONE (PR #15, 2026-12-11)
 16. Rubric duplication (copy a rubric) — DONE (PR #16, 2026-12-11)
-17. Rubric templates gallery (more templates) — CURRENT
-18. Export rubric as PDF (browser print to PDF)
+17. Rubric templates gallery (more templates) — DONE (PR #17, 2026-12-11)
+18. Export rubric as PDF (browser print to PDF) — CURRENT
 19. Rubric sharing link (URL with encoded rubric)
 20. Dark mode for the editor
 21. Rubric version history (list of saved versions)
@@ -90,3 +89,4 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 - PR #14 — Task 14: Comment box per row, merged 2026-12-10. Count now 15 of 48 for Pair Extraordinaire Gold.
 - PR #15 — Task 15: Grade descriptors, merged 2026-12-11. Count now 16 of 48 for Pair Extraordinaire Gold.
 - PR #16 — Task 16: Rubric duplication (copy a rubric), merged 2026-12-11. Count now 17 of 48 for Pair Extraordinaire Gold.
+- PR #17 — Task 17: Rubric templates gallery, merged 2026-12-11. Count now 18 of 48 for Pair Extraordinaire Gold.
