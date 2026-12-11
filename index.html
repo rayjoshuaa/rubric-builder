@@ -218,7 +218,7 @@
       <button type="button" id="gradingModeBtn">Grading mode</button>
       <button type="button" id="clearPicksBtn" style="display:none">Clear picks</button>
     </div>
-    <p class="hint no-print" id="gradingHint" style="display:none">Grading mode is on. Click one box in each row to choose the level for this student. Click the gold box again to clear that row, or click Clear picks to start over. Your total appears below the grid as you pick. If you typed the student's name above, it shows next to the total. The comment box under each criterion name still works in grading mode — click it to type a note, and it will not pick a box. Adding or removing a row or column clears your picks.</p>
+    <p class="hint no-print" id="gradingHint" style="display:none">Grading mode is on. Click one box in each row to choose the level for this student. Click the gold box again to clear that row, or click Clear picks to start over. Your total appears below the grid as you pick, and your grade shows under the total as a letter, a word, and Pass or Fail. If you typed the student's name above, it shows next to the total. The comment box under each criterion name still works in grading mode — click it to type a note, and it will not pick a box. Adding or removing a row or column clears your picks.</p>
     <table id="rubricTable" aria-label="Rubric grid">
       <thead>
         <tr>
@@ -285,6 +285,10 @@
       <span id="scoreLabel">Student score</span>
       <strong><span id="pickedScore">0</span> of <span id="pickedMax">16</span> points (<span id="pickedPct">0</span>%)</strong>
     </div>
+    <div class="total score" id="gradeResult" style="display:none">
+      <span>Grade</span>
+      <strong id="gradeText">Pick a box in each row to see the grade.</strong>
+    </div>
     <p class="hint no-print">The maximum score is the number of criteria times the highest level points. Change any points box and it updates right away. Use + Add criterion to add a row and + Add level to add a column. Each row and column has its own Remove button, and at least one row and one column always stay. Each row has a comment box under its name for a short note about this student on that criterion — it prints with the rubric and is saved with it.</p>
   </section>
 
@@ -316,6 +320,8 @@
     var result = document.getElementById('scoreResult');
     if (!result) return;
     result.style.display = gradingMode ? '' : 'none';
+    var gradeResult = document.getElementById('gradeResult');
+    if (gradeResult) gradeResult.style.display = gradingMode ? '' : 'none';
     var name = (document.getElementById('studentField').value || '').trim();
     var label = document.getElementById('scoreLabel');
     if (label) label.textContent = name ? 'Student score: ' + name : 'Student score';
@@ -332,6 +338,18 @@
     document.getElementById('pickedScore').textContent = total;
     document.getElementById('pickedMax').textContent = max;
     document.getElementById('pickedPct').textContent = pct;
+    var gradeText = document.getElementById('gradeText');
+    if (gradeText) {
+      var picks = body.querySelectorAll('td.picked').length;
+      if (!picks) {
+        gradeText.textContent = 'Pick a box in each row to see the grade.';
+      } else {
+        var letter = pct >= 90 ? 'A' : pct >= 80 ? 'B' : pct >= 70 ? 'C' : pct >= 60 ? 'D' : 'F';
+        var word = pct >= 90 ? 'Excellent' : pct >= 80 ? 'Good' : pct >= 70 ? 'Satisfactory' : pct >= 60 ? 'Needs improvement' : pct >= 50 ? 'Just passing' : 'Not yet passing';
+        var passFail = pct >= 50 ? 'Pass' : 'Fail';
+        gradeText.textContent = letter + ' \u00b7 ' + word + ' \u00b7 ' + passFail;
+      }
+    }
   }
   function updateRemoveButtons(){
     var canRemoveLevel = levelCount() > 1;

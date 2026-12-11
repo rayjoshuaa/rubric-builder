@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 15 of 48 — Grade descriptors (A/B/C/D or Pass/Fail) per total
 - **Branch:** `pair/15-grade-descriptors`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added a Grade line under the Student score in index.html. In grading mode, once at least one box is picked, it shows the letter grade, a plain word, and Pass/Fail from the percentage: 90%+ = A · Excellent · Pass, 80%+ = B · Good · Pass, 70%+ = C · Satisfactory · Pass, 60%+ = D · Needs improvement · Pass, 50-59% = F · Not yet passing · Pass, under 50% = F · Not yet passing · Fail. With no picks it asks to pick a box in each row. It updates on every pick/move/clear, shows only in grading mode, and prints with the score. Verified locally: 10 jsdom tests pass (hidden before grading, prompt with no picks, 100% = A Excellent Pass, 25% = F Not yet passing Fail, Clear picks resets the prompt, hidden after exiting grading mode, comment boxes from Task 14 still present).
 - **Rica's part (to do):**
   1. Check the grade words (Excellent / Good / Satisfactory / Needs improvement / Not yet passing) and the cut-offs (90/80/70/60, Pass at 50%) and rewrite any word in plain, friendly teacher words if it can be clearer.
