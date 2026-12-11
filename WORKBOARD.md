@@ -10,15 +10,15 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 ## Current task
 
-- **Task:** 15 of 48 — Grade descriptors (A/B/C/D or Pass/Fail) per total
-- **Branch:** `pair/15-grade-descriptors`
+- **Task:** 16 of 48 — Rubric duplication (copy a rubric)
+- **Branch:** `pair/16-rubric-duplication`
 - **Status:** RICA-DONE
-- **Ray's part (done):** Added a Grade line under the Student score in index.html. In grading mode, once at least one box is picked, it shows the letter grade, a plain word, and Pass/Fail from the percentage: 90%+ = A · Excellent · Pass, 80%+ = B · Good · Pass, 70%+ = C · Satisfactory · Pass, 60%+ = D · Needs improvement · Pass, 50-59% = F · Not yet passing · Pass, under 50% = F · Not yet passing · Fail. With no picks it asks to pick a box in each row. It updates on every pick/move/clear, shows only in grading mode, and prints with the score. Verified locally: 10 jsdom tests pass (hidden before grading, prompt with no picks, 100% = A Excellent Pass, 25% = F Not yet passing Fail, Clear picks resets the prompt, hidden after exiting grading mode, comment boxes from Task 14 still present).
+- **Ray's part (done):** Added a Duplicate button to every entry in My Rubrics (the buttons now read Open / Duplicate / Delete). Clicking Duplicate makes a full copy of that saved rubric right below the original, named "<name> (copy)" — duplicating again gives "(copy 2)", "(copy 3)" and so on, so nothing is ever overwritten. The copy's title is updated to the copy name, its saved date is refreshed, a note confirms the duplication, and the original is left untouched. Opening the copy loads it like any saved rubric. Verified locally: 16 jsdom tests pass (Duplicate button present in Open/Duplicate/Delete order, copy named "(copy)", second duplicate named "(copy 2)", duplicating a copy works, original title and criteria untouched in storage, opening the copy sets the title, grade line from Task 15 still works, delete still works).
 - **Rica's part (to do):**
-  1. Check the grade words (Excellent / Good / Satisfactory / Needs improvement / Not yet passing) and the cut-offs (90/80/70/60, Pass at 50%) and rewrite any word in plain, friendly teacher words if it can be clearer.
-  2. Test it: turn grading mode on, pick the best box in each row and check it shows A · Excellent · Pass, pick the lowest boxes and check the grade drops, clear the picks and check the prompt comes back, and check the Grade line prints with the score.
-  3. Write a short "Grade" guide in README.md: where the grade shows, what the letters and Pass/Fail mean, and the percentage cut-offs.
-  4. Commit with clear messages, push to pair/15-grade-descriptors, and set the Status above to RICA-DONE in the same push.
+  1. Check the "Duplicate" button wording and the confirmation note, and rewrite the hint under My Rubrics in plain, friendly teacher words so it mentions duplicating a saved rubric.
+  2. Test it: save a copy of a rubric, click Duplicate and check the "(copy)" entry appears below it, click Duplicate on the original again and check "(copy 2)" appears, open the copy and check the title and grid look right, then delete a copy and check the original is still there.
+  3. Write a short "Duplicate a rubric" guide in README.md: where the Duplicate button is, how the copy is named, and that the original is not changed.
+  4. Commit with clear messages, push to pair/16-rubric-duplication, and set the Status above to RICA-DONE in the same push.
 
 ## Task queue
 
@@ -36,8 +36,8 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 12. Score total from picks (adds up the picked boxes) — DONE (PR #12, 2026-12-10)
 13. Student name field on the rubric — DONE (PR #13, 2026-12-10)
 14. Comment box per row — DONE (PR #14, 2026-12-10)
-15. Grade descriptors (A/B/C/D or Pass/Fail) per total — CURRENT
-16. Rubric duplication (copy a rubric)
+15. Grade descriptors (A/B/C/D or Pass/Fail) per total — DONE (PR #15, 2026-12-11)
+16. Rubric duplication (copy a rubric) — CURRENT
 17. Rubric templates gallery (more templates)
 18. Export rubric as PDF (browser print to PDF)
 19. Rubric sharing link (URL with encoded rubric)
@@ -87,3 +87,4 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 - PR #12 — Task 12: Score total from picks (adds up the picked boxes), merged 2026-12-10. Count now 13 of 48 for Pair Extraordinaire Gold.
 - PR #13 — Task 13: Student name field on the rubric, merged 2026-12-10. Count now 14 of 48 for Pair Extraordinaire Gold.
 - PR #14 — Task 14: Comment box per row, merged 2026-12-10. Count now 15 of 48 for Pair Extraordinaire Gold.
+- PR #15 — Task 15: Grade descriptors, merged 2026-12-11. Count now 16 of 48 for Pair Extraordinaire Gold.
