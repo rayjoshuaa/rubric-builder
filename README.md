@@ -68,11 +68,13 @@ Tested on 2026-12-07: saved two copies with different names, opened each one bac
 
 Tested on 2026-12-11: saved a copy of the starting rubric, clicked Duplicate and "Assessment Rubric (copy)" appeared right below it, clicked Duplicate on the original again and "Assessment Rubric (copy 2)" appeared, opened the copy and the title and grid came back right, deleted a copy and the original was still there, and the original's saved title and criteria were untouched. No problems found.
 
-## Start from a template
+## Templates gallery
 
-- Under **Start from a template**, pick a ready-made rubric from the list — for example Project work, Presentation, Essay / writing, Group work, or Lab / practical work — and click **Load template**.
-- The page asks first, because loading a template replaces the rubric on the page. If you cancel, your rubric stays exactly as it is.
-- When you load a template, the whole grid fills with that template: its title, levels, criteria, and the description for every level. The maximum score updates to match the new rubric. All five templates have 5 criteria and 4 levels, so each one has a maximum score of 20 points.
+- The gallery is under **Start from a template**, below the rubric. It shows one card for each ready-made template.
+- Each card shows the template's name, how many criteria it has, and its maximum points — for example, "5 criteria · 20 points maximum".
+- The seven templates are Project work, Presentation, Essay / writing, Group work, Lab / practical work, Reading comprehension, and Math problem solving. All seven have 5 criteria and 4 levels, so each one has a maximum score of 20 points.
+- To use a template, click **Use this template** on its card. The page asks first, because using a template replaces the rubric on the page. If you cancel, your rubric stays exactly as it is.
+- When you use a template, the whole grid fills with that template: its title, levels, criteria, and the description for every level. The maximum score updates to match the new rubric.
 - After loading a template, change anything you like — the words are a starting point, not fixed. Click **Save rubric** to keep the template, or **Save a copy of this rubric** to keep it in My Rubrics.
 - If the templates file is missing, the Templates section hides itself and the rest of the page still works.
 
@@ -85,6 +87,8 @@ Tested on 2026-12-08: loaded the Essay / writing template and the grid filled wi
 Tested on 2026-12-08: loaded the Group work template and the grid filled with all 5 criteria and all 20 descriptions, the title changed to Group Work Rubric, and the maximum score updated to 20 points. Cancelling the confirm left the rubric exactly as it was. The Project work, Presentation and Essay / writing templates still load with Rica's text. No problems found.
 
 Tested on 2026-12-09: loaded the Lab / practical work template and the grid filled with all 5 criteria and all 20 descriptions, the title changed to Lab Practical Work Rubric, and the maximum score updated to 20 points. Cancelling the confirm left the rubric exactly as it was. The Project work, Presentation, Essay / writing and Group work templates still load with Rica's text. No problems found.
+
+Tested on 2026-12-11: all 7 cards show in the gallery, each with 5 criteria and 20 points maximum. Loaded Reading comprehension and Math problem solving and the grid filled with all 5 criteria and all 20 descriptions each, the titles changed to Reading Comprehension Rubric and Math Problem Solving Rubric, and the maximum score updated to 20 points. Cancelling a load left the rubric exactly as it was, and the Project work template still loads with Rica's text. No problems found.
 
 ## Grading mode
 
