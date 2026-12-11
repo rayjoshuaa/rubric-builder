@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rubric Builder — a general rubric maker for teachers</title>
+<style>
+  :root{
+    --burgundy:#7b1e2b;
+    --burgundy-dark:#5e1621;
+    --gold:#c9a227;
+    --ink:#22242a;
+    --muted:#6b7280;
+    --line:#e3e0d8;
+    --paper:#ffffff;
+    --bg:#f6f3ec;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Georgia,'Times New Roman',serif;
+    background:var(--bg);
+    color:var(--ink);
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
+  header.app{
+    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+    border-bottom:3px solid var(--burgundy);padding-bottom:12px;margin-bottom:20px;
+  }
+  header.app h1{margin:0;font-size:30px;color:var(--burgundy);letter-spacing:.3px}
+  header.app p{margin:0;color:var(--muted);font-size:15px}
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:10px;
+    padding:20px;margin-bottom:20px;
+    box-shadow:0 1px 3px rgba(0,0,0,.05);
+  }
+  .fields{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
+  .fields .full{grid-column:1 / -1}
+  label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+  input[type="text"],input[type="number"],textarea{
+    width:100%;border:1px solid var(--line);border-radius:6px;
+    padding:8px 10px;font:inherit;font-size:15px;background:#fff;color:var(--ink);
+  }
+  input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:0;border-color:var(--gold)}
+  textarea{resize:vertical;min-height:64px;font-size:14px;line-height:1.45}
+  table{width:100%;border-collapse:collapse}
+  th,td{border:1px solid var(--line);vertical-align:top;padding:8px}
+  thead th{background:var(--burgundy);color:#fff}
+  thead th input{
+    background:transparent;border:none;color:#fff;text-align:center;
+    font-weight:bold;font-size:15px;padding:2px;
+  }
+  thead th input:focus{outline:2px solid var(--gold)}
+  thead th .pts{display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;color:#f3d27a;margin-top:3px}
+  thead th .pts input{width:46px;text-align:center;background:#fff;color:var(--ink);border-radius:4px;font-size:13px}
+  tbody th{background:#faf7f0;text-align:left;width:170px}
+  tbody th input{font-weight:bold}
+  .criterion-comment{
+    width:100%;min-height:44px;margin-top:6px;
+    font-size:13px;font-weight:normal;line-height:1.4;
+    border:1px solid var(--line);border-radius:6px;padding:6px 8px;
+  }
+  td textarea{min-height:74px;border:none;padding:2px}
+  td textarea:focus{outline:2px solid var(--gold)}
+  .total{
+    display:flex;justify-content:flex-end;align-items:center;gap:12px;
+    font-size:18px;margin-top:14px;
+  }
+  .total strong{
+    background:var(--burgundy);color:#fff;border-radius:8px;
+    padding:8px 16px;font-size:20px;
+  }
+  .total.score strong{background:var(--gold);color:var(--ink)}
+  .hint{color:var(--muted);font-size:13px;margin-top:10px}
+  .save-note{color:var(--muted);font-size:13px;margin:-8px 0 20px;min-height:18px}
+  .rubrics-list{list-style:none;margin:14px 0 0;padding:0}
+  .rubrics-list li{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;
+  }
+  .rubrics-list .rubric-name{font-weight:bold;flex:1;min-width:160px}
+  .rubrics-list .rubric-date{color:var(--muted);font-size:13px}
+  .rubrics-list button{
+    font:inherit;font-size:13px;cursor:pointer;border-radius:6px;padding:6px 12px;
+  }
+  .rubrics-list .load-btn{background:var(--burgundy);color:#fff;border:none}
+  .rubrics-list .load-btn:hover{background:var(--burgundy-dark)}
+  .rubrics-list .delete-btn{background:#fff;color:var(--burgundy);border:1px solid var(--burgundy)}
+  .rubrics-list .duplicate-btn{background:#fff;color:var(--ink, #333);border:1px solid #bbb}
+  .rubrics-list .duplicate-btn:hover{background:#f3f3f3}
+  .rubrics-list .delete-btn:hover{background:#f7ecee}
+  .rubrics-empty{color:var(--muted);font-size:14px;margin:12px 0 0}
+  .rubrics-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .rubrics-head h2{margin:0;font-size:20px;color:var(--burgundy)}
+  .rubrics-head button{
+    font:inherit;font-size:14px;cursor:pointer;
+    background:var(--burgundy);color:#fff;border:none;border-radius:8px;padding:8px 14px;
+  }
+  .rubrics-head button:hover{background:var(--burgundy-dark)}
+  .grid-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .grid-tools button{
+    font:inherit;font-size:14px;cursor:pointer;
+    background:#fff;color:var(--burgundy);border:1px solid var(--burgundy);border-radius:8px;
+    padding:8px 14px;
+  }
+  .grid-tools button:hover{background:#f7ecee}
+  td.picked{background:#fdf3d7;box-shadow:inset 0 0 0 2px var(--gold)}
+  td.picked textarea{background:transparent}
+  table.grading td{cursor:pointer}
+  .remove-btn{
+    font:inherit;font-size:13px;cursor:pointer;
+    background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7);border-radius:6px;
+    padding:2px 8px;margin-top:6px;
+  }
+  .remove-btn:hover{background:rgba(255,255,255,.18)}
+  tbody th .remove-btn{color:var(--burgundy);border-color:var(--burgundy)}
+  tbody th .remove-btn:hover{background:#f7ecee}
+  .remove-btn:disabled{opacity:.35;cursor:not-allowed}
+  .actions{display:flex;gap:10px;margin-bottom:20px}
+  .actions button{
+    font:inherit;font-size:15px;cursor:pointer;
+    background:var(--burgundy);color:#fff;border:none;border-radius:8px;
+    padding:10px 18px;
+  }
+  .actions button:hover{background:var(--burgundy-dark)}
+
+  .template-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .template-row strong{font-size:16px;color:var(--burgundy)}
+  .template-row select{
+    font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;
+    padding:8px 10px;background:#fff;color:var(--ink);min-width:220px;
+  }
+  .template-row button{
+    font:inherit;font-size:14px;cursor:pointer;
+    background:var(--burgundy);color:#fff;border:none;border-radius:8px;padding:8px 14px;
+  }
+  .template-row button:hover{background:var(--burgundy-dark)}
+  .template-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:12px}
+  .template-card{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fff}
+  .template-card h3{margin:0 0 6px;font-size:16px;color:var(--burgundy)}
+  .template-card p{margin:0 0 10px;font-size:14px;color:var(--muted)}
+  .template-card button{font:inherit;font-size:14px;cursor:pointer;background:var(--burgundy);color:#fff;border:none;border-radius:8px;padding:8px 14px}
+  .template-card button:hover{background:var(--burgundy-dark)}
+  @media print{
+    body{background:#fff}
+    .wrap{max-width:none;padding:0}
+    .card{border:none;box-shadow:none;padding:0;margin-bottom:14px}
+    .no-print{display:none !important}
+    .remove-btn{display:none !important}
+    input[type="text"],input[type="number"],textarea{border:none;padding:2px}
+    thead th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    td.picked{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .total strong{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    @page{size:landscape;margin:12mm}
+  }
+  footer.app{color:var(--muted);font-size:13px;text-align:center;margin-top:8px}
+  @media (max-width:760px){
+    .fields{grid-template-columns:1fr}
+    tbody th{width:110px}
+    header.app h1{font-size:24px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app">
+    <h1>Rubric Builder</h1>
+    <p>A general rubric maker for teachers. Type into any box, and the total updates as you type.</p>
+  </header>
+
+  <div class="actions no-print">
+    <button type="button" id="printBtn">Print</button>
+    <button type="button" id="exportPdfBtn">Export as PDF</button>
+    <button type="button" id="saveRubricBtn">Save rubric</button>
+  </div>
+  <p class="hint no-print" id="exportHint">Draft: Export as PDF opens the print window. Choose Save as PDF there. The file name comes from the rubric title, plus the student name if you typed one.</p>
+  <p id="saveNote" class="save-note no-print" aria-live="polite"></p>
+  <section class="card no-print" aria-label="Templates" id="templatesSection">
+    <div class="template-row">
+      <strong>Start from a template</strong>
+    </div>
+    <div class="template-gallery" id="templateGallery"></div>
+    <p class="hint">Choose a card below and click Use this template to fill in the grid with a ready-made rubric. Each card shows how many criteria the template has and its maximum points. Using a template replaces the rubric on this page, so save your work first if you want to keep it.</p>
+  </section>
+
+
+  <section class="card no-print" aria-label="My rubrics">
+    <div class="rubrics-head">
+      <h2>My Rubrics</h2>
+      <button type="button" id="saveCopyBtn">Save a copy of this rubric</button>
+    </div>
+    <p id="myRubricsEmpty" class="rubrics-empty">You have no saved rubrics yet. When you like this rubric, click "Save a copy of this rubric" above to keep it here, and open it again any time.</p>
+    <ul id="myRubricsList" class="rubrics-list"></ul>
+    <p class="hint">Saved copies stay in this browser only. Open one to work on it again, click Duplicate to make a copy of it, or delete one you no longer need.</p>
+  </section>
+
+  <section class="card">
+    <div class="fields">
+      <div class="full">
+        <label for="rubricTitle">Rubric title</label>
+        <input type="text" id="rubricTitle" value="Assessment Rubric">
+      </div>
+      <div>
+        <label for="subjectField">Subject</label>
+        <input type="text" id="subjectField" placeholder="e.g. English">
+      </div>
+      <div>
+        <label for="classField">Class</label>
+        <input type="text" id="classField" placeholder="e.g. Year 5">
+      </div>
+      <div>
+        <label for="teacherField">Teacher</label>
+        <input type="text" id="teacherField" placeholder="Teacher name">
+      </div>
+      <div class="full">
+        <label for="studentField">Student name</label>
+        <input type="text" id="studentField" placeholder="e.g. Maria Santos">
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="grid-tools no-print">
+      <button type="button" id="addCriterionBtn">+ Add criterion</button>
+      <button type="button" id="addLevelBtn">+ Add level</button>
+      <button type="button" id="gradingModeBtn">Grading mode</button>
+      <button type="button" id="clearPicksBtn" style="display:none">Clear picks</button>
+    </div>
+    <p class="hint no-print" id="gradingHint" style="display:none">Grading mode is on. Click one box in each row to choose the level for this student. Click the gold box again to clear that row, or click Clear picks to start over. Your total appears below the grid as you pick, and your grade shows under the total as a letter, a word, and Pass or Fail. If you typed the student's name above, it shows next to the total. The comment box under each criterion name still works in grading mode — click it to type a note, and it will not pick a box. Adding or removing a row or column clears your picks.</p>
+    <table id="rubricTable" aria-label="Rubric grid">
+      <thead>
+        <tr>
+          <th>Criterion</th>
+          <th>
+            <input type="text" class="level-name" value="Excellent">
+            <span class="pts"><input type="number" class="level-points" value="4" min="0"> points</span>
+            <br><button type="button" class="remove-btn remove-level" title="Remove this level">Remove level</button>
+          </th>
+          <th>
+            <input type="text" class="level-name" value="Good">
+            <span class="pts"><input type="number" class="level-points" value="3" min="0"> points</span>
+            <br><button type="button" class="remove-btn remove-level" title="Remove this level">Remove level</button>
+          </th>
+          <th>
+            <input type="text" class="level-name" value="Fair">
+            <span class="pts"><input type="number" class="level-points" value="2" min="0"> points</span>
+            <br><button type="button" class="remove-btn remove-level" title="Remove this level">Remove level</button>
+          </th>
+          <th>
+            <input type="text" class="level-name" value="Needs Improvement">
+            <span class="pts"><input type="number" class="level-points" value="1" min="0"> points</span>
+            <br><button type="button" class="remove-btn remove-level" title="Remove this level">Remove level</button>
+          </th>
+        </tr>
+      </thead>
+      <tbody id="rubricBody">
+        <tr>
+          <th><input type="text" class="criterion-name" value="Content Knowledge"><br><textarea class="criterion-comment" placeholder="Add a short note about this student (optional)"></textarea><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
+          <td><textarea placeholder="Describe this level">Shows a deep and correct understanding of the topic. Explains ideas clearly and uses facts and examples well.</textarea></td>
+          <td><textarea placeholder="Describe this level">Shows a good understanding of the topic. Most ideas are correct and clearly explained.</textarea></td>
+          <td><textarea placeholder="Describe this level">Shows a basic understanding of the topic. Some ideas are correct, but others are missing or unclear.</textarea></td>
+          <td><textarea placeholder="Describe this level">Shows little understanding of the topic. Ideas are missing, incorrect, or very unclear.</textarea></td>
+        </tr>
+        <tr>
+          <th><input type="text" class="criterion-name" value="Quality of Work"><br><textarea class="criterion-comment" placeholder="Add a short note about this student (optional)"></textarea><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
+          <td><textarea placeholder="Describe this level">Work is complete, careful, and correct. It is finished to a high standard.</textarea></td>
+          <td><textarea placeholder="Describe this level">Work is mostly complete and careful, with only a few small mistakes.</textarea></td>
+          <td><textarea placeholder="Describe this level">Work is partly complete. Several mistakes or missing parts make it hard to follow.</textarea></td>
+          <td><textarea placeholder="Describe this level">Work is incomplete or rushed, with many mistakes and missing parts.</textarea></td>
+        </tr>
+        <tr>
+          <th><input type="text" class="criterion-name" value="Presentation"><br><textarea class="criterion-comment" placeholder="Add a short note about this student (optional)"></textarea><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
+          <td><textarea placeholder="Describe this level">Work is neat, well organised, and easy to read or follow.</textarea></td>
+          <td><textarea placeholder="Describe this level">Work is mostly neat and organised, and easy to follow.</textarea></td>
+          <td><textarea placeholder="Describe this level">Work is sometimes hard to read or follow. The layout is unclear in places.</textarea></td>
+          <td><textarea placeholder="Describe this level">Work is messy or hard to follow, and the layout is unclear.</textarea></td>
+        </tr>
+        <tr>
+          <th><input type="text" class="criterion-name" value="Effort and Participation"><br><textarea class="criterion-comment" placeholder="Add a short note about this student (optional)"></textarea><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
+          <td><textarea placeholder="Describe this level">Always tries hard, stays focused, and joins in fully.</textarea></td>
+          <td><textarea placeholder="Describe this level">Usually tries hard and joins in, and stays focused most of the time.</textarea></td>
+          <td><textarea placeholder="Describe this level">Sometimes tries hard and joins in, but needs reminders to stay focused.</textarea></td>
+          <td><textarea placeholder="Describe this level">Rarely tries hard or joins in, and needs many reminders to stay on task.</textarea></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="total">
+      <span>Maximum score</span>
+      <strong><span id="maxScore">16</span> points</strong>
+    </div>
+    <div class="total score" id="scoreResult" style="display:none">
+      <span id="scoreLabel">Student score</span>
+      <strong><span id="pickedScore">0</span> of <span id="pickedMax">16</span> points (<span id="pickedPct">0</span>%)</strong>
+    </div>
+    <div class="total score" id="gradeResult" style="display:none">
+      <span>Grade</span>
+      <strong id="gradeText">Pick a box in each row to see the grade.</strong>
+    </div>
+    <p class="hint no-print">The maximum score is the number of criteria times the highest level points. Change any points box and it updates right away. Use + Add criterion to add a row and + Add level to add a column. Each row and column has its own Remove button, and at least one row and one column always stay. Each row has a comment box under its name for a short note about this student on that criterion — it prints with the rubric and is saved with it.</p>
+  </section>
+
+  <footer class="app">Rubric Builder — made by Ray Joshua and Rica Mae Supa, for teachers everywhere.</footer>
+
+</div>
+
+<script src="templates.js"></script>
+<script>
+  var table = document.getElementById('rubricTable');
+  var body = document.getElementById('rubricBody');
+
+  function levelCount(){
+    return table.querySelectorAll('thead tr th').length - 1;
+  }
+  function criterionCount(){
+    return body.querySelectorAll('tr').length;
+  }
+  function recalc(){
+    var points = Array.prototype.map.call(
+      document.querySelectorAll('.level-points'),
+      function(el){ return parseFloat(el.value) || 0; }
+    );
+    var highest = points.length ? Math.max.apply(null, points) : 0;
+    document.getElementById('maxScore').textContent = highest * criterionCount();
+    updateScore();
+  }
+  function updateScore(){
+    var result = document.getElementById('scoreResult');
+    if (!result) return;
+    result.style.display = gradingMode ? '' : 'none';
+    var gradeResult = document.getElementById('gradeResult');
+    if (gradeResult) gradeResult.style.display = gradingMode ? '' : 'none';
+    var name = (document.getElementById('studentField').value || '').trim();
+    var label = document.getElementById('scoreLabel');
+    if (label) label.textContent = name ? 'Student score: ' + name : 'Student score';
+    if (!gradingMode) return;
+    var max = parseFloat(document.getElementById('maxScore').textContent) || 0;
+    var total = 0;
+    var headerCells = table.querySelectorAll('thead tr th');
+    body.querySelectorAll('td.picked').forEach(function(td){
+      var th = headerCells[td.cellIndex];
+      var input = th ? th.querySelector('.level-points') : null;
+      total += input ? (parseFloat(input.value) || 0) : 0;
+    });
+    var pct = max > 0 ? Math.round(total / max * 100) : 0;
+    document.getElementById('pickedScore').textContent = total;
+    document.getElementById('pickedMax').textContent = max;
+    document.getElementById('pickedPct').textContent = pct;
+    var gradeText = document.getElementById('gradeText');
+    if (gradeText) {
+      var picks = body.querySelectorAll('td.picked').length;
+      if (!picks) {
+        gradeText.textContent = 'Pick a box in each row to see the grade.';
+      } else {
+        var letter = pct >= 90 ? 'A' : pct >= 80 ? 'B' : pct >= 70 ? 'C' : pct >= 60 ? 'D' : 'F';
+        var word = pct >= 90 ? 'Excellent' : pct >= 80 ? 'Good' : pct >= 70 ? 'Satisfactory' : pct >= 60 ? 'Needs improvement' : pct >= 50 ? 'Just passing' : 'Not yet passing';
+        var passFail = pct >= 50 ? 'Pass' : 'Fail';
+        gradeText.textContent = letter + ' \u00b7 ' + word + ' \u00b7 ' + passFail;
+      }
+    }
+  }
+  function updateRemoveButtons(){
+    var canRemoveLevel = levelCount() > 1;
+    document.querySelectorAll('.remove-level').forEach(function(btn){
+      btn.disabled = !canRemoveLevel;
+    });
+    var canRemoveCriterion = criterionCount() > 1;
+    document.querySelectorAll('.remove-criterion').forEach(function(btn){
+      btn.disabled = !canRemoveCriterion;
+    });
+  }
+  function bindPointsInput(input){
+    input.addEventListener('input', recalc);
+  }
+  var gradingMode = false;
+  function clearPicks(){
+    body.querySelectorAll('td.picked').forEach(function(td){
+      td.classList.remove('picked');
+    });
+    updateScore();
+  }
+  function togglePick(td){
+    if (!td) return;
+    if (td.classList.contains('picked')) {
+      td.classList.remove('picked');
+      updateScore();
+      return;
+    }
+    Array.prototype.forEach.call(td.parentNode.querySelectorAll('td'), function(cell){
+      cell.classList.remove('picked');
+    });
+    td.classList.add('picked');
+    updateScore();
+  }
+  function setGradingMode(on){
+    gradingMode = !!on;
+    table.classList.toggle('grading', gradingMode);
+    body.querySelectorAll('td textarea').forEach(function(area){
+      area.readOnly = gradingMode;
+    });
+    var btn = document.getElementById('gradingModeBtn');
+    if (btn) btn.textContent = gradingMode ? 'Exit grading mode' : 'Grading mode';
+    var clearBtn = document.getElementById('clearPicksBtn');
+    if (clearBtn) clearBtn.style.display = gradingMode ? '' : 'none';
+    var hint = document.getElementById('gradingHint');
+    if (hint) hint.style.display = gradingMode ? '' : 'none';
+    if (!gradingMode) clearPicks();
+    updateScore();
+  }
+  body.addEventListener('click', function(e){
+    if (!gradingMode) return;
+    var td = e.target.closest ? e.target.closest('td') : null;
+    if (td) togglePick(td);
+  });
+  function addCriterion(){
+    var row = document.createElement('tr');
+    var th = document.createElement('th');
+    var name = document.createElement('input');
+    name.type = 'text';
+    name.className = 'criterion-name';
+    name.value = 'New criterion';
+    th.appendChild(name);
+    th.appendChild(document.createElement('br'));
+    var comment = document.createElement('textarea');
+    comment.className = 'criterion-comment';
+    comment.placeholder = 'Add a short note about this student (optional)';
+    th.appendChild(comment);
+    var remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'remove-btn remove-criterion';
+    remove.title = 'Remove this criterion';
+    remove.textContent = 'Remove criterion';
+    remove.addEventListener('click', function(){ removeCriterion(row); });
+    th.appendChild(remove);
+    row.appendChild(th);
+    for (var i = 0; i < levelCount(); i++){
+      var cell = document.createElement('td');
+      var area = document.createElement('textarea');
+      area.placeholder = 'Describe this level';
+      area.readOnly = gradingMode;
+      cell.appendChild(area);
+      row.appendChild(cell);
+    }
+    body.appendChild(row);
+    clearPicks();
+    recalc();
+    updateRemoveButtons();
+  }
+  function removeCriterion(row){
+    if (criterionCount() <= 1) return;
+    row.remove();
+    clearPicks();
+    recalc();
+    updateRemoveButtons();
+  }
+  function addLevel(){
+    var headerRow = table.querySelector('thead tr');
+    var th = document.createElement('th');
+    var name = document.createElement('input');
+    name.type = 'text';
+    name.className = 'level-name';
+    name.value = 'New level';
+    th.appendChild(name);
+    var pts = document.createElement('span');
+    pts.className = 'pts';
+    var points = document.createElement('input');
+    points.type = 'number';
+    points.className = 'level-points';
+    points.value = '0';
+    points.min = '0';
+    bindPointsInput(points);
+    pts.appendChild(points);
+    pts.appendChild(document.createTextNode(' points'));
+    th.appendChild(pts);
+    th.appendChild(document.createElement('br'));
+    var remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'remove-btn remove-level';
+    remove.title = 'Remove this level';
+    remove.textContent = 'Remove level';
+    remove.addEventListener('click', function(){ removeLevel(th); });
+    th.appendChild(remove);
+    headerRow.appendChild(th);
+    body.querySelectorAll('tr').forEach(function(row){
+      var cell = document.createElement('td');
+      var area = document.createElement('textarea');
+      area.placeholder = 'Describe this level';
+      area.readOnly = gradingMode;
+      cell.appendChild(area);
+      row.appendChild(cell);
+    });
+    clearPicks();
+    recalc();
+    updateRemoveButtons();
+  }
+  function removeLevel(headerCell){
+    if (levelCount() <= 1) return;
+    var index = Array.prototype.indexOf.call(headerCell.parentNode.children, headerCell);
+    headerCell.remove();
+    body.querySelectorAll('tr').forEach(function(row){
+      row.children[index].remove();
+    });
+    clearPicks();
+    recalc();
+    updateRemoveButtons();
+  }
+  var SAVE_KEY = 'rubricBuilderSavedRubric';
+  function collectRubric(){
+    var levels = Array.prototype.map.call(
+      table.querySelectorAll('thead tr th:not(:first-child)'),
+      function(th){
+        return {
+          name: th.querySelector('.level-name').value,
+          points: th.querySelector('.level-points').value
+        };
+      }
+    );
+    var criteria = Array.prototype.map.call(
+      body.querySelectorAll('tr'),
+      function(row){
+        return {
+          name: row.querySelector('.criterion-name').value,
+          comment: (function(){
+            var box = row.querySelector('.criterion-comment');
+            return box ? box.value : '';
+          })(),
+          cells: Array.prototype.map.call(
+            row.querySelectorAll('td textarea'),
+            function(area){ return area.value; }
+          )
+        };
+      }
+    );
+    return {
+      version: 1,
+      title: document.getElementById('rubricTitle').value,
+      subject: document.getElementById('subjectField').value,
+      className: document.getElementById('classField').value,
+      teacher: document.getElementById('teacherField').value,
+      studentName: document.getElementById('studentField').value,
+      levels: levels,
+      criteria: criteria,
+      savedAt: new Date().toISOString()
+    };
+  }
+  function formatSaveTime(iso){
+    try {
+      return new Date(iso).toLocaleString('en-US', {day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit'});
+    } catch (e) {
+      return '';
+    }
+  }
+  function saveRubric(){
+    var note = document.getElementById('saveNote');
+    try {
+      var data = collectRubric();
+      localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+      note.textContent = 'Saved on ' + formatSaveTime(data.savedAt) + '. It will open again next time you visit this page.';
+    } catch (e) {
+      note.textContent = 'Could not save in this browser. Your rubric is still on this page.';
+    }
+  }
+  function applyRubric(data){
+    if (!data || !Array.isArray(data.levels) || !data.levels.length ||
+        !Array.isArray(data.criteria) || !data.criteria.length) return false;
+    clearPicks();
+    while (levelCount() < data.levels.length) addLevel();
+    while (levelCount() > data.levels.length) {
+      removeLevel(table.querySelector('thead tr').lastElementChild);
+    }
+    while (criterionCount() < data.criteria.length) addCriterion();
+    while (criterionCount() > data.criteria.length) {
+      removeCriterion(body.lastElementChild);
+    }
+    document.getElementById('rubricTitle').value = data.title || '';
+    document.getElementById('subjectField').value = data.subject || '';
+    document.getElementById('classField').value = data.className || '';
+    document.getElementById('teacherField').value = data.teacher || '';
+    document.getElementById('studentField').value = data.studentName || '';
+    var headerCells = table.querySelectorAll('thead tr th:not(:first-child)');
+    data.levels.forEach(function(level, i){
+      var th = headerCells[i];
+      if (!th) return;
+      th.querySelector('.level-name').value = level.name || '';
+      th.querySelector('.level-points').value = level.points || 0;
+    });
+    var rows = body.querySelectorAll('tr');
+    data.criteria.forEach(function(criterion, i){
+      var row = rows[i];
+      if (!row) return;
+      row.querySelector('.criterion-name').value = criterion.name || '';
+      var commentBox = row.querySelector('.criterion-comment');
+      if (commentBox) commentBox.value = criterion.comment || '';
+      var areas = row.querySelectorAll('td textarea');
+      (criterion.cells || []).forEach(function(text, j){
+        if (areas[j]) areas[j].value = text || '';
+      });
+    });
+    recalc();
+    updateRemoveButtons();
+    return true;
+  }
+  function loadSavedRubric(){
+    var raw = null;
+    try { raw = localStorage.getItem(SAVE_KEY); } catch (e) { raw = null; }
+    if (!raw) return false;
+    var data;
+    try { data = JSON.parse(raw); } catch (e) { return false; }
+    if (!applyRubric(data)) return false;
+    var note = document.getElementById('saveNote');
+    if (note && data.savedAt) {
+      note.textContent = 'Loaded your saved rubric from ' + formatSaveTime(data.savedAt) + '.';
+    }
+    return true;
+  }
+  var LIST_KEY = 'rubricBuilderMyRubrics';
+  function readMyRubrics(){
+    var raw = null;
+    try { raw = localStorage.getItem(LIST_KEY); } catch (e) { raw = null; }
+    if (!raw) return [];
+    try {
+      var list = JSON.parse(raw);
+      return Array.isArray(list) ? list : [];
+    } catch (e) { return []; }
+  }
+  function writeMyRubrics(list){
+    try { localStorage.setItem(LIST_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+  function renderMyRubrics(){
+    var list = readMyRubrics();
+    var ul = document.getElementById('myRubricsList');
+    var empty = document.getElementById('myRubricsEmpty');
+    if (!ul) return;
+    ul.innerHTML = '';
+    if (empty) empty.style.display = list.length ? 'none' : '';
+    list.forEach(function(entry, index){
+      var item = document.createElement('li');
+      var name = document.createElement('span');
+      name.className = 'rubric-name';
+      name.textContent = entry.name || 'Untitled rubric';
+      item.appendChild(name);
+      var date = document.createElement('span');
+      date.className = 'rubric-date';
+      date.textContent = entry.savedAt ? 'Saved ' + formatSaveTime(entry.savedAt) : '';
+      item.appendChild(date);
+      var load = document.createElement('button');
+      load.type = 'button';
+      load.className = 'load-btn';
+      load.textContent = 'Open';
+      load.addEventListener('click', function(){ loadMyRubric(index); });
+      item.appendChild(load);
+      var dup = document.createElement('button');
+      dup.type = 'button';
+      dup.className = 'duplicate-btn';
+      dup.textContent = 'Duplicate';
+      dup.addEventListener('click', function(){ duplicateMyRubric(index); });
+      item.appendChild(dup);
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'delete-btn';
+      del.textContent = 'Delete';
+      del.addEventListener('click', function(){ deleteMyRubric(index); });
+      item.appendChild(del);
+      ul.appendChild(item);
+    });
+  }
+  function saveCopyRubric(){
+    var data = collectRubric();
+    var name = (data.title || '').trim() || 'Untitled rubric';
+    var list = readMyRubrics();
+    var found = -1;
+    list.forEach(function(entry, i){ if (entry.name === name) found = i; });
+    var entry = {name: name, savedAt: data.savedAt, data: data};
+    if (found >= 0) list[found] = entry;
+    else list.unshift(entry);
+    writeMyRubrics(list);
+    renderMyRubrics();
+    var note = document.getElementById('saveNote');
+    if (note) note.textContent = 'Saved a copy of "' + name + '" in My Rubrics.';
+  }
+  function loadMyRubric(index){
+    var list = readMyRubrics();
+    var entry = list[index];
+    if (!entry || !entry.data) return;
+    if (!applyRubric(entry.data)) return;
+    saveRubric();
+    renderMyRubrics();
+    var note = document.getElementById('saveNote');
+    if (note) note.textContent = 'Opened "' + (entry.name || 'Untitled rubric') + '" from My Rubrics.';
+  }
+  function deleteMyRubric(index){
+    var list = readMyRubrics();
+    var entry = list[index];
+    if (!entry) return;
+    if (!window.confirm('Delete "' + (entry.name || 'Untitled rubric') + '" from My Rubrics?')) return;
+    list.splice(index, 1);
+    writeMyRubrics(list);
+    renderMyRubrics();
+  }
+  function duplicateMyRubric(index){
+    var list = readMyRubrics();
+    var entry = list[index];
+    if (!entry || !entry.data) return;
+    var baseName = entry.name || 'Untitled rubric';
+    var names = {};
+    list.forEach(function(item){ names[item.name] = true; });
+    var copyName = baseName + ' (copy)';
+    var n = 2;
+    while (names[copyName]) {
+      copyName = baseName + ' (copy ' + n + ')';
+      n++;
+    }
+    var data = JSON.parse(JSON.stringify(entry.data));
+    data.title = copyName;
+    data.savedAt = new Date().toISOString();
+    list.splice(index + 1, 0, {name: copyName, savedAt: data.savedAt, data: data});
+    writeMyRubrics(list);
+    renderMyRubrics();
+    var note = document.getElementById('saveNote');
+    if (note) note.textContent = 'Duplicated "' + baseName + '" as "' + copyName + '" in My Rubrics.';
+  }
+  function templateMaxPoints(template){
+    var levels = (template.rubric && template.rubric.levels) || [];
+    var criteria = (template.rubric && template.rubric.criteria) || [];
+    var highest = 0;
+    levels.forEach(function(level){
+      var points = parseFloat(level.points);
+      if (!isNaN(points) && points > highest) highest = points;
+    });
+    return highest * criteria.length;
+  }
+  function loadTemplateById(id){
+    var templates = window.RUBRIC_TEMPLATES || [];
+    var chosen = null;
+    templates.forEach(function(template){
+      if (template.id === id) chosen = template;
+    });
+    if (!chosen || !chosen.rubric) return;
+    if (!window.confirm('Loading the "' + chosen.name + '" template will replace the rubric on this page. Continue?')) return;
+    if (!applyRubric(chosen.rubric)) return;
+    var note = document.getElementById('saveNote');
+    if (note) {
+      note.textContent = 'Loaded the "' + chosen.name + '" template. Click Save rubric to keep it.';
+    }
+  }
+  function renderTemplateGallery(){
+    var gallery = document.getElementById('templateGallery');
+    var templates = window.RUBRIC_TEMPLATES || [];
+    if (!templates.length) {
+      document.getElementById('templatesSection').style.display = 'none';
+      return;
+    }
+    templates.forEach(function(template){
+      var criteria = (template.rubric && template.rubric.criteria) || [];
+      var card = document.createElement('div');
+      card.className = 'template-card';
+      var heading = document.createElement('h3');
+      heading.textContent = template.name;
+      var detail = document.createElement('p');
+      detail.textContent = criteria.length + ' criteria · ' + templateMaxPoints(template) + ' points maximum';
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = 'Use this template';
+      button.setAttribute('data-template-id', template.id);
+      button.addEventListener('click', function(){ loadTemplateById(template.id); });
+      card.appendChild(heading);
+      card.appendChild(detail);
+      card.appendChild(button);
+      gallery.appendChild(card);
+    });
+  }
+  document.querySelectorAll('.level-points').forEach(bindPointsInput);
+  document.getElementById('studentField').addEventListener('input', updateScore);
+  document.querySelectorAll('.remove-level').forEach(function(btn){
+    btn.addEventListener('click', function(){ removeLevel(btn.closest('th')); });
+  });
+  document.querySelectorAll('.remove-criterion').forEach(function(btn){
+    btn.addEventListener('click', function(){ removeCriterion(btn.closest('tr')); });
+  });
+  document.getElementById('addCriterionBtn').addEventListener('click', addCriterion);
+  document.getElementById('addLevelBtn').addEventListener('click', addLevel);
+  document.getElementById('gradingModeBtn').addEventListener('click', function(){ setGradingMode(!gradingMode); });
+  document.getElementById('clearPicksBtn').addEventListener('click', clearPicks);
+  document.getElementById('saveRubricBtn').addEventListener('click', saveRubric);
+
+  function pdfFileTitle(){
+    var title = document.getElementById('rubricTitle').value.trim() || 'Rubric';
+    var student = document.getElementById('studentField').value.trim();
+    var name = student ? title + ' - ' + student : title;
+    return name.replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ').trim() || 'Rubric';
+  }
+  function exportPdf(){
+    var originalTitle = document.title;
+    document.title = pdfFileTitle();
+    var restored = false;
+    function restoreTitle(){
+      if (restored) return;
+      restored = true;
+      document.title = originalTitle;
+      window.removeEventListener('afterprint', restoreTitle);
+    }
+    window.addEventListener('afterprint', restoreTitle);
+    window.print();
+    setTimeout(restoreTitle, 1000);
+  }
+  document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
+  document.getElementById('exportPdfBtn').addEventListener('click', exportPdf);
+  renderTemplateGallery();
+  var saveCopyBtn = document.getElementById('saveCopyBtn');
+  if (saveCopyBtn) saveCopyBtn.addEventListener('click', saveCopyRubric);
+  recalc();
+  updateRemoveButtons();
+  loadSavedRubric();
+  renderMyRubrics();
+</script>
+</body>
+</html>
