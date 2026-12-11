@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 17 of 48 — Rubric templates gallery (more templates)
 - **Branch:** `pair/17-templates-gallery`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Replaced the template dropdown with a gallery: one card per template showing its name, how many criteria it has and its maximum points, each with a "Use this template" button (loading still asks first, and cancelling leaves the page unchanged). Also added two new starter templates to the gallery, Reading comprehension and Math problem solving, each with 5 criteria whose cell text is still "Draft:" placeholder text. Verified locally: 15 jsdom tests pass (7 gallery cards in order, each card shows 5 criteria and 20 points maximum, old dropdown gone, Reading and Math templates load with the right title and criteria, cancel keeps the current rubric, Project work template still loads with Rica's text, My Rubrics and grading mode still present).
 - **Rica's part (to do):**
   1. Write the real cell descriptions for the two new templates in templates.js (Reading comprehension and Math problem solving), replacing every "Draft:" placeholder with plain, friendly teacher words, like the five finished templates. Update the comment at the top of templates.js so it says all seven templates were written by you.

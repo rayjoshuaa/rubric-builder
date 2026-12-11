@@ -1,10 +1,9 @@
 // Ready-made rubric templates for Rubric Builder.
 // Each template has an id, a name shown in the Templates list, and a rubric
 // in the same shape the app saves: title, levels and criteria.
-// The Project work, Presentation, Essay / writing, Group work and Lab /
-// practical work templates below were written by Rica in plain, friendly
-// teacher words. New templates start as a starter draft until Rica writes
-// the real text for them.
+// All seven templates below — Project work, Presentation, Essay / writing,
+// Group work, Lab / practical work, Reading comprehension and Math problem
+// solving — were written by Rica in plain, friendly teacher words.
 window.RUBRIC_TEMPLATES = [
   {
     id: 'project-work',
@@ -321,6 +320,136 @@ window.RUBRIC_TEMPLATES = [
             'Explains what the results mean, and gives a mostly clear conclusion.',
             'Gives a simple conclusion, but it is only weakly linked to the results.',
             'Gives no clear conclusion, or the conclusion does not match the results.'
+          ]
+        }
+      ]
+    }
+  }
+  ,
+  {
+    id: 'reading-comprehension',
+    name: 'Reading comprehension',
+    rubric: {
+      version: 1,
+      title: 'Reading Comprehension Rubric',
+      subject: '',
+      className: '',
+      teacher: '',
+      levels: [
+        { name: 'Excellent', points: '4' },
+        { name: 'Good', points: '3' },
+        { name: 'Fair', points: '2' },
+        { name: 'Needs Improvement', points: '1' }
+      ],
+      criteria: [
+        {
+          name: 'Understanding the Text',
+          cells: [
+            'Understands the whole text well, can say what it is mostly about, and explains the main ideas clearly.',
+            'Understands the text well and can say what it is mostly about, with only a few small gaps.',
+            'Understands parts of the text, but the main idea is unclear or partly wrong.',
+            'Shows little understanding of the text, and cannot say what it is mostly about.'
+          ]
+        },
+        {
+          name: 'Finding Key Details',
+          cells: [
+            'Finds all the important details in the text and points to the exact words or lines that show them.',
+            'Finds most of the important details in the text.',
+            'Finds some details, but misses important ones or mixes them up.',
+            'Finds very few details from the text, or the details given are wrong.'
+          ]
+        },
+        {
+          name: 'Making Inferences',
+          cells: [
+            'Reads between the lines well, works out what the writer means but does not say directly, and explains how the text shows it.',
+            'Usually works out what the writer means but does not say directly, and gives a reason from the text.',
+            'Sometimes guesses what the writer means, but the guess is not well supported by the text.',
+            'Does not work out anything beyond the exact words in the text, or guesses with no support from the text.'
+          ]
+        },
+        {
+          name: 'Vocabulary in Context',
+          cells: [
+            'Works out the meaning of new or hard words from the sentences around them, and can explain the words in a simple way.',
+            'Works out the meaning of most new or hard words from the sentences around them.',
+            'Works out some new words with help, but is stopped by hard words in places.',
+            'Is stopped by new or hard words and cannot work out what they mean from the text.'
+          ]
+        },
+        {
+          name: 'Answering in Own Words',
+          cells: [
+            'Answers in their own clear words, without copying sentences from the text, and the answer is complete.',
+            'Answers mostly in their own words, and the answer is mostly complete.',
+            'Copies parts of the text instead of using their own words, or the answer is incomplete.',
+            'Copies the text word for word, or gives no clear answer.'
+          ]
+        }
+      ]
+    }
+  }
+  ,
+  {
+    id: 'math-problem-solving',
+    name: 'Math problem solving',
+    rubric: {
+      version: 1,
+      title: 'Math Problem Solving Rubric',
+      subject: '',
+      className: '',
+      teacher: '',
+      levels: [
+        { name: 'Excellent', points: '4' },
+        { name: 'Good', points: '3' },
+        { name: 'Fair', points: '2' },
+        { name: 'Needs Improvement', points: '1' }
+      ],
+      criteria: [
+        {
+          name: 'Understanding the Problem',
+          cells: [
+            'Reads the problem carefully, can say what it is asking, and picks out all the numbers and facts needed to solve it.',
+            'Understands what the problem is asking and picks out most of the numbers and facts needed.',
+            'Understands part of the problem, but misses some numbers or facts, or is unsure what is being asked.',
+            'Does not understand what the problem is asking, and cannot pick out the numbers or facts needed.'
+          ]
+        },
+        {
+          name: 'Choosing a Strategy',
+          cells: [
+            'Chooses a clear, sensible way to solve the problem, such as drawing a picture, making a table, or working backwards, and it fits the problem well.',
+            'Chooses a sensible way to solve the problem that mostly fits.',
+            'Tries a way to solve the problem, but it only partly fits, or changes approach without finishing.',
+            'Has no clear way to start, or the approach does not fit the problem at all.'
+          ]
+        },
+        {
+          name: 'Working and Calculations',
+          cells: [
+            'Shows all the working in a clear order, and every calculation is correct.',
+            'Shows the working clearly, with only a few small calculation mistakes.',
+            'Shows some working, but steps are missing or out of order, and several calculations are wrong.',
+            'Shows little or no working, and most calculations are wrong or missing.'
+          ]
+        },
+        {
+          name: 'Checking the Answer',
+          cells: [
+            'Checks the answer carefully, for example by estimating or working backwards, and fixes any mistakes found.',
+            'Checks the answer and fixes most mistakes found.',
+            'Only checks the answer quickly, or checks it but leaves mistakes unfixed.',
+            'Does not check the answer, even when it does not make sense.'
+          ]
+        },
+        {
+          name: 'Explaining the Solution',
+          cells: [
+            'Explains each step clearly in words, numbers or a drawing, so someone else can easily follow how the answer was reached.',
+            'Explains most steps clearly, so the solution is easy to follow.',
+            'Explains some steps, but parts are unclear or missing, so the solution is hard to follow.',
+            'Gives little or no explanation, so it is not clear how the answer was reached.'
           ]
         }
       ]

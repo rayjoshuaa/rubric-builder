@@ -135,6 +135,12 @@
     background:var(--burgundy);color:#fff;border:none;border-radius:8px;padding:8px 14px;
   }
   .template-row button:hover{background:var(--burgundy-dark)}
+  .template-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:12px}
+  .template-card{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fff}
+  .template-card h3{margin:0 0 6px;font-size:16px;color:var(--burgundy)}
+  .template-card p{margin:0 0 10px;font-size:14px;color:var(--muted)}
+  .template-card button{font:inherit;font-size:14px;cursor:pointer;background:var(--burgundy);color:#fff;border:none;border-radius:8px;padding:8px 14px}
+  .template-card button:hover{background:var(--burgundy-dark)}
   @media print{
     body{background:#fff}
     .wrap{max-width:none;padding:0}
@@ -171,10 +177,9 @@
   <section class="card no-print" aria-label="Templates" id="templatesSection">
     <div class="template-row">
       <strong>Start from a template</strong>
-      <select id="templateSelect" aria-label="Choose a template"></select>
-      <button type="button" id="loadTemplateBtn">Load template</button>
     </div>
-    <p class="hint">Pick a template and click Load template to fill in the grid with a ready-made rubric. It replaces the rubric on this page, so save your work first if you want to keep it.</p>
+    <div class="template-gallery" id="templateGallery"></div>
+    <p class="hint">Choose a card below and click Use this template to fill in the grid with a ready-made rubric. Each card shows how many criteria the template has and its maximum points. Using a template replaces the rubric on this page, so save your work first if you want to keep it.</p>
   </section>
 
 
@@ -713,25 +718,21 @@
     var note = document.getElementById('saveNote');
     if (note) note.textContent = 'Duplicated "' + baseName + '" as "' + copyName + '" in My Rubrics.';
   }
-  function fillTemplateSelect(){
-    var select = document.getElementById('templateSelect');
-    var templates = window.RUBRIC_TEMPLATES || [];
-    templates.forEach(function(template){
-      var option = document.createElement('option');
-      option.value = template.id;
-      option.textContent = template.name;
-      select.appendChild(option);
+  function templateMaxPoints(template){
+    var levels = (template.rubric && template.rubric.levels) || [];
+    var criteria = (template.rubric && template.rubric.criteria) || [];
+    var highest = 0;
+    levels.forEach(function(level){
+      var points = parseFloat(level.points);
+      if (!isNaN(points) && points > highest) highest = points;
     });
-    if (!templates.length) {
-      document.getElementById('templatesSection').style.display = 'none';
-    }
+    return highest * criteria.length;
   }
-  function loadTemplate(){
-    var select = document.getElementById('templateSelect');
+  function loadTemplateById(id){
     var templates = window.RUBRIC_TEMPLATES || [];
     var chosen = null;
     templates.forEach(function(template){
-      if (template.id === select.value) chosen = template;
+      if (template.id === id) chosen = template;
     });
     if (!chosen || !chosen.rubric) return;
     if (!window.confirm('Loading the "' + chosen.name + '" template will replace the rubric on this page. Continue?')) return;
@@ -740,6 +741,32 @@
     if (note) {
       note.textContent = 'Loaded the "' + chosen.name + '" template. Click Save rubric to keep it.';
     }
+  }
+  function renderTemplateGallery(){
+    var gallery = document.getElementById('templateGallery');
+    var templates = window.RUBRIC_TEMPLATES || [];
+    if (!templates.length) {
+      document.getElementById('templatesSection').style.display = 'none';
+      return;
+    }
+    templates.forEach(function(template){
+      var criteria = (template.rubric && template.rubric.criteria) || [];
+      var card = document.createElement('div');
+      card.className = 'template-card';
+      var heading = document.createElement('h3');
+      heading.textContent = template.name;
+      var detail = document.createElement('p');
+      detail.textContent = criteria.length + ' criteria · ' + templateMaxPoints(template) + ' points maximum';
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = 'Use this template';
+      button.setAttribute('data-template-id', template.id);
+      button.addEventListener('click', function(){ loadTemplateById(template.id); });
+      card.appendChild(heading);
+      card.appendChild(detail);
+      card.appendChild(button);
+      gallery.appendChild(card);
+    });
   }
   document.querySelectorAll('.level-points').forEach(bindPointsInput);
   document.getElementById('studentField').addEventListener('input', updateScore);
@@ -754,8 +781,7 @@
   document.getElementById('gradingModeBtn').addEventListener('click', function(){ setGradingMode(!gradingMode); });
   document.getElementById('clearPicksBtn').addEventListener('click', clearPicks);
   document.getElementById('saveRubricBtn').addEventListener('click', saveRubric);
-  document.getElementById('loadTemplateBtn').addEventListener('click', loadTemplate);
-  fillTemplateSelect();
+  renderTemplateGallery();
   var saveCopyBtn = document.getElementById('saveCopyBtn');
   if (saveCopyBtn) saveCopyBtn.addEventListener('click', saveCopyRubric);
   recalc();
