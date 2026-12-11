@@ -59,6 +59,15 @@ Tested on 2026-12-06: saved a rubric with a new title, a renamed level, changed 
 
 Tested on 2026-12-07: saved two copies with different names, opened each one back and the right rubric came back each time, saved a copy with the same name and it updated instead of adding a second one, and deleted one copy and then the last one — the list updated each time and the "no saved rubrics yet" message came back when the list was empty. No problems found.
 
+## Duplicate a rubric
+
+- Next to every saved copy under **My Rubrics** there are three buttons: **Open**, **Duplicate**, and **Delete**. Click **Duplicate** to make a copy of that saved rubric.
+- The copy appears right below the original in the list, named "<name> (copy)". If you duplicate the same rubric again, the next copy is named "(copy 2)", then "(copy 3)", so nothing is ever overwritten.
+- The copy's title changes to the copy name, and its saved date is refreshed. Opening the copy loads it just like any other saved rubric.
+- The original is not changed. Duplicating never touches the original rubric — you can change or delete the copy and the original stays exactly as it was.
+
+Tested on 2026-12-11: saved a copy of the starting rubric, clicked Duplicate and "Assessment Rubric (copy)" appeared right below it, clicked Duplicate on the original again and "Assessment Rubric (copy 2)" appeared, opened the copy and the title and grid came back right, deleted a copy and the original was still there, and the original's saved title and criteria were untouched. No problems found.
+
 ## Start from a template
 
 - Under **Start from a template**, pick a ready-made rubric from the list — for example Project work, Presentation, Essay / writing, Group work, or Lab / practical work — and click **Load template**.

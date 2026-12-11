@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 16 of 48 — Rubric duplication (copy a rubric)
 - **Branch:** `pair/16-rubric-duplication`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added a Duplicate button to every entry in My Rubrics (the buttons now read Open / Duplicate / Delete). Clicking Duplicate makes a full copy of that saved rubric right below the original, named "<name> (copy)" — duplicating again gives "(copy 2)", "(copy 3)" and so on, so nothing is ever overwritten. The copy's title is updated to the copy name, its saved date is refreshed, a note confirms the duplication, and the original is left untouched. Opening the copy loads it like any saved rubric. Verified locally: 16 jsdom tests pass (Duplicate button present in Open/Duplicate/Delete order, copy named "(copy)", second duplicate named "(copy 2)", duplicating a copy works, original title and criteria untouched in storage, opening the copy sets the title, grade line from Task 15 still works, delete still works).
 - **Rica's part (to do):**
   1. Check the "Duplicate" button wording and the confirmation note, and rewrite the hint under My Rubrics in plain, friendly teacher words so it mentions duplicating a saved rubric.

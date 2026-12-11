@@ -86,6 +86,8 @@
   .rubrics-list .load-btn{background:var(--burgundy);color:#fff;border:none}
   .rubrics-list .load-btn:hover{background:var(--burgundy-dark)}
   .rubrics-list .delete-btn{background:#fff;color:var(--burgundy);border:1px solid var(--burgundy)}
+  .rubrics-list .duplicate-btn{background:#fff;color:var(--ink, #333);border:1px solid #bbb}
+  .rubrics-list .duplicate-btn:hover{background:#f3f3f3}
   .rubrics-list .delete-btn:hover{background:#f7ecee}
   .rubrics-empty{color:var(--muted);font-size:14px;margin:12px 0 0}
   .rubrics-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
@@ -183,7 +185,7 @@
     </div>
     <p id="myRubricsEmpty" class="rubrics-empty">You have no saved rubrics yet. When you like this rubric, click "Save a copy of this rubric" above to keep it here, and open it again any time.</p>
     <ul id="myRubricsList" class="rubrics-list"></ul>
-    <p class="hint">Saved copies stay in this browser only. Open one to work on it again, or delete one you no longer need.</p>
+    <p class="hint">Saved copies stay in this browser only. Open one to work on it again, click Duplicate to make a copy of it, or delete one you no longer need.</p>
   </section>
 
   <section class="card">
@@ -641,6 +643,12 @@
       load.textContent = 'Open';
       load.addEventListener('click', function(){ loadMyRubric(index); });
       item.appendChild(load);
+      var dup = document.createElement('button');
+      dup.type = 'button';
+      dup.className = 'duplicate-btn';
+      dup.textContent = 'Duplicate';
+      dup.addEventListener('click', function(){ duplicateMyRubric(index); });
+      item.appendChild(dup);
       var del = document.createElement('button');
       del.type = 'button';
       del.className = 'delete-btn';
@@ -682,6 +690,28 @@
     list.splice(index, 1);
     writeMyRubrics(list);
     renderMyRubrics();
+  }
+  function duplicateMyRubric(index){
+    var list = readMyRubrics();
+    var entry = list[index];
+    if (!entry || !entry.data) return;
+    var baseName = entry.name || 'Untitled rubric';
+    var names = {};
+    list.forEach(function(item){ names[item.name] = true; });
+    var copyName = baseName + ' (copy)';
+    var n = 2;
+    while (names[copyName]) {
+      copyName = baseName + ' (copy ' + n + ')';
+      n++;
+    }
+    var data = JSON.parse(JSON.stringify(entry.data));
+    data.title = copyName;
+    data.savedAt = new Date().toISOString();
+    list.splice(index + 1, 0, {name: copyName, savedAt: data.savedAt, data: data});
+    writeMyRubrics(list);
+    renderMyRubrics();
+    var note = document.getElementById('saveNote');
+    if (note) note.textContent = 'Duplicated "' + baseName + '" as "' + copyName + '" in My Rubrics.';
   }
   function fillTemplateSelect(){
     var select = document.getElementById('templateSelect');
