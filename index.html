@@ -151,7 +151,7 @@
     thead th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     td.picked{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .total strong{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    @page{margin:14mm}
+    @page{size:landscape;margin:12mm}
   }
   footer.app{color:var(--muted);font-size:13px;text-align:center;margin-top:8px}
   @media (max-width:760px){
@@ -170,9 +170,11 @@
   </header>
 
   <div class="actions no-print">
-    <button type="button" onclick="window.print()">Print / Save as PDF</button>
+    <button type="button" id="printBtn">Print</button>
+    <button type="button" id="exportPdfBtn">Export as PDF</button>
     <button type="button" id="saveRubricBtn">Save rubric</button>
   </div>
+  <p class="hint no-print" id="exportHint">Want a PDF copy? Click <strong>Export as PDF</strong> at the top of the page. In the print window that opens, choose <strong>Save as PDF</strong>. The file name comes from your rubric title — and if you typed a student's name, that is added too, so each student's copy is easy to find.</p>
   <p id="saveNote" class="save-note no-print" aria-live="polite"></p>
   <section class="card no-print" aria-label="Templates" id="templatesSection">
     <div class="template-row">
@@ -781,6 +783,29 @@
   document.getElementById('gradingModeBtn').addEventListener('click', function(){ setGradingMode(!gradingMode); });
   document.getElementById('clearPicksBtn').addEventListener('click', clearPicks);
   document.getElementById('saveRubricBtn').addEventListener('click', saveRubric);
+
+  function pdfFileTitle(){
+    var title = document.getElementById('rubricTitle').value.trim() || 'Rubric';
+    var student = document.getElementById('studentField').value.trim();
+    var name = student ? title + ' - ' + student : title;
+    return name.replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ').trim() || 'Rubric';
+  }
+  function exportPdf(){
+    var originalTitle = document.title;
+    document.title = pdfFileTitle();
+    var restored = false;
+    function restoreTitle(){
+      if (restored) return;
+      restored = true;
+      document.title = originalTitle;
+      window.removeEventListener('afterprint', restoreTitle);
+    }
+    window.addEventListener('afterprint', restoreTitle);
+    window.print();
+    setTimeout(restoreTitle, 1000);
+  }
+  document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
+  document.getElementById('exportPdfBtn').addEventListener('click', exportPdf);
   renderTemplateGallery();
   var saveCopyBtn = document.getElementById('saveCopyBtn');
   if (saveCopyBtn) saveCopyBtn.addEventListener('click', saveCopyRubric);

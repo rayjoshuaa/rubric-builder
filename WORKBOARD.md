@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 18 of 48 — Export rubric as PDF (browser print to PDF)
 - **Branch:** `pair/18-export-pdf`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Split the old "Print / Save as PDF" button into separate Print and Export as PDF buttons. Export as PDF opens the browser print window with the page title set from the rubric title, plus the student name if one is typed (for example "Essay Rubric - Maria Santos"), so the saved PDF gets a clear file name; unsafe file-name characters are removed, a blank title falls back to "Rubric", and the original page title is restored after printing. Print/PDF pages are now landscape so the wide grid fits better. Verified locally: 12 jsdom tests pass (both buttons present, export hint present, landscape page rule, print called with the right title with and without a student name, unsafe characters stripped, blank-title fallback, title restored after print, plain Print leaves the title unchanged, template gallery still shows 7 cards, grading mode still present).
 - **Rica's part (to do):**
   1. Rewrite the hint under the buttons (it starts with "Draft:") in plain, friendly teacher words: where Export as PDF is, choose "Save as PDF" in the print window, and the file name comes from the rubric title plus the student name if typed.

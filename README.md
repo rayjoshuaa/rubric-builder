@@ -141,8 +141,13 @@ Tested on 2026-12-10: turned grading mode on and picked the best box in every ro
 
 Tested on 2026-12-10: typed a short comment under a criterion, turned grading mode on and the box stayed editable and clicking it picked no box, picked one box in each row and the total still added up to 10 of 16 points (63%), saved the rubric and opened the page again and the comment came back, saved a copy in My Rubrics and the comment was kept, and loaded the Lab / practical work template and the comments cleared. No problems found.
 
-## Print or save as PDF
+## Export as PDF
 
-1. Click the **Print / Save as PDF** button above the rubric.
-2. Pick a printer, or pick **Save as PDF** to save it as a PDF file.
-3. The buttons do not appear on the printed page or in the PDF — only your rubric does.
+1. Click the **Export as PDF** button at the top of the page, next to **Print**.
+2. In the print window that opens, choose **Save as PDF**, then save the file where you want to keep it.
+3. The page is set to landscape (wide) so the whole grid fits nicely. The buttons and hints do not appear in the PDF — only your rubric does, with its title and the student's name if you typed one.
+4. The file name is made for you from the rubric title. If you typed a student's name, that is added too — for example, "Essay Rubric - Maria Santos". If the title box is empty, the file is named "Rubric", and any characters that cannot go in a file name are removed.
+5. It works in grading mode too: turn grading mode on, pick one box in each row, and export to save a graded copy with the student's name, score and grade. Change the name and picks for the next student and export again, so you get one clear PDF for each student.
+6. Just want it on paper? Click the plain **Print** button instead and pick your printer.
+
+Tested on 2026-12-11: clicked Export as PDF with a student name typed and the print window was called with the file name "Essay Rubric - Maria Santos", clicked it again with no student name and the file name was just the rubric title, checked a blank title falls back to "Rubric" and characters that cannot go in a file name are removed, checked the page title goes back to normal after exporting, checked the print layout is landscape and the buttons and hints are hidden when printing, turned grading mode on and picked one box in each row and the student name, score and grade showed ready to export, and clicked the plain Print button and it still opens the print window without changing the file name. No problems found.
