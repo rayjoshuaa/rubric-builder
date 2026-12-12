@@ -141,8 +141,28 @@
   .template-card p{margin:0 0 10px;font-size:14px;color:var(--muted)}
   .template-card button{font:inherit;font-size:14px;cursor:pointer;background:var(--burgundy);color:#fff;border:none;border-radius:8px;padding:8px 14px}
   .template-card button:hover{background:var(--burgundy-dark)}
+
+  body.dark{
+    --ink:#f0ead8;--muted:#c9c2b2;--line:#4a4450;--paper:#242028;--bg:#17141a;
+    --burgundy:#a62b3f;--burgundy-dark:#c13a4f;
+  }
+  body.dark input[type="text"],body.dark input[type="number"],body.dark textarea{background:#2e2933;color:var(--ink)}
+  body.dark thead th input{background:transparent;color:#fff}
+  body.dark thead th .pts input{background:#fff;color:#22242a}
+  body.dark tbody th{background:#2e2933}
+  body.dark .template-card{background:#2e2933}
+  body.dark .grid-tools button{background:#2e2933;color:#f3d27a;border-color:#f3d27a}
+  body.dark .grid-tools button:hover{background:#3a3340}
+  body.dark .rubrics-list .delete-btn,body.dark .rubrics-list .duplicate-btn{background:#2e2933;color:var(--ink)}
+  body.dark td.picked{background:#4a3d16}
+  body.dark tbody th .remove-btn{color:#f3d27a;border-color:#f3d27a}
+  body.dark .template-row select{background:#2e2933;color:var(--ink)}
   @media print{
-    body{background:#fff}
+    body{background:#fff;color:#22242a}
+    body.dark{--ink:#22242a;--muted:#6b7280;--line:#e3e0d8;--paper:#ffffff;--bg:#ffffff;--burgundy:#7b1e2b}
+    body.dark input[type="text"],body.dark input[type="number"],body.dark textarea{background:#fff;color:#22242a}
+    body.dark tbody th{background:#faf7f0}
+    body.dark td.picked{background:#fdf3d7}
     .wrap{max-width:none;padding:0}
     .card{border:none;box-shadow:none;padding:0;margin-bottom:14px}
     .no-print{display:none !important}
@@ -174,7 +194,9 @@
     <button type="button" id="exportPdfBtn">Export as PDF</button>
     <button type="button" id="saveRubricBtn">Save rubric</button>
     <button type="button" id="shareLinkBtn">Copy sharing link</button>
+    <button type="button" id="darkModeBtn" aria-pressed="false">Dark mode</button>
   </div>
+  <p class="hint no-print" id="darkHint">Working late? Click <strong>Dark mode</strong> at the top of the page for a dark page that is easier on your eyes at night, and click <strong>Light mode</strong> to go back. The page remembers your choice in this browser, and printing always uses the light page, so your printout stays clear.</p>
   <p class="hint no-print" id="exportHint">Want a PDF copy? Click <strong>Export as PDF</strong> at the top of the page. In the print window that opens, choose <strong>Save as PDF</strong>. The file name comes from your rubric title — and if you typed a student's name, that is added too, so each student's copy is easy to find.</p>
   <p class="hint no-print" id="shareHint">Want to share this rubric with another teacher? Click <strong>Copy sharing link</strong> at the top of the page, then send the link to them — when they open it, this rubric will appear, ready to use. Please remember: anyone with the link can see everything in the rubric, so do not put private student details in a rubric you share.</p>
   <div class="no-print" id="shareRow" style="display:none;margin:8px 0"><input type="text" id="shareLinkField" readonly aria-label="Sharing link" style="width:100%;box-sizing:border-box;padding:8px"></div>
@@ -857,6 +879,27 @@
     return true;
   }
   document.getElementById('shareLinkBtn').addEventListener('click', copyShareLink);
+
+  var THEME_KEY = 'rubric-builder-theme';
+  function applyTheme(dark){
+    document.body.classList.toggle('dark', !!dark);
+    var btn = document.getElementById('darkModeBtn');
+    if (btn) { btn.textContent = dark ? 'Light mode' : 'Dark mode'; btn.setAttribute('aria-pressed', dark ? 'true' : 'false'); }
+  }
+  function loadTheme(){
+    var saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+    if (saved === 'dark' || saved === 'light') { applyTheme(saved === 'dark'); return; }
+    var prefersDark = false;
+    try { prefersDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch (e) {}
+    applyTheme(prefersDark);
+  }
+  document.getElementById('darkModeBtn').addEventListener('click', function(){
+    var dark = !document.body.classList.contains('dark');
+    applyTheme(dark);
+    try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+  });
+  loadTheme();
   renderTemplateGallery();
   var saveCopyBtn = document.getElementById('saveCopyBtn');
   if (saveCopyBtn) saveCopyBtn.addEventListener('click', saveCopyRubric);

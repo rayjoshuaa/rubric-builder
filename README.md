@@ -162,3 +162,13 @@ Tested on 2026-12-11: clicked Export as PDF with a student name typed and the pr
 - The other teacher can click **Save a copy of this rubric** under **My Rubrics** to keep their own copy and change it as they like. Opening a sharing link does not change anything they have already saved until they choose to save.
 
 Tested on 2026-12-12: made a small rubric, clicked Copy sharing link and the link was copied and shown in the box, opened the link in a new page and the same rubric appeared with its title, student name, criteria and comments, changed the title and copied a new link and the new link showed the change while the old link still showed the old rubric, saved a copy of the shared rubric in My Rubrics, and checked Save rubric and Export as PDF still work. No problems found.
+
+## Dark mode
+
+- Click **Dark mode** at the top of the page, next to **Copy sharing link**. The whole page turns dark — the rubric grid, the templates, My Rubrics and all the boxes — which can be easier on your eyes when you are working at night.
+- Click **Light mode** (the same button, with its new name) to go back to the light page.
+- The page remembers your choice in this browser. If you switch to dark mode, close the page and open it again, it is still dark; switch back to light and it stays light. The very first time, before you have chosen, the page follows your device's dark or light setting.
+- Your choice is remembered in this browser only, like your saved rubrics. A different browser or computer starts with that device's setting.
+- Printing always uses the light page, even in dark mode. **Print** and **Export as PDF** give you a clear light copy, so you do not need to switch back before printing.
+
+Tested on 2026-12-12: clicked Dark mode and the whole page turned dark with the grid, templates, My Rubrics and all the boxes still easy to read, opened the page again and it stayed dark, clicked Light mode and opened the page again and it stayed light, checked the first visit follows the device setting, and in dark mode checked Copy sharing link, Save rubric and Export as PDF still work and the print layout uses the light page. No problems found.

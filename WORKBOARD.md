@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 20 of 48 — Dark mode for the editor
 - **Branch:** `pair/20-dark-mode`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added a "Dark mode" button at the top of the page. Clicking it switches the whole editor to a dark page (dark cards, grid and boxes, gold highlights kept) and the button becomes "Light mode" to switch back. The choice is remembered in that browser, and with no saved choice yet the page follows the device's dark/light setting. Printing and Export as PDF always use the light page, even in dark mode. Verified locally: 16 jsdom tests pass (button and draft hint present, starts light, toggle both ways with aria-pressed, choice saved, saved dark loads dark, saved light beats system dark, system dark used when nothing saved, print forces light, sharing link / Export as PDF / Grading mode / Save rubric still present).
 - **Rica's part (to do):**
   1. Rewrite the hint under the top buttons (it starts with "Draft:") in plain, friendly teacher words: click Dark mode for a dark page that is easier on the eyes at night, click Light mode to go back, the page remembers the choice in that browser, and printing always uses the light page.
