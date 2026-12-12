@@ -10,15 +10,15 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 ## Current task
 
-- **Task:** 18 of 48 — Export rubric as PDF (browser print to PDF)
-- **Branch:** `pair/18-export-pdf`
+- **Task:** 19 of 48 — Rubric sharing link (URL with encoded rubric)
+- **Branch:** `pair/19-sharing-link`
 - **Status:** RICA-DONE
-- **Ray's part (done):** Split the old "Print / Save as PDF" button into separate Print and Export as PDF buttons. Export as PDF opens the browser print window with the page title set from the rubric title, plus the student name if one is typed (for example "Essay Rubric - Maria Santos"), so the saved PDF gets a clear file name; unsafe file-name characters are removed, a blank title falls back to "Rubric", and the original page title is restored after printing. Print/PDF pages are now landscape so the wide grid fits better. Verified locally: 12 jsdom tests pass (both buttons present, export hint present, landscape page rule, print called with the right title with and without a student name, unsafe characters stripped, blank-title fallback, title restored after print, plain Print leaves the title unchanged, template gallery still shows 7 cards, grading mode still present).
+- **Ray's part (done):** Added a "Copy sharing link" button at the top of the page. It packs the whole rubric (title, subject, class, teacher, student name, levels, criteria, comments and cell text) into the link itself after #rubric=, copies the link, and also shows it in a box so it can be copied by hand. Opening that link loads the rubric from the link (it wins over a saved rubric in that browser), and a broken link just opens the page normally. Verified locally: 15 jsdom tests pass (button and draft hint present, link box hidden at start, link is URL-safe, clipboard receives the link, opening the link loads the title with special characters, student name and grid, shared link wins over a saved rubric, broken link does not crash, Export as PDF and Grading mode still present).
 - **Rica's part (to do):**
-  1. Rewrite the hint under the buttons (it starts with "Draft:") in plain, friendly teacher words: where Export as PDF is, choose "Save as PDF" in the print window, and the file name comes from the rubric title plus the student name if typed.
-  2. Test it: click Export as PDF and check the print window opens in landscape, the grid, title, student name, score and grade look right, and saving gives a clear file name. Try it once with a student name typed and once without. Also check the plain Print button still works.
-  3. Write a short "Export as PDF" guide in README.md: where the button is, the steps to save the PDF, how the file name is made, and that it works in grading mode too so a graded rubric can be saved for each student.
-  4. Commit with clear messages, push to pair/18-export-pdf, and set the Status above to RICA-DONE in the same push.
+  1. Rewrite the hint under the top buttons (it starts with "Draft:") in plain, friendly teacher words: click Copy sharing link, send the link to another teacher, and the rubric opens from the link. Keep the warning that anyone with the link can see the rubric in it, so private student details should not go in a shared rubric.
+  2. Test it: make a small rubric, copy the sharing link, open it in a new tab and check the same rubric appears. Change something, copy a new link, and check the new link shows the change. Also check Save rubric and Export as PDF still work.
+  3. Write a short "Sharing link" guide in README.md: where the button is, how to copy and send the link, that the rubric travels inside the link (nothing is uploaded), the privacy warning, and that the other teacher can save a copy in My Rubrics to keep it.
+  4. Commit with clear messages, push to pair/19-sharing-link, and set the Status above to RICA-DONE in the same push.
 
 ## Task queue
 
@@ -39,8 +39,8 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 15. Grade descriptors (A/B/C/D or Pass/Fail) per total — DONE (PR #15, 2026-12-11)
 16. Rubric duplication (copy a rubric) — DONE (PR #16, 2026-12-11)
 17. Rubric templates gallery (more templates) — DONE (PR #17, 2026-12-11)
-18. Export rubric as PDF (browser print to PDF) — CURRENT
-19. Rubric sharing link (URL with encoded rubric)
+18. Export rubric as PDF (browser print to PDF) — DONE (PR #18, 2026-12-12)
+19. Rubric sharing link (URL with encoded rubric) — CURRENT
 20. Dark mode for the editor
 21. Rubric version history (list of saved versions)
 22. Undo / redo for grid edits
@@ -90,3 +90,4 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 - PR #15 — Task 15: Grade descriptors, merged 2026-12-11. Count now 16 of 48 for Pair Extraordinaire Gold.
 - PR #16 — Task 16: Rubric duplication (copy a rubric), merged 2026-12-11. Count now 17 of 48 for Pair Extraordinaire Gold.
 - PR #17 — Task 17: Rubric templates gallery, merged 2026-12-11. Count now 18 of 48 for Pair Extraordinaire Gold.
+- PR #18 — Task 18: Export rubric as PDF, merged 2026-12-12. Count now 19 of 48 for Pair Extraordinaire Gold.
