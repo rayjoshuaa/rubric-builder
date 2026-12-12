@@ -10,15 +10,15 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 ## Current task
 
-- **Task:** 20 of 48 — Dark mode for the editor
-- **Branch:** `pair/20-dark-mode`
+- **Task:** 21 of 48 — Rubric version history (list of saved versions)
+- **Branch:** `pair/21-version-history`
 - **Status:** RICA-DONE
-- **Ray's part (done):** Added a "Dark mode" button at the top of the page. Clicking it switches the whole editor to a dark page (dark cards, grid and boxes, gold highlights kept) and the button becomes "Light mode" to switch back. The choice is remembered in that browser, and with no saved choice yet the page follows the device's dark/light setting. Printing and Export as PDF always use the light page, even in dark mode. Verified locally: 16 jsdom tests pass (button and draft hint present, starts light, toggle both ways with aria-pressed, choice saved, saved dark loads dark, saved light beats system dark, system dark used when nothing saved, print forces light, sharing link / Export as PDF / Grading mode / Save rubric still present).
+- **Ray's part (done):** Added a "Version history" section under My Rubrics. Every time you click "Save rubric" at the top, a version of the rubric is kept in the list, newest first, up to 20 versions in that browser. Each version shows the rubric title and when it was saved, with a Restore button (brings that version back onto the page, after asking first) and a Delete button. "Clear history" removes all versions. Restoring a version, saving a copy in My Rubrics, or opening one from My Rubrics does not add a new version. Verified locally: 20 jsdom tests pass (section and empty state, draft hint present, save adds a version, second save newest first, restore brings back title and criteria, restore/save-copy/open add no version, delete one, cap of 20, clear all, cancel restore keeps the page, broken history data opens empty, dark mode / sharing link / grading mode still present).
 - **Rica's part (to do):**
-  1. Rewrite the hint under the top buttons (it starts with "Draft:") in plain, friendly teacher words: click Dark mode for a dark page that is easier on the eyes at night, click Light mode to go back, the page remembers the choice in that browser, and printing always uses the light page.
-  2. Test it: switch to dark mode and check the grid, templates, My Rubrics and all boxes are easy to read. Reload the page and check it stays dark. Switch back to light, reload, and check it stays light. In dark mode, also check Copy sharing link, Save rubric and Export as PDF still work, and the PDF/print preview is light, not dark.
-  3. Write a short "Dark mode" guide in README.md: where the button is, how to switch back, that the choice is remembered in that browser (and follows the device setting the first time), and that printing always uses the light page.
-  4. Commit with clear messages, push to pair/20-dark-mode, and set the Status above to RICA-DONE in the same push.
+  1. Rewrite the hint in the Version history section (it starts with "Draft:") in plain, friendly teacher words: every Save rubric keeps a version here, newest first, up to 20 versions in this browser, Restore brings an older version back, Delete removes one version, and Clear history removes them all.
+  2. Test it: change the rubric title, click Save rubric, change it again and save again, and check both versions are listed newest first. Click Restore on the older version and check the page goes back to it. Delete one version, then use Clear history and check the list is empty. Also check dark mode and Copy sharing link still work.
+  3. Write a short "Version history" guide in README.md: where the list is, that Save rubric adds a version (up to 20, in this browser only), how Restore, Delete and Clear history work, and that restoring does not add a new version.
+  4. Commit with clear messages, push to pair/21-version-history, and set the Status above to RICA-DONE in the same push.
 
 ## Task queue
 
@@ -41,8 +41,8 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 17. Rubric templates gallery (more templates) — DONE (PR #17, 2026-12-11)
 18. Export rubric as PDF (browser print to PDF) — DONE (PR #18, 2026-12-12)
 19. Rubric sharing link (URL with encoded rubric) — DONE (PR #19, 2026-12-12)
-20. Dark mode for the editor — CURRENT
-21. Rubric version history (list of saved versions)
+20. Dark mode for the editor — DONE (PR #20, 2026-12-12)
+21. Rubric version history (list of saved versions) — CURRENT
 22. Undo / redo for grid edits
 23. Drag to reorder criteria rows
 24. Column width adjustment
@@ -92,3 +92,4 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 - PR #17 — Task 17: Rubric templates gallery, merged 2026-12-11. Count now 18 of 48 for Pair Extraordinaire Gold.
 - PR #18 — Task 18: Export rubric as PDF, merged 2026-12-12. Count now 19 of 48 for Pair Extraordinaire Gold.
 - PR #19 — Task 19: Rubric sharing link (URL with encoded rubric), merged 2026-12-12. Count now 20 of 48 for Pair Extraordinaire Gold.
+- PR #20 — Task 20: Dark mode for the editor, merged 2026-12-12. Count now 21 of 48 for Pair Extraordinaire Gold.
