@@ -10,15 +10,15 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 ## Current task
 
-- **Task:** 19 of 48 — Rubric sharing link (URL with encoded rubric)
-- **Branch:** `pair/19-sharing-link`
+- **Task:** 20 of 48 — Dark mode for the editor
+- **Branch:** `pair/20-dark-mode`
 - **Status:** RICA-DONE
-- **Ray's part (done):** Added a "Copy sharing link" button at the top of the page. It packs the whole rubric (title, subject, class, teacher, student name, levels, criteria, comments and cell text) into the link itself after #rubric=, copies the link, and also shows it in a box so it can be copied by hand. Opening that link loads the rubric from the link (it wins over a saved rubric in that browser), and a broken link just opens the page normally. Verified locally: 15 jsdom tests pass (button and draft hint present, link box hidden at start, link is URL-safe, clipboard receives the link, opening the link loads the title with special characters, student name and grid, shared link wins over a saved rubric, broken link does not crash, Export as PDF and Grading mode still present).
+- **Ray's part (done):** Added a "Dark mode" button at the top of the page. Clicking it switches the whole editor to a dark page (dark cards, grid and boxes, gold highlights kept) and the button becomes "Light mode" to switch back. The choice is remembered in that browser, and with no saved choice yet the page follows the device's dark/light setting. Printing and Export as PDF always use the light page, even in dark mode. Verified locally: 16 jsdom tests pass (button and draft hint present, starts light, toggle both ways with aria-pressed, choice saved, saved dark loads dark, saved light beats system dark, system dark used when nothing saved, print forces light, sharing link / Export as PDF / Grading mode / Save rubric still present).
 - **Rica's part (to do):**
-  1. Rewrite the hint under the top buttons (it starts with "Draft:") in plain, friendly teacher words: click Copy sharing link, send the link to another teacher, and the rubric opens from the link. Keep the warning that anyone with the link can see the rubric in it, so private student details should not go in a shared rubric.
-  2. Test it: make a small rubric, copy the sharing link, open it in a new tab and check the same rubric appears. Change something, copy a new link, and check the new link shows the change. Also check Save rubric and Export as PDF still work.
-  3. Write a short "Sharing link" guide in README.md: where the button is, how to copy and send the link, that the rubric travels inside the link (nothing is uploaded), the privacy warning, and that the other teacher can save a copy in My Rubrics to keep it.
-  4. Commit with clear messages, push to pair/19-sharing-link, and set the Status above to RICA-DONE in the same push.
+  1. Rewrite the hint under the top buttons (it starts with "Draft:") in plain, friendly teacher words: click Dark mode for a dark page that is easier on the eyes at night, click Light mode to go back, the page remembers the choice in that browser, and printing always uses the light page.
+  2. Test it: switch to dark mode and check the grid, templates, My Rubrics and all boxes are easy to read. Reload the page and check it stays dark. Switch back to light, reload, and check it stays light. In dark mode, also check Copy sharing link, Save rubric and Export as PDF still work, and the PDF/print preview is light, not dark.
+  3. Write a short "Dark mode" guide in README.md: where the button is, how to switch back, that the choice is remembered in that browser (and follows the device setting the first time), and that printing always uses the light page.
+  4. Commit with clear messages, push to pair/20-dark-mode, and set the Status above to RICA-DONE in the same push.
 
 ## Task queue
 
@@ -40,8 +40,8 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 16. Rubric duplication (copy a rubric) — DONE (PR #16, 2026-12-11)
 17. Rubric templates gallery (more templates) — DONE (PR #17, 2026-12-11)
 18. Export rubric as PDF (browser print to PDF) — DONE (PR #18, 2026-12-12)
-19. Rubric sharing link (URL with encoded rubric) — CURRENT
-20. Dark mode for the editor
+19. Rubric sharing link (URL with encoded rubric) — DONE (PR #19, 2026-12-12)
+20. Dark mode for the editor — CURRENT
 21. Rubric version history (list of saved versions)
 22. Undo / redo for grid edits
 23. Drag to reorder criteria rows
@@ -91,3 +91,4 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 - PR #16 — Task 16: Rubric duplication (copy a rubric), merged 2026-12-11. Count now 17 of 48 for Pair Extraordinaire Gold.
 - PR #17 — Task 17: Rubric templates gallery, merged 2026-12-11. Count now 18 of 48 for Pair Extraordinaire Gold.
 - PR #18 — Task 18: Export rubric as PDF, merged 2026-12-12. Count now 19 of 48 for Pair Extraordinaire Gold.
+- PR #19 — Task 19: Rubric sharing link (URL with encoded rubric), merged 2026-12-12. Count now 20 of 48 for Pair Extraordinaire Gold.
