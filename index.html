@@ -173,8 +173,11 @@
     <button type="button" id="printBtn">Print</button>
     <button type="button" id="exportPdfBtn">Export as PDF</button>
     <button type="button" id="saveRubricBtn">Save rubric</button>
+    <button type="button" id="shareLinkBtn">Copy sharing link</button>
   </div>
   <p class="hint no-print" id="exportHint">Want a PDF copy? Click <strong>Export as PDF</strong> at the top of the page. In the print window that opens, choose <strong>Save as PDF</strong>. The file name comes from your rubric title — and if you typed a student's name, that is added too, so each student's copy is easy to find.</p>
+  <p class="hint no-print" id="shareHint">Want to share this rubric with another teacher? Click <strong>Copy sharing link</strong> at the top of the page, then send the link to them — when they open it, this rubric will appear, ready to use. Please remember: anyone with the link can see everything in the rubric, so do not put private student details in a rubric you share.</p>
+  <div class="no-print" id="shareRow" style="display:none;margin:8px 0"><input type="text" id="shareLinkField" readonly aria-label="Sharing link" style="width:100%;box-sizing:border-box;padding:8px"></div>
   <p id="saveNote" class="save-note no-print" aria-live="polite"></p>
   <section class="card no-print" aria-label="Templates" id="templatesSection">
     <div class="template-row">
@@ -806,12 +809,60 @@
   }
   document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
   document.getElementById('exportPdfBtn').addEventListener('click', exportPdf);
+
+  function encodeRubricForLink(data){
+    var json = JSON.stringify(data);
+    var base64 = btoa(unescape(encodeURIComponent(json)));
+    return base64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function decodeRubricFromLink(code){
+    var base64 = code.replace(/-/g, '+').replace(/_/g, '/');
+    while (base64.length % 4) base64 += '=';
+    return JSON.parse(decodeURIComponent(escape(atob(base64))));
+  }
+  function shareLinkUrl(){
+    var data = collectRubric();
+    delete data.savedAt;
+    return window.location.href.split('#')[0] + '#rubric=' + encodeRubricForLink(data);
+  }
+  function copyShareLink(){
+    var url = shareLinkUrl();
+    var row = document.getElementById('shareRow');
+    var field = document.getElementById('shareLinkField');
+    var note = document.getElementById('saveNote');
+    if (row) row.style.display = '';
+    if (field) { field.value = url; field.focus(); field.select(); }
+    function done(copied){
+      if (note) note.textContent = copied
+        ? 'Sharing link copied. Send it to another teacher and this rubric will open from the link.'
+        : 'Sharing link is in the box above. Copy it and send it to another teacher.';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function(){ done(true); }, function(){ done(false); });
+    } else {
+      var copied = false;
+      try { copied = document.execCommand('copy'); } catch (e) { copied = false; }
+      done(copied);
+    }
+  }
+  function loadSharedRubric(){
+    var hash = window.location.hash || '';
+    if (hash.indexOf('#rubric=') !== 0) return false;
+    var data;
+    try { data = decodeRubricFromLink(hash.slice('#rubric='.length)); }
+    catch (e) { return false; }
+    if (!applyRubric(data)) return false;
+    var note = document.getElementById('saveNote');
+    if (note) note.textContent = 'Opened a rubric from a sharing link. Save a copy if you want to keep it in My Rubrics.';
+    return true;
+  }
+  document.getElementById('shareLinkBtn').addEventListener('click', copyShareLink);
   renderTemplateGallery();
   var saveCopyBtn = document.getElementById('saveCopyBtn');
   if (saveCopyBtn) saveCopyBtn.addEventListener('click', saveCopyRubric);
   recalc();
   updateRemoveButtons();
-  loadSavedRubric();
+  if (!loadSharedRubric()) loadSavedRubric();
   renderMyRubrics();
 </script>
 </body>

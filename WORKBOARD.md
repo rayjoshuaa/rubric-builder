@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 19 of 48 — Rubric sharing link (URL with encoded rubric)
 - **Branch:** `pair/19-sharing-link`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added a "Copy sharing link" button at the top of the page. It packs the whole rubric (title, subject, class, teacher, student name, levels, criteria, comments and cell text) into the link itself after #rubric=, copies the link, and also shows it in a box so it can be copied by hand. Opening that link loads the rubric from the link (it wins over a saved rubric in that browser), and a broken link just opens the page normally. Verified locally: 15 jsdom tests pass (button and draft hint present, link box hidden at start, link is URL-safe, clipboard receives the link, opening the link loads the title with special characters, student name and grid, shared link wins over a saved rubric, broken link does not crash, Export as PDF and Grading mode still present).
 - **Rica's part (to do):**
   1. Rewrite the hint under the top buttons (it starts with "Draft:") in plain, friendly teacher words: click Copy sharing link, send the link to another teacher, and the rubric opens from the link. Keep the warning that anyone with the link can see the rubric in it, so private student details should not go in a shared rubric.
