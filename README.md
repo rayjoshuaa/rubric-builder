@@ -151,3 +151,14 @@ Tested on 2026-12-10: typed a short comment under a criterion, turned grading mo
 6. Just want it on paper? Click the plain **Print** button instead and pick your printer.
 
 Tested on 2026-12-11: clicked Export as PDF with a student name typed and the print window was called with the file name "Essay Rubric - Maria Santos", clicked it again with no student name and the file name was just the rubric title, checked a blank title falls back to "Rubric" and characters that cannot go in a file name are removed, checked the page title goes back to normal after exporting, checked the print layout is landscape and the buttons and hints are hidden when printing, turned grading mode on and picked one box in each row and the student name, score and grade showed ready to export, and clicked the plain Print button and it still opens the print window without changing the file name. No problems found.
+
+## Sharing link
+
+- Click **Copy sharing link** at the top of the page, next to **Save rubric**. The link is copied for you, and it also appears in a box under the buttons so you can copy it by hand if you need to.
+- Send the link to another teacher — by email, chat, or however you like. When they open it, your rubric appears on the page, ready to use, with its title, subject, class, teacher name, criteria, comments and descriptions.
+- The rubric travels inside the link itself. Nothing is uploaded anywhere, and there is no account to sign in to — the link is the rubric.
+- **Please be careful:** anyone with the link can see everything in the rubric, including the student name and comments if you typed them. Do not put private student details in a rubric you share.
+- If you change the rubric after copying a link, the old link still shows the old rubric. Click **Copy sharing link** again to get a new link with your changes.
+- The other teacher can click **Save a copy of this rubric** under **My Rubrics** to keep their own copy and change it as they like. Opening a sharing link does not change anything they have already saved until they choose to save.
+
+Tested on 2026-12-12: made a small rubric, clicked Copy sharing link and the link was copied and shown in the box, opened the link in a new page and the same rubric appeared with its title, student name, criteria and comments, changed the title and copied a new link and the new link showed the change while the old link still showed the old rubric, saved a copy of the shared rubric in My Rubrics, and checked Save rubric and Export as PDF still work. No problems found.
