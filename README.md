@@ -172,3 +172,14 @@ Tested on 2026-12-12: made a small rubric, clicked Copy sharing link and the lin
 - Printing always uses the light page, even in dark mode. **Print** and **Export as PDF** give you a clear light copy, so you do not need to switch back before printing.
 
 Tested on 2026-12-12: clicked Dark mode and the whole page turned dark with the grid, templates, My Rubrics and all the boxes still easy to read, opened the page again and it stayed dark, clicked Light mode and opened the page again and it stayed light, checked the first visit follows the device setting, and in dark mode checked Copy sharing link, Save rubric and Export as PDF still work and the print layout uses the light page. No problems found.
+
+## Version history
+
+- The **Version history** list is under **My Rubrics**, near the top of the page.
+- Every time you click **Save rubric** at the top of the page, a version of the rubric is kept in this list, newest first, with its title and the date and time you saved it. The list keeps up to 20 versions — when you save a 21st, the oldest version drops off.
+- Versions stay in this browser only, like your saved rubrics. A different browser or computer has its own list.
+- Click **Restore** next to a version to bring it back onto the page. The page asks first, because restoring replaces the rubric on the page. Restoring does not add a new version to the list.
+- Saving a copy in **My Rubrics**, or opening a rubric from My Rubrics, does not add a version either — only **Save rubric** does.
+- Click **Delete** next to a version to remove just that one, or **Clear history** at the top of the section to remove them all. The page asks first either way.
+
+Tested on 2026-12-12: changed the rubric title and clicked Save rubric, changed it again and saved again, and both versions were listed newest first with their titles and saved times; clicked Restore on the older version and the page went back to it, with no new version added; deleted one version, then used Clear history and the list was empty with the "No saved versions yet" message back; and checked Dark mode and Copy sharing link still work. No problems found.
