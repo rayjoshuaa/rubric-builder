@@ -10,15 +10,15 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 ## Current task
 
-- **Task:** 23 of 48 — Drag to reorder criteria rows
-- **Branch:** `pair/23-drag-reorder-rows`
+- **Task:** 24 of 48 — Column width adjustment
+- **Branch:** `pair/24-column-width-adjustment`
 - **Status:** RICA-DONE
-- **Ray's part (done):** Added a Drag handle at the top of each criterion row. Drag a row by its handle and drop it above or below another row (a gold line shows where it will land) and the whole row moves with its name, comment box, grid boxes and any grading pick. You can also click the handle and press the up or down arrow key to move the row one step. The new order is saved with the rubric, prints in that order, and Undo takes a move back. Handles do not print. Verified locally: 20 jsdom tests pass (handles on all rows including newly added rows, arrow-key move up/down and no-op at the top, drag/drop after a target row, row content and grading pick move with the row, Undo/Redo of a move, Save rubric, dark mode and version history still present).
+- **Ray's part (done):** Added Width - and + buttons at the top of every column, including the Criterion column. Click + to make that column wider and - to make it narrower; the other columns share the space that is left, so the table always fills the page width. No column can go below about 8% or above 45% of the width. The widths are saved with the rubric (Save rubric, My Rubrics copies, version history and sharing links), restored when the rubric opens again, print as set, and Undo takes a width change back. Adding a level adds its width buttons, removing a level removes its width, and older saved rubrics without widths open with the normal widths. The Width buttons do not print. Verified locally: 20 jsdom tests pass (5 columns summing to 100%, wider/narrower, criterion column, 45% clamp, save/reload round-trip, add/remove level, old saves, drag handles, dark mode and version history still present) plus Undo/Redo of a width change checked separately.
 - **Rica's part (to do):**
-  1. Rewrite the hint above the grid (it starts with "Draft:") in plain, friendly teacher words: drag a row by its Drag handle to change the order, the gold line shows where it will land, the whole row moves with its name, comment and boxes, clicking the handle and pressing the up or down arrow key also works, and Undo takes a move back.
-  2. Test it: drag the first criterion down below another row, then drag it back. Click a Drag handle and move a row with the arrow keys. Check the comment and boxes moved with the row, undo a move, and check Save rubric and dark mode still work.
-  3. Write a short "Reorder criteria" guide in README.md: where the Drag handle is, how to drag a row and read the gold line, the arrow-key way, that the whole row moves together, and that the new order is saved and prints.
-  4. Commit with clear messages, push to pair/23-drag-reorder-rows, and set the Status above to RICA-DONE in the same push.
+  1. Rewrite the hint above the grid (it starts with "Draft:") in plain, friendly teacher words: the Width - and + buttons at the top of each column make that column narrower or wider, the other columns share the space left, widths are saved with the rubric and print as set, and Undo takes a change back.
+  2. Test it: make the Criterion column wider, make one level column narrower, check the table still fills the width, undo a change, save the rubric and reopen it to check the widths stayed, and check dark mode still works.
+  3. Write a short "Column widths" guide in README.md: where the Width buttons are, how + and - change a column, that the other columns share the space left, and that widths are saved and print as set.
+  4. Commit with clear messages, push to pair/24-column-width-adjustment, and set the Status above to RICA-DONE in the same push.
 
 ## Task queue
 
@@ -44,8 +44,8 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 20. Dark mode for the editor — DONE (PR #20, 2026-12-12)
 21. Rubric version history (list of saved versions) — DONE (PR #21, 2026-12-13)
 22. Undo / redo for grid edits — DONE (PR #22, 2026-12-13)
-23. Drag to reorder criteria rows — CURRENT
-24. Column width adjustment
+23. Drag to reorder criteria rows — DONE (PR #23, 2026-12-13)
+24. Column width adjustment — CURRENT
 25. Custom level names (not just 0–4)
 26. Weighted criteria (different points per row)
 27. Rubric scoring guide (help text per level)
@@ -95,3 +95,4 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 - PR #20 — Task 20: Dark mode for the editor, merged 2026-12-12. Count now 21 of 48 for Pair Extraordinaire Gold.
 - PR #21 — Task 21: Rubric version history (list of saved versions), merged 2026-12-13. Count now 22 of 48 for Pair Extraordinaire Gold.
 - PR #22 — Task 22: Undo / redo for grid edits, merged 2026-12-13. Count now 23 of 48 for Pair Extraordinaire Gold.
+- PR #23 — Task 23: Drag to reorder criteria rows, merged 2026-12-13. Count now 24 of 48 for Pair Extraordinaire Gold.
