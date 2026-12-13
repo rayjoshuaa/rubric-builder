@@ -183,3 +183,15 @@ Tested on 2026-12-12: clicked Dark mode and the whole page turned dark with the 
 - Click **Delete** next to a version to remove just that one, or **Clear history** at the top of the section to remove them all. The page asks first either way.
 
 Tested on 2026-12-12: changed the rubric title and clicked Save rubric, changed it again and saved again, and both versions were listed newest first with their titles and saved times; clicked Restore on the older version and the page went back to it, with no new version added; deleted one version, then used Clear history and the list was empty with the "No saved versions yet" message back; and checked Dark mode and Copy sharing link still work. No problems found.
+
+## Undo and redo
+
+- The **Undo** and **Redo** buttons are above the grid, next to **Grading mode**.
+- Click **Undo** to take back your last change, and **Redo** to bring that change back. The page remembers up to 50 steps, so you can click Undo more than once to go further back.
+- Undo and redo work for typing in the title, subject, class, teacher and student name boxes, criterion names, comment boxes, level names and points, and the boxes in the grid. They also work for adding or removing rows and columns.
+- Loading a template, opening a rubric from **My Rubrics**, or restoring a version from **Version history** can also be undone, if you opened the wrong one by mistake.
+- The buttons are greyed out when there is nothing to undo or redo.
+- If you undo a change and then make a new change, **Redo** is cleared — the change you undid cannot be brought back after that, so check before you start typing again.
+- You can also use the keyboard: **Ctrl+Z** to undo, and **Ctrl+Y** (or **Ctrl+Shift+Z**) to redo.
+
+Tested on 2026-12-13: changed the rubric title and clicked Undo to take it back, then Redo to bring it back; typed in a grid box and undid it; added a criterion row, undid it, then redid it; removed a row and undid to bring it back; and checked Save rubric, Version history and dark mode still work. No problems found.
