@@ -10,15 +10,15 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 ## Current task
 
-- **Task:** 22 of 48 — Undo / redo for grid edits
-- **Branch:** `pair/22-undo-redo`
+- **Task:** 23 of 48 — Drag to reorder criteria rows
+- **Branch:** `pair/23-drag-reorder-rows`
 - **Status:** RICA-DONE
-- **Ray's part (done):** Added Undo and Redo buttons above the grid, next to Grading mode. They take back or bring back changes to the rubric: typing in the title, subject, class, teacher and student boxes, criterion names, comment boxes, level names, points and grid boxes, and adding or removing rows and columns. Loading a template, opening a rubric from My Rubrics, or restoring a version can also be undone. The buttons are greyed out when there is nothing to undo or redo, a new change clears Redo, and the page remembers up to 50 steps. Ctrl+Z undoes and Ctrl+Y (or Ctrl+Shift+Z) redoes. Verified locally: 23 jsdom tests pass (buttons start disabled, draft hint present, typing then Undo/Redo, cell text, add/remove row, add column, points change, new edit clears Redo, Ctrl+Z/Ctrl+Y, Save rubric and Version history still work, dark mode / sharing link / grading mode still present).
+- **Ray's part (done):** Added a Drag handle at the top of each criterion row. Drag a row by its handle and drop it above or below another row (a gold line shows where it will land) and the whole row moves with its name, comment box, grid boxes and any grading pick. You can also click the handle and press the up or down arrow key to move the row one step. The new order is saved with the rubric, prints in that order, and Undo takes a move back. Handles do not print. Verified locally: 20 jsdom tests pass (handles on all rows including newly added rows, arrow-key move up/down and no-op at the top, drag/drop after a target row, row content and grading pick move with the row, Undo/Redo of a move, Save rubric, dark mode and version history still present).
 - **Rica's part (to do):**
-  1. Rewrite the hint above the grid (it starts with "Draft:") in plain, friendly teacher words: Undo takes back your last change, Redo brings it back, they work for typing in the boxes and for adding or removing rows and columns, the buttons are greyed out when there is nothing to undo or redo, and Ctrl+Z / Ctrl+Y work too.
-  2. Test it: change the rubric title and click Undo, then Redo. Type in a grid box and undo it. Add a criterion row, undo it, then redo it. Remove a row and undo to bring it back. Also check Save rubric, Version history and dark mode still work.
-  3. Write a short "Undo and redo" guide in README.md: where the buttons are, what kinds of changes they take back, that a new change clears Redo, and the Ctrl+Z / Ctrl+Y shortcuts.
-  4. Commit with clear messages, push to pair/22-undo-redo, and set the Status above to RICA-DONE in the same push.
+  1. Rewrite the hint above the grid (it starts with "Draft:") in plain, friendly teacher words: drag a row by its Drag handle to change the order, the gold line shows where it will land, the whole row moves with its name, comment and boxes, clicking the handle and pressing the up or down arrow key also works, and Undo takes a move back.
+  2. Test it: drag the first criterion down below another row, then drag it back. Click a Drag handle and move a row with the arrow keys. Check the comment and boxes moved with the row, undo a move, and check Save rubric and dark mode still work.
+  3. Write a short "Reorder criteria" guide in README.md: where the Drag handle is, how to drag a row and read the gold line, the arrow-key way, that the whole row moves together, and that the new order is saved and prints.
+  4. Commit with clear messages, push to pair/23-drag-reorder-rows, and set the Status above to RICA-DONE in the same push.
 
 ## Task queue
 
@@ -43,8 +43,8 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 19. Rubric sharing link (URL with encoded rubric) — DONE (PR #19, 2026-12-12)
 20. Dark mode for the editor — DONE (PR #20, 2026-12-12)
 21. Rubric version history (list of saved versions) — DONE (PR #21, 2026-12-13)
-22. Undo / redo for grid edits — CURRENT
-23. Drag to reorder criteria rows
+22. Undo / redo for grid edits — DONE (PR #22, 2026-12-13)
+23. Drag to reorder criteria rows — CURRENT
 24. Column width adjustment
 25. Custom level names (not just 0–4)
 26. Weighted criteria (different points per row)
@@ -94,3 +94,4 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 - PR #19 — Task 19: Rubric sharing link (URL with encoded rubric), merged 2026-12-12. Count now 20 of 48 for Pair Extraordinaire Gold.
 - PR #20 — Task 20: Dark mode for the editor, merged 2026-12-12. Count now 21 of 48 for Pair Extraordinaire Gold.
 - PR #21 — Task 21: Rubric version history (list of saved versions), merged 2026-12-13. Count now 22 of 48 for Pair Extraordinaire Gold.
+- PR #22 — Task 22: Undo / redo for grid edits, merged 2026-12-13. Count now 23 of 48 for Pair Extraordinaire Gold.
