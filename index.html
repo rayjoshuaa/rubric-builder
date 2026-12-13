@@ -117,6 +117,16 @@
   .remove-btn:hover{background:rgba(255,255,255,.18)}
   tbody th .remove-btn{color:var(--burgundy);border-color:var(--burgundy)}
   tbody th .remove-btn:hover{background:#f7ecee}
+  .drag-handle{
+    font:inherit;font-size:15px;line-height:1;cursor:grab;
+    background:transparent;color:var(--burgundy);border:1px solid var(--burgundy);border-radius:6px;
+    padding:3px 7px;margin:0 0 6px;
+  }
+  .drag-handle:hover{background:#f7ecee}
+  .drag-handle:active{cursor:grabbing}
+  tr.dragging{opacity:.45}
+  tr.drop-before{box-shadow:inset 0 3px 0 var(--gold)}
+  tr.drop-after{box-shadow:inset 0 -3px 0 var(--gold)}
   .remove-btn:disabled{opacity:.35;cursor:not-allowed}
   .actions{display:flex;gap:10px;margin-bottom:20px}
   .actions button{
@@ -158,6 +168,8 @@
   body.dark .rubrics-list .delete-btn,body.dark .rubrics-list .duplicate-btn{background:#2e2933;color:var(--ink)}
   body.dark td.picked{background:#4a3d16}
   body.dark tbody th .remove-btn{color:#f3d27a;border-color:#f3d27a}
+  body.dark .drag-handle{color:#f3d27a;border-color:#f3d27a}
+  body.dark .drag-handle:hover{background:#3a3340}
   body.dark .template-row select{background:#2e2933;color:var(--ink)}
   @media print{
     body{background:#fff;color:#22242a}
@@ -169,6 +181,7 @@
     .card{border:none;box-shadow:none;padding:0;margin-bottom:14px}
     .no-print{display:none !important}
     .remove-btn{display:none !important}
+    .drag-handle{display:none !important}
     input[type="text"],input[type="number"],textarea{border:none;padding:2px}
     thead th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     td.picked{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -267,6 +280,7 @@
       <button type="button" id="redoBtn" disabled>Redo</button>
     </div>
     <p class="hint no-print" id="undoHint">Made a mistake? Click Undo to take back your last change, or Redo to bring it back. They work for typing in the boxes above and in the grid, and for adding or removing rows and columns. The buttons are greyed out when there is nothing to undo or redo. You can also press Ctrl+Z to undo and Ctrl+Y to redo.</p>
+    <p class="hint no-print" id="dragHint">Want your criteria in a different order? Drag a row by its Drag handle — the small button at the top of the row's name box — and drop it where you want it. A gold line shows where the row will land. The whole row moves together, with its name, comment and boxes. You can also click the Drag handle and press the up or down arrow key to move the row one step at a time. Moved a row by mistake? Click Undo to take the move back.</p>
     <p class="hint no-print" id="gradingHint" style="display:none">Grading mode is on. Click one box in each row to choose the level for this student. Click the gold box again to clear that row, or click Clear picks to start over. Your total appears below the grid as you pick, and your grade shows under the total as a letter, a word, and Pass or Fail. If you typed the student's name above, it shows next to the total. The comment box under each criterion name still works in grading mode — click it to type a note, and it will not pick a box. Adding or removing a row or column clears your picks.</p>
     <table id="rubricTable" aria-label="Rubric grid">
       <thead>
@@ -296,28 +310,28 @@
       </thead>
       <tbody id="rubricBody">
         <tr>
-          <th><input type="text" class="criterion-name" value="Content Knowledge"><br><textarea class="criterion-comment" placeholder="Add a short note about this student (optional)"></textarea><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
+          <th><button type="button" class="drag-handle no-print" draggable="true" title="Drag to reorder this criterion" aria-label="Drag to reorder this criterion">&#9776; Drag</button><br><input type="text" class="criterion-name" value="Content Knowledge"><br><textarea class="criterion-comment" placeholder="Add a short note about this student (optional)"></textarea><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
           <td><textarea placeholder="Describe this level">Shows a deep and correct understanding of the topic. Explains ideas clearly and uses facts and examples well.</textarea></td>
           <td><textarea placeholder="Describe this level">Shows a good understanding of the topic. Most ideas are correct and clearly explained.</textarea></td>
           <td><textarea placeholder="Describe this level">Shows a basic understanding of the topic. Some ideas are correct, but others are missing or unclear.</textarea></td>
           <td><textarea placeholder="Describe this level">Shows little understanding of the topic. Ideas are missing, incorrect, or very unclear.</textarea></td>
         </tr>
         <tr>
-          <th><input type="text" class="criterion-name" value="Quality of Work"><br><textarea class="criterion-comment" placeholder="Add a short note about this student (optional)"></textarea><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
+          <th><button type="button" class="drag-handle no-print" draggable="true" title="Drag to reorder this criterion" aria-label="Drag to reorder this criterion">&#9776; Drag</button><br><input type="text" class="criterion-name" value="Quality of Work"><br><textarea class="criterion-comment" placeholder="Add a short note about this student (optional)"></textarea><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
           <td><textarea placeholder="Describe this level">Work is complete, careful, and correct. It is finished to a high standard.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is mostly complete and careful, with only a few small mistakes.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is partly complete. Several mistakes or missing parts make it hard to follow.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is incomplete or rushed, with many mistakes and missing parts.</textarea></td>
         </tr>
         <tr>
-          <th><input type="text" class="criterion-name" value="Presentation"><br><textarea class="criterion-comment" placeholder="Add a short note about this student (optional)"></textarea><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
+          <th><button type="button" class="drag-handle no-print" draggable="true" title="Drag to reorder this criterion" aria-label="Drag to reorder this criterion">&#9776; Drag</button><br><input type="text" class="criterion-name" value="Presentation"><br><textarea class="criterion-comment" placeholder="Add a short note about this student (optional)"></textarea><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
           <td><textarea placeholder="Describe this level">Work is neat, well organised, and easy to read or follow.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is mostly neat and organised, and easy to follow.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is sometimes hard to read or follow. The layout is unclear in places.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is messy or hard to follow, and the layout is unclear.</textarea></td>
         </tr>
         <tr>
-          <th><input type="text" class="criterion-name" value="Effort and Participation"><br><textarea class="criterion-comment" placeholder="Add a short note about this student (optional)"></textarea><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
+          <th><button type="button" class="drag-handle no-print" draggable="true" title="Drag to reorder this criterion" aria-label="Drag to reorder this criterion">&#9776; Drag</button><br><input type="text" class="criterion-name" value="Effort and Participation"><br><textarea class="criterion-comment" placeholder="Add a short note about this student (optional)"></textarea><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
           <td><textarea placeholder="Describe this level">Always tries hard, stays focused, and joins in fully.</textarea></td>
           <td><textarea placeholder="Describe this level">Usually tries hard and joins in, and stays focused most of the time.</textarea></td>
           <td><textarea placeholder="Describe this level">Sometimes tries hard and joins in, but needs reminders to stay focused.</textarea></td>
@@ -461,9 +475,87 @@
     var td = e.target.closest ? e.target.closest('td') : null;
     if (td) togglePick(td);
   });
+  var draggedRow = null;
+  function makeDragHandle(){
+    var handle = document.createElement('button');
+    handle.type = 'button';
+    handle.className = 'drag-handle no-print';
+    handle.draggable = true;
+    handle.title = 'Drag to reorder this criterion';
+    handle.setAttribute('aria-label', 'Drag to reorder this criterion');
+    handle.innerHTML = '&#9776; Drag';
+    return handle;
+  }
+  function clearDropMarks(){
+    body.querySelectorAll('tr.drop-before, tr.drop-after').forEach(function(row){
+      row.classList.remove('drop-before');
+      row.classList.remove('drop-after');
+    });
+  }
+  function moveCriterionRow(row, target, after){
+    if (!row || !target || row === target) return false;
+    if (after) {
+      if (target.nextSibling === row) return false;
+      body.insertBefore(row, target.nextSibling);
+    } else {
+      if (target.previousSibling === row) return false;
+      body.insertBefore(row, target);
+    }
+    recalc();
+    recordHistory();
+    return true;
+  }
+  body.addEventListener('dragstart', function(e){
+    var handle = e.target.closest ? e.target.closest('.drag-handle') : null;
+    if (!handle) return;
+    draggedRow = handle.closest('tr');
+    if (!draggedRow) return;
+    draggedRow.classList.add('dragging');
+    if (e.dataTransfer) {
+      e.dataTransfer.effectAllowed = 'move';
+      try { e.dataTransfer.setData('text/plain', 'criterion-row'); } catch (err) {}
+    }
+  });
+  body.addEventListener('dragover', function(e){
+    if (!draggedRow) return;
+    var row = e.target.closest ? e.target.closest('tr') : null;
+    if (!row || row === draggedRow) return;
+    e.preventDefault();
+    if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+    var rect = row.getBoundingClientRect();
+    var after = rect.height ? (e.clientY - rect.top) > rect.height / 2 : false;
+    clearDropMarks();
+    row.classList.add(after ? 'drop-after' : 'drop-before');
+    row.dataset.dropAfter = after ? '1' : '';
+  });
+  body.addEventListener('drop', function(e){
+    if (!draggedRow) return;
+    var row = e.target.closest ? e.target.closest('tr') : null;
+    if (!row) return;
+    e.preventDefault();
+    moveCriterionRow(draggedRow, row, !!row.dataset.dropAfter);
+    clearDropMarks();
+  });
+  body.addEventListener('dragend', function(){
+    if (draggedRow) draggedRow.classList.remove('dragging');
+    draggedRow = null;
+    clearDropMarks();
+  });
+  body.addEventListener('keydown', function(e){
+    var handle = e.target.closest ? e.target.closest('.drag-handle') : null;
+    if (!handle || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+    var row = handle.closest('tr');
+    var target = e.key === 'ArrowUp' ? row.previousElementSibling : row.nextElementSibling;
+    if (!target) return;
+    e.preventDefault();
+    moveCriterionRow(row, target, e.key === 'ArrowDown');
+    handle.focus();
+  });
   function addCriterion(){
     var row = document.createElement('tr');
     var th = document.createElement('th');
+    th.appendChild(makeDragHandle());
+    th.appendChild(document.createElement('br'));
     var name = document.createElement('input');
     name.type = 'text';
     name.className = 'criterion-name';

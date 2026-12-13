@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 23 of 48 — Drag to reorder criteria rows
 - **Branch:** `pair/23-drag-reorder-rows`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added a Drag handle at the top of each criterion row. Drag a row by its handle and drop it above or below another row (a gold line shows where it will land) and the whole row moves with its name, comment box, grid boxes and any grading pick. You can also click the handle and press the up or down arrow key to move the row one step. The new order is saved with the rubric, prints in that order, and Undo takes a move back. Handles do not print. Verified locally: 20 jsdom tests pass (handles on all rows including newly added rows, arrow-key move up/down and no-op at the top, drag/drop after a target row, row content and grading pick move with the row, Undo/Redo of a move, Save rubric, dark mode and version history still present).
 - **Rica's part (to do):**
   1. Rewrite the hint above the grid (it starts with "Draft:") in plain, friendly teacher words: drag a row by its Drag handle to change the order, the gold line shows where it will land, the whole row moves with its name, comment and boxes, clicking the handle and pressing the up or down arrow key also works, and Undo takes a move back.

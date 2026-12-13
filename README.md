@@ -40,6 +40,17 @@ The maximum score is the number of criteria times the points of the highest leve
 
 Tested in the browser on 2026-12-06: adding and removing a row and a column both worked, and the maximum score updated correctly each time. No problems found.
 
+## Reorder criteria
+
+- Every criterion row has a **Drag** handle at the top of its name box, above the criterion name.
+- To move a row, drag it by its **Drag** handle and drop it above or below another row. A gold line shows where the row will land before you let go.
+- The whole row moves together — its name, comment box, and all its level boxes — so nothing is left behind or mixed up with another criterion.
+- If dragging is hard, click the **Drag** handle and press the up or down arrow key to move the row one step at a time.
+- The new order is saved with the rubric, so it is still there when you open the page again, and the rubric prints in the new order. The Drag handles themselves do not print.
+- Moved a row by mistake? Click **Undo** above the grid to take the move back.
+
+Tested on 2026-12-13: dragged the first criterion down below another row and then back to the top, and its name, comment and boxes moved with it each time; clicked a Drag handle and moved a row down and up again with the arrow keys; undid a move with Undo; saved the rubric with a new row order and opened the page again and the order was kept; and checked dark mode still works. No problems found.
+
 ## Save your rubric
 
 - Click **Save rubric** above the rubric to save it in your browser. You will see a note like "Saved on Dec 6, 2026, 11:58 AM. It will open again next time you visit this page."
@@ -188,7 +199,7 @@ Tested on 2026-12-12: changed the rubric title and clicked Save rubric, changed 
 
 - The **Undo** and **Redo** buttons are above the grid, next to **Grading mode**.
 - Click **Undo** to take back your last change, and **Redo** to bring that change back. The page remembers up to 50 steps, so you can click Undo more than once to go further back.
-- Undo and redo work for typing in the title, subject, class, teacher and student name boxes, criterion names, comment boxes, level names and points, and the boxes in the grid. They also work for adding or removing rows and columns.
+- Undo and redo work for typing in the title, subject, class, teacher and student name boxes, criterion names, comment boxes, level names and points, and the boxes in the grid. They also work for adding or removing rows and columns, and for moving a criterion row to a new place in the order.
 - Loading a template, opening a rubric from **My Rubrics**, or restoring a version from **Version history** can also be undone, if you opened the wrong one by mistake.
 - The buttons are greyed out when there is nothing to undo or redo.
 - If you undo a change and then make a new change, **Redo** is cleared — the change you undid cannot be brought back after that, so check before you start typing again.
