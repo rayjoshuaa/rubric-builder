@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 21 of 48 — Rubric version history (list of saved versions)
 - **Branch:** `pair/21-version-history`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added a "Version history" section under My Rubrics. Every time you click "Save rubric" at the top, a version of the rubric is kept in the list, newest first, up to 20 versions in that browser. Each version shows the rubric title and when it was saved, with a Restore button (brings that version back onto the page, after asking first) and a Delete button. "Clear history" removes all versions. Restoring a version, saving a copy in My Rubrics, or opening one from My Rubrics does not add a new version. Verified locally: 20 jsdom tests pass (section and empty state, draft hint present, save adds a version, second save newest first, restore brings back title and criteria, restore/save-copy/open add no version, delete one, cap of 20, clear all, cancel restore keeps the page, broken history data opens empty, dark mode / sharing link / grading mode still present).
 - **Rica's part (to do):**
   1. Rewrite the hint in the Version history section (it starts with "Draft:") in plain, friendly teacher words: every Save rubric keeps a version here, newest first, up to 20 versions in this browser, Restore brings an older version back, Delete removes one version, and Clear history removes them all.

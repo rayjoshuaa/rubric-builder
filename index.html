@@ -220,6 +220,16 @@
     <p class="hint">Saved copies stay in this browser only. Open one to work on it again, click Duplicate to make a copy of it, or delete one you no longer need.</p>
   </section>
 
+  <section class="card no-print" aria-label="Version history">
+    <div class="rubrics-head">
+      <h2>Version history</h2>
+      <button type="button" id="clearHistoryBtn">Clear history</button>
+    </div>
+    <p id="historyEmpty" class="rubrics-empty">No saved versions yet. Click "Save rubric" at the top of the page and a version will appear here.</p>
+    <ul id="historyList" class="rubrics-list"></ul>
+    <p class="hint" id="historyHint">Changed your mind? Every time you click <strong>Save rubric</strong> at the top of the page, a version of your rubric is kept here, newest first — up to 20 versions, in this browser only. Click <strong>Restore</strong> to bring an older version back onto the page, <strong>Delete</strong> to remove one version, or <strong>Clear history</strong> to remove them all.</p>
+  </section>
+
   <section class="card">
     <div class="fields">
       <div class="full">
@@ -576,15 +586,100 @@
       return '';
     }
   }
-  function saveRubric(){
+  function saveRubric(recordVersion){
     var note = document.getElementById('saveNote');
     try {
       var data = collectRubric();
       localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+      if (recordVersion !== false) addVersionToHistory(data);
       note.textContent = 'Saved on ' + formatSaveTime(data.savedAt) + '. It will open again next time you visit this page.';
     } catch (e) {
       note.textContent = 'Could not save in this browser. Your rubric is still on this page.';
     }
+  }
+  var HISTORY_KEY = 'rubricBuilderVersionHistory';
+  var HISTORY_LIMIT = 20;
+  function readVersionHistory(){
+    var raw = null;
+    try { raw = localStorage.getItem(HISTORY_KEY); } catch (e) { raw = null; }
+    if (!raw) return [];
+    try {
+      var list = JSON.parse(raw);
+      return Array.isArray(list) ? list : [];
+    } catch (e) { return []; }
+  }
+  function writeVersionHistory(list){
+    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+  function addVersionToHistory(data){
+    var list = readVersionHistory();
+    var snapshot = JSON.parse(JSON.stringify(data));
+    list.unshift({name: (data.title || '').trim() || 'Untitled rubric', savedAt: data.savedAt, data: snapshot});
+    if (list.length > HISTORY_LIMIT) list = list.slice(0, HISTORY_LIMIT);
+    writeVersionHistory(list);
+    renderVersionHistory();
+  }
+  function renderVersionHistory(){
+    var list = readVersionHistory();
+    var ul = document.getElementById('historyList');
+    var empty = document.getElementById('historyEmpty');
+    var clearBtn = document.getElementById('clearHistoryBtn');
+    if (!ul) return;
+    ul.innerHTML = '';
+    if (empty) empty.style.display = list.length ? 'none' : '';
+    if (clearBtn) clearBtn.style.display = list.length ? '' : 'none';
+    list.forEach(function(entry, index){
+      var item = document.createElement('li');
+      var name = document.createElement('span');
+      name.className = 'rubric-name';
+      name.textContent = entry.name || 'Untitled rubric';
+      item.appendChild(name);
+      var date = document.createElement('span');
+      date.className = 'rubric-date';
+      date.textContent = entry.savedAt ? 'Saved ' + formatSaveTime(entry.savedAt) : '';
+      item.appendChild(date);
+      var restore = document.createElement('button');
+      restore.type = 'button';
+      restore.className = 'restore-btn';
+      restore.textContent = 'Restore';
+      restore.addEventListener('click', function(){ restoreVersion(index); });
+      item.appendChild(restore);
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'delete-version-btn';
+      del.textContent = 'Delete';
+      del.addEventListener('click', function(){ deleteVersion(index); });
+      item.appendChild(del);
+      ul.appendChild(item);
+    });
+  }
+  function restoreVersion(index){
+    var list = readVersionHistory();
+    var entry = list[index];
+    if (!entry || !entry.data) return;
+    if (!window.confirm('Restore "' + (entry.name || 'Untitled rubric') + '" from ' + formatSaveTime(entry.savedAt) + '? This replaces the rubric on this page.')) return;
+    if (!applyRubric(entry.data)) return;
+    saveRubric(false);
+    renderVersionHistory();
+    var note = document.getElementById('saveNote');
+    if (note) note.textContent = 'Restored "' + (entry.name || 'Untitled rubric') + '" from ' + formatSaveTime(entry.savedAt) + '.';
+  }
+  function deleteVersion(index){
+    var list = readVersionHistory();
+    var entry = list[index];
+    if (!entry) return;
+    if (!window.confirm('Delete the saved version of "' + (entry.name || 'Untitled rubric') + '" from ' + formatSaveTime(entry.savedAt) + '?')) return;
+    list.splice(index, 1);
+    writeVersionHistory(list);
+    renderVersionHistory();
+  }
+  function clearVersionHistory(){
+    if (!readVersionHistory().length) return;
+    if (!window.confirm('Clear all saved versions in the version history?')) return;
+    writeVersionHistory([]);
+    renderVersionHistory();
+    var note = document.getElementById('saveNote');
+    if (note) note.textContent = 'Version history cleared.';
   }
   function applyRubric(data){
     if (!data || !Array.isArray(data.levels) || !data.levels.length ||
@@ -709,7 +804,7 @@
     var entry = list[index];
     if (!entry || !entry.data) return;
     if (!applyRubric(entry.data)) return;
-    saveRubric();
+    saveRubric(false);
     renderMyRubrics();
     var note = document.getElementById('saveNote');
     if (note) note.textContent = 'Opened "' + (entry.name || 'Untitled rubric') + '" from My Rubrics.';
@@ -807,7 +902,7 @@
   document.getElementById('addLevelBtn').addEventListener('click', addLevel);
   document.getElementById('gradingModeBtn').addEventListener('click', function(){ setGradingMode(!gradingMode); });
   document.getElementById('clearPicksBtn').addEventListener('click', clearPicks);
-  document.getElementById('saveRubricBtn').addEventListener('click', saveRubric);
+  document.getElementById('saveRubricBtn').addEventListener('click', function(){ saveRubric(true); });
 
   function pdfFileTitle(){
     var title = document.getElementById('rubricTitle').value.trim() || 'Rubric';
@@ -907,6 +1002,9 @@
   updateRemoveButtons();
   if (!loadSharedRubric()) loadSavedRubric();
   renderMyRubrics();
+  var clearHistoryBtn = document.getElementById('clearHistoryBtn');
+  if (clearHistoryBtn) clearHistoryBtn.addEventListener('click', clearVersionHistory);
+  renderVersionHistory();
 </script>
 </body>
 </html>
