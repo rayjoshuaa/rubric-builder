@@ -104,6 +104,8 @@
     padding:8px 14px;
   }
   .grid-tools button:hover{background:#f7ecee}
+  .grid-tools button:disabled{opacity:.35;cursor:not-allowed}
+  .grid-tools button:disabled:hover{background:#fff}
   td.picked{background:#fdf3d7;box-shadow:inset 0 0 0 2px var(--gold)}
   td.picked textarea{background:transparent}
   table.grading td{cursor:pointer}
@@ -261,7 +263,10 @@
       <button type="button" id="addLevelBtn">+ Add level</button>
       <button type="button" id="gradingModeBtn">Grading mode</button>
       <button type="button" id="clearPicksBtn" style="display:none">Clear picks</button>
+      <button type="button" id="undoBtn" disabled>Undo</button>
+      <button type="button" id="redoBtn" disabled>Redo</button>
     </div>
+    <p class="hint no-print" id="undoHint">Made a mistake? Click Undo to take back your last change, or Redo to bring it back. They work for typing in the boxes above and in the grid, and for adding or removing rows and columns. The buttons are greyed out when there is nothing to undo or redo. You can also press Ctrl+Z to undo and Ctrl+Y to redo.</p>
     <p class="hint no-print" id="gradingHint" style="display:none">Grading mode is on. Click one box in each row to choose the level for this student. Click the gold box again to clear that row, or click Clear picks to start over. Your total appears below the grid as you pick, and your grade shows under the total as a letter, a word, and Pass or Fail. If you typed the student's name above, it shows next to the total. The comment box under each criterion name still works in grading mode — click it to type a note, and it will not pick a box. Adding or removing a row or column clears your picks.</p>
     <table id="rubricTable" aria-label="Rubric grid">
       <thead>
@@ -344,6 +349,14 @@
 <script>
   var table = document.getElementById('rubricTable');
   var body = document.getElementById('rubricBody');
+  var undoStack = [];
+  var redoStack = [];
+  var lastSnapshot = null;
+  var historyReady = false;
+  var applyingHistory = false;
+  var historyTimer = null;
+  var HISTORY_STACK_LIMIT = 50;
+  var suppressHistory = 0;
 
   function levelCount(){
     return table.querySelectorAll('thead tr th').length - 1;
@@ -481,6 +494,7 @@
     clearPicks();
     recalc();
     updateRemoveButtons();
+    recordHistory();
   }
   function removeCriterion(row){
     if (criterionCount() <= 1) return;
@@ -488,6 +502,7 @@
     clearPicks();
     recalc();
     updateRemoveButtons();
+    recordHistory();
   }
   function addLevel(){
     var headerRow = table.querySelector('thead tr');
@@ -528,6 +543,7 @@
     clearPicks();
     recalc();
     updateRemoveButtons();
+    recordHistory();
   }
   function removeLevel(headerCell){
     if (levelCount() <= 1) return;
@@ -539,6 +555,7 @@
     clearPicks();
     recalc();
     updateRemoveButtons();
+    recordHistory();
   }
   var SAVE_KEY = 'rubricBuilderSavedRubric';
   function collectRubric(){
@@ -684,6 +701,7 @@
   function applyRubric(data){
     if (!data || !Array.isArray(data.levels) || !data.levels.length ||
         !Array.isArray(data.criteria) || !data.criteria.length) return false;
+    suppressHistory++;
     clearPicks();
     while (levelCount() < data.levels.length) addLevel();
     while (levelCount() > data.levels.length) {
@@ -719,7 +737,74 @@
     });
     recalc();
     updateRemoveButtons();
+    suppressHistory--;
+    recordHistory();
     return true;
+  }
+
+  function snapshotRubric(){
+    var data = collectRubric();
+    delete data.savedAt;
+    return data;
+  }
+  function updateUndoButtons(){
+    var undoBtn = document.getElementById('undoBtn');
+    var redoBtn = document.getElementById('redoBtn');
+    if (undoBtn) undoBtn.disabled = !undoStack.length && !historyTimer;
+    if (redoBtn) redoBtn.disabled = !redoStack.length;
+  }
+  function recordHistory(){
+    if (!historyReady || applyingHistory || suppressHistory > 0) return;
+    var current = snapshotRubric();
+    if (lastSnapshot && JSON.stringify(current) === JSON.stringify(lastSnapshot)) {
+      updateUndoButtons();
+      return;
+    }
+    if (lastSnapshot) {
+      undoStack.push(lastSnapshot);
+      if (undoStack.length > HISTORY_STACK_LIMIT) undoStack.shift();
+    }
+    redoStack = [];
+    lastSnapshot = current;
+    updateUndoButtons();
+  }
+  function flushHistory(){
+    if (historyTimer) {
+      clearTimeout(historyTimer);
+      historyTimer = null;
+    }
+    recordHistory();
+  }
+  function scheduleHistory(){
+    if (!historyReady || applyingHistory) return;
+    if (historyTimer) clearTimeout(historyTimer);
+    historyTimer = setTimeout(function(){
+      historyTimer = null;
+      recordHistory();
+    }, 700);
+    updateUndoButtons();
+  }
+  function undoEdit(){
+    flushHistory();
+    if (!undoStack.length) { updateUndoButtons(); return; }
+    redoStack.push(snapshotRubric());
+    var target = undoStack.pop();
+    applyingHistory = true;
+    applyRubric(target);
+    applyingHistory = false;
+    lastSnapshot = snapshotRubric();
+    updateUndoButtons();
+  }
+  function redoEdit(){
+    flushHistory();
+    if (!redoStack.length) { updateUndoButtons(); return; }
+    undoStack.push(snapshotRubric());
+    var target = redoStack.pop();
+    applyingHistory = true;
+    applyRubric(target);
+    applyingHistory = false;
+    lastSnapshot = snapshotRubric();
+    updateUndoButtons();
   }
   function loadSavedRubric(){
     var raw = null;
@@ -899,6 +984,26 @@
     btn.addEventListener('click', function(){ removeCriterion(btn.closest('tr')); });
   });
   document.getElementById('addCriterionBtn').addEventListener('click', addCriterion);
+  document.getElementById('undoBtn').addEventListener('click', undoEdit);
+  document.getElementById('redoBtn').addEventListener('click', redoEdit);
+  document.addEventListener('input', function(e){
+    var t = e.target;
+    if (!t || !t.matches) return;
+    if (t.matches('#rubricTitle, #subjectField, #classField, #teacherField, #studentField, .level-name, .level-points, .criterion-name, .criterion-comment, #rubricBody td textarea')) {
+      scheduleHistory();
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    var key = (e.key || '').toLowerCase();
+    if (!(e.ctrlKey || e.metaKey)) return;
+    if (key === 'z' && !e.shiftKey) {
+      e.preventDefault();
+      undoEdit();
+    } else if (key === 'y' || (key === 'z' && e.shiftKey)) {
+      e.preventDefault();
+      redoEdit();
+    }
+  });
   document.getElementById('addLevelBtn').addEventListener('click', addLevel);
   document.getElementById('gradingModeBtn').addEventListener('click', function(){ setGradingMode(!gradingMode); });
   document.getElementById('clearPicksBtn').addEventListener('click', clearPicks);
@@ -1001,6 +1106,9 @@
   recalc();
   updateRemoveButtons();
   if (!loadSharedRubric()) loadSavedRubric();
+  lastSnapshot = snapshotRubric();
+  historyReady = true;
+  updateUndoButtons();
   renderMyRubrics();
   var clearHistoryBtn = document.getElementById('clearHistoryBtn');
   if (clearHistoryBtn) clearHistoryBtn.addEventListener('click', clearVersionHistory);

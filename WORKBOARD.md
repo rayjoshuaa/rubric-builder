@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 22 of 48 — Undo / redo for grid edits
 - **Branch:** `pair/22-undo-redo`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added Undo and Redo buttons above the grid, next to Grading mode. They take back or bring back changes to the rubric: typing in the title, subject, class, teacher and student boxes, criterion names, comment boxes, level names, points and grid boxes, and adding or removing rows and columns. Loading a template, opening a rubric from My Rubrics, or restoring a version can also be undone. The buttons are greyed out when there is nothing to undo or redo, a new change clears Redo, and the page remembers up to 50 steps. Ctrl+Z undoes and Ctrl+Y (or Ctrl+Shift+Z) redoes. Verified locally: 23 jsdom tests pass (buttons start disabled, draft hint present, typing then Undo/Redo, cell text, add/remove row, add column, points change, new edit clears Redo, Ctrl+Z/Ctrl+Y, Save rubric and Version history still work, dark mode / sharing link / grading mode still present).
 - **Rica's part (to do):**
   1. Rewrite the hint above the grid (it starts with "Draft:") in plain, friendly teacher words: Undo takes back your last change, Redo brings it back, they work for typing in the boxes and for adding or removing rows and columns, the buttons are greyed out when there is nothing to undo or redo, and Ctrl+Z / Ctrl+Y work too.
