@@ -10,15 +10,15 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 ## Current task
 
-- **Task:** 24 of 48 — Column width adjustment
-- **Branch:** `pair/24-column-width-adjustment`
+- **Task:** 25 of 48 — Custom level names (not just 0–4)
+- **Branch:** `pair/25-custom-level-names`
 - **Status:** RICA-DONE
-- **Ray's part (done):** Added Width - and + buttons at the top of every column, including the Criterion column. Click + to make that column wider and - to make it narrower; the other columns share the space that is left, so the table always fills the page width. No column can go below about 8% or above 45% of the width. The widths are saved with the rubric (Save rubric, My Rubrics copies, version history and sharing links), restored when the rubric opens again, print as set, and Undo takes a width change back. Adding a level adds its width buttons, removing a level removes its width, and older saved rubrics without widths open with the normal widths. The Width buttons do not print. Verified locally: 20 jsdom tests pass (5 columns summing to 100%, wider/narrower, criterion column, 45% clamp, save/reload round-trip, add/remove level, old saves, drag handles, dark mode and version history still present) plus Undo/Redo of a width change checked separately.
+- **Ray's part (done):** Added a Level names picker above the grid with five ready-made name sets (Excellent / Good / Fair / Needs Improvement; Advanced / Proficient / Developing / Beginning; A / B / C / D; Great / Good / Okay / Not Yet; Wow! / Well Done / Keep Trying / Need Help). Pick a set and click Use these names and the names go across the level columns from left to right; if there are more columns than names, the extra columns become Level 5, Level 6, and so on. Any level name can still be clicked and typed over with your own words, extra spaces are trimmed, and a name left blank becomes Level 1, Level 2, and so on. Points are not changed. Names are saved with the rubric (Save rubric, My Rubrics copies, version history and sharing links), restored when the rubric opens again, print as set, and Undo takes a name change back. The picker does not print. Verified locally: 22 jsdom tests pass (five presets, apply, undo/redo, custom name trim, blank-name fix, extra column, points untouched, save/reload round-trip, width buttons, dark mode and version history still present).
 - **Rica's part (to do):**
-  1. Rewrite the hint above the grid (it starts with "Draft:") in plain, friendly teacher words: the Width - and + buttons at the top of each column make that column narrower or wider, the other columns share the space left, widths are saved with the rubric and print as set, and Undo takes a change back.
-  2. Test it: make the Criterion column wider, make one level column narrower, check the table still fills the width, undo a change, save the rubric and reopen it to check the widths stayed, and check dark mode still works.
-  3. Write a short "Column widths" guide in README.md: where the Width buttons are, how + and - change a column, that the other columns share the space left, and that widths are saved and print as set.
-  4. Commit with clear messages, push to pair/24-column-width-adjustment, and set the Status above to RICA-DONE in the same push.
+  1. Rewrite the hint above the grid (it starts with "Draft:") in plain, friendly teacher words: pick a ready-made set of level names and click Use these names, or click any level name and type your own words; names are saved with the rubric and print as set, Undo takes a change back, and a blank name becomes Level 1, Level 2, and so on.
+  2. Test it: apply the Advanced set, apply the A / B / C / D set, type your own name over one level, clear a name to see it become Level 2 (or its number), undo a change, save the rubric and reopen it to check the names stayed, and check dark mode still works.
+  3. Write a short "Custom level names" guide in README.md: where the Level names picker is, the five ready-made sets, how to type your own name, and that names are saved and print as set.
+  4. Commit with clear messages, push to pair/25-custom-level-names, and set the Status above to RICA-DONE in the same push.
 
 ## Task queue
 
@@ -45,8 +45,8 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 21. Rubric version history (list of saved versions) — DONE (PR #21, 2026-12-13)
 22. Undo / redo for grid edits — DONE (PR #22, 2026-12-13)
 23. Drag to reorder criteria rows — DONE (PR #23, 2026-12-13)
-24. Column width adjustment — CURRENT
-25. Custom level names (not just 0–4)
+24. Column width adjustment — DONE (PR #24, 2026-12-14)
+25. Custom level names (not just 0–4) — CURRENT
 26. Weighted criteria (different points per row)
 27. Rubric scoring guide (help text per level)
 28. Student self-assessment mode
@@ -96,3 +96,4 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 - PR #21 — Task 21: Rubric version history (list of saved versions), merged 2026-12-13. Count now 22 of 48 for Pair Extraordinaire Gold.
 - PR #22 — Task 22: Undo / redo for grid edits, merged 2026-12-13. Count now 23 of 48 for Pair Extraordinaire Gold.
 - PR #23 — Task 23: Drag to reorder criteria rows, merged 2026-12-13. Count now 24 of 48 for Pair Extraordinaire Gold.
+- PR #24 — Task 24: Column width adjustment, merged 2026-12-14. Count now 25 of 48 for Pair Extraordinaire Gold.
