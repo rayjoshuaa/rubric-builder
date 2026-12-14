@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 24 of 48 — Column width adjustment
 - **Branch:** `pair/24-column-width-adjustment`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added Width - and + buttons at the top of every column, including the Criterion column. Click + to make that column wider and - to make it narrower; the other columns share the space that is left, so the table always fills the page width. No column can go below about 8% or above 45% of the width. The widths are saved with the rubric (Save rubric, My Rubrics copies, version history and sharing links), restored when the rubric opens again, print as set, and Undo takes a width change back. Adding a level adds its width buttons, removing a level removes its width, and older saved rubrics without widths open with the normal widths. The Width buttons do not print. Verified locally: 20 jsdom tests pass (5 columns summing to 100%, wider/narrower, criterion column, 45% clamp, save/reload round-trip, add/remove level, old saves, drag handles, dark mode and version history still present) plus Undo/Redo of a width change checked separately.
 - **Rica's part (to do):**
   1. Rewrite the hint above the grid (it starts with "Draft:") in plain, friendly teacher words: the Width - and + buttons at the top of each column make that column narrower or wider, the other columns share the space left, widths are saved with the rubric and print as set, and Undo takes a change back.
