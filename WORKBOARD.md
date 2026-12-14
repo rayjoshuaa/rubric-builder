@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 25 of 48 — Custom level names (not just 0–4)
 - **Branch:** `pair/25-custom-level-names`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added a Level names picker above the grid with five ready-made name sets (Excellent / Good / Fair / Needs Improvement; Advanced / Proficient / Developing / Beginning; A / B / C / D; Great / Good / Okay / Not Yet; Wow! / Well Done / Keep Trying / Need Help). Pick a set and click Use these names and the names go across the level columns from left to right; if there are more columns than names, the extra columns become Level 5, Level 6, and so on. Any level name can still be clicked and typed over with your own words, extra spaces are trimmed, and a name left blank becomes Level 1, Level 2, and so on. Points are not changed. Names are saved with the rubric (Save rubric, My Rubrics copies, version history and sharing links), restored when the rubric opens again, print as set, and Undo takes a name change back. The picker does not print. Verified locally: 22 jsdom tests pass (five presets, apply, undo/redo, custom name trim, blank-name fix, extra column, points untouched, save/reload round-trip, width buttons, dark mode and version history still present).
 - **Rica's part (to do):**
   1. Rewrite the hint above the grid (it starts with "Draft:") in plain, friendly teacher words: pick a ready-made set of level names and click Use these names, or click any level name and type your own words; names are saved with the rubric and print as set, Undo takes a change back, and a blank name becomes Level 1, Level 2, and so on.

@@ -132,6 +132,13 @@
   thead th .width-tools{color:#f3d27a}
   .width-btn{font:inherit;font-size:13px;line-height:1;cursor:pointer;background:transparent;color:inherit;border:1px solid currentColor;border-radius:5px;padding:2px 7px}
   .width-btn:hover{background:rgba(201,162,39,.25)}
+  .level-names-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .level-names-tools strong{font-size:15px;color:var(--burgundy)}
+  .level-names-tools select{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:#fff;color:var(--ink);min-width:240px}
+  .level-names-tools button{font:inherit;font-size:14px;cursor:pointer;background:#fff;color:var(--burgundy);border:1px solid var(--burgundy);border-radius:8px;padding:7px 14px}
+  .level-names-tools button:hover{background:#f7ecee}
+  body.dark .level-names-tools select{background:#2e2933;color:var(--ink)}
+  body.dark .level-names-tools button{background:#2e2933;color:#f3d27a;border-color:#f3d27a}
   .actions{display:flex;gap:10px;margin-bottom:20px}
   .actions button{
     font:inherit;font-size:15px;cursor:pointer;
@@ -288,6 +295,18 @@
     <p class="hint no-print" id="undoHint">Made a mistake? Click Undo to take back your last change, or Redo to bring it back. They work for typing in the boxes above and in the grid, and for adding or removing rows and columns. The buttons are greyed out when there is nothing to undo or redo. You can also press Ctrl+Z to undo and Ctrl+Y to redo.</p>
     <p class="hint no-print" id="dragHint">Want your criteria in a different order? Drag a row by its Drag handle — the small button at the top of the row's name box — and drop it where you want it. A gold line shows where the row will land. The whole row moves together, with its name, comment and boxes. You can also click the Drag handle and press the up or down arrow key to move the row one step at a time. Moved a row by mistake? Click Undo to take the move back.</p>
     <p class="hint no-print" id="widthHint">Need more room in one column? Use the Width - and + buttons at the top of each column — click + to make that column wider, or - to make it narrower. The other columns share the space that is left, so the table always fills the page width. Your widths are saved with the rubric and print just as you set them. Changed a width by mistake? Click Undo to take it back.</p>
+    <div class="level-names-tools no-print">
+      <strong>Level names</strong>
+      <select id="levelNamePreset" aria-label="Level name set">
+        <option value="standard">Excellent / Good / Fair / Needs Improvement</option>
+        <option value="mastery">Advanced / Proficient / Developing / Beginning</option>
+        <option value="letters">A / B / C / D</option>
+        <option value="simple">Great / Good / Okay / Not Yet</option>
+        <option value="young">Wow! / Well Done / Keep Trying / Need Help</option>
+      </select>
+      <button type="button" id="applyLevelNamesBtn">Use these names</button>
+    </div>
+    <p class="hint no-print" id="levelNamesHint">Want different level names? Pick a ready-made set from the Level names list above the grid and click Use these names, or click any level name at the top of a column and type your own words. The names go across the columns from left to right, and the points do not change. Your names are saved with the rubric and print just as you set them. If you leave a name blank, it becomes Level 1, Level 2, and so on. Changed a name by mistake? Click Undo to take it back.</p>
     <p class="hint no-print" id="gradingHint" style="display:none">Grading mode is on. Click one box in each row to choose the level for this student. Click the gold box again to clear that row, or click Clear picks to start over. Your total appears below the grid as you pick, and your grade shows under the total as a letter, a word, and Pass or Fail. If you typed the student's name above, it shows next to the total. The comment box under each criterion name still works in grading mode — click it to type a note, and it will not pick a box. Adding or removing a row or column clears your picks.</p>
     <table id="rubricTable" aria-label="Rubric grid">
       <colgroup id="rubricCols"><col><col><col><col><col></colgroup>
@@ -295,25 +314,25 @@
         <tr>
           <th>Criterion<br><span class="width-tools no-print">Width <button type="button" class="width-btn width-narrow" title="Make this column narrower" aria-label="Make criterion column narrower">-</button><button type="button" class="width-btn width-wide" title="Make this column wider" aria-label="Make criterion column wider">+</button></span></th>
           <th>
-            <input type="text" class="level-name" value="Excellent">
+            <input type="text" class="level-name" aria-label="Level name" value="Excellent">
             <span class="pts"><input type="number" class="level-points" value="4" min="0"> points</span>
             <br><button type="button" class="remove-btn remove-level" title="Remove this level">Remove level</button>
             <br><span class="width-tools no-print">Width <button type="button" class="width-btn width-narrow" title="Make this column narrower" aria-label="Make this level column narrower">-</button><button type="button" class="width-btn width-wide" title="Make this column wider" aria-label="Make this level column wider">+</button></span>
           </th>
           <th>
-            <input type="text" class="level-name" value="Good">
+            <input type="text" class="level-name" aria-label="Level name" value="Good">
             <span class="pts"><input type="number" class="level-points" value="3" min="0"> points</span>
             <br><button type="button" class="remove-btn remove-level" title="Remove this level">Remove level</button>
             <br><span class="width-tools no-print">Width <button type="button" class="width-btn width-narrow" title="Make this column narrower" aria-label="Make this level column narrower">-</button><button type="button" class="width-btn width-wide" title="Make this column wider" aria-label="Make this level column wider">+</button></span>
           </th>
           <th>
-            <input type="text" class="level-name" value="Fair">
+            <input type="text" class="level-name" aria-label="Level name" value="Fair">
             <span class="pts"><input type="number" class="level-points" value="2" min="0"> points</span>
             <br><button type="button" class="remove-btn remove-level" title="Remove this level">Remove level</button>
             <br><span class="width-tools no-print">Width <button type="button" class="width-btn width-narrow" title="Make this column narrower" aria-label="Make this level column narrower">-</button><button type="button" class="width-btn width-wide" title="Make this column wider" aria-label="Make this level column wider">+</button></span>
           </th>
           <th>
-            <input type="text" class="level-name" value="Needs Improvement">
+            <input type="text" class="level-name" aria-label="Level name" value="Needs Improvement">
             <span class="pts"><input type="number" class="level-points" value="1" min="0"> points</span>
             <br><button type="button" class="remove-btn remove-level" title="Remove this level">Remove level</button>
             <br><span class="width-tools no-print">Width <button type="button" class="width-btn width-narrow" title="Make this column narrower" aria-label="Make this level column narrower">-</button><button type="button" class="width-btn width-wide" title="Make this column wider" aria-label="Make this level column wider">+</button></span>
@@ -672,6 +691,7 @@
     var name = document.createElement('input');
     name.type = 'text';
     name.className = 'level-name';
+    name.setAttribute('aria-label', 'Level name');
     name.value = 'New level';
     th.appendChild(name);
     var pts = document.createElement('span');
@@ -1150,6 +1170,32 @@
       gallery.appendChild(card);
     });
   }
+  var LEVEL_NAME_PRESETS = {
+    standard: ['Excellent', 'Good', 'Fair', 'Needs Improvement'],
+    mastery: ['Advanced', 'Proficient', 'Developing', 'Beginning'],
+    letters: ['A', 'B', 'C', 'D'],
+    simple: ['Great', 'Good', 'Okay', 'Not Yet'],
+    young: ['Wow!', 'Well Done', 'Keep Trying', 'Need Help']
+  };
+  function applyLevelNames(){
+    var select = document.getElementById('levelNamePreset');
+    var names = LEVEL_NAME_PRESETS[select ? select.value : 'standard'] || LEVEL_NAME_PRESETS.standard;
+    var inputs = table.querySelectorAll('thead .level-name');
+    inputs.forEach(function(input, i){
+      input.value = names[i] || ('Level ' + (i + 1));
+    });
+    recordHistory();
+  }
+  var applyLevelNamesBtn = document.getElementById('applyLevelNamesBtn');
+  if (applyLevelNamesBtn) applyLevelNamesBtn.addEventListener('click', applyLevelNames);
+  table.querySelector('thead').addEventListener('focusout', function(e){
+    var input = e.target;
+    if (!input || !input.classList || !input.classList.contains('level-name')) return;
+    if (input.value.trim()) { input.value = input.value.trim(); return; }
+    var inputs = Array.prototype.slice.call(table.querySelectorAll('thead .level-name'));
+    input.value = 'Level ' + (inputs.indexOf(input) + 1);
+    recordHistory();
+  });
   table.querySelector('thead').addEventListener('click', function(e){
     var btn = e.target.closest ? e.target.closest('.width-btn') : null;
     if (!btn) return;
