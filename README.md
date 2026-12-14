@@ -61,6 +61,18 @@ Tested on 2026-12-13: dragged the first criterion down below another row and the
 
 Tested on 2026-12-13: made the Criterion column wider and one level column narrower, and the table still filled the full width each time; undid a width change with Undo; saved the rubric, opened the page again, and the widths stayed as set; and checked dark mode still works. No problems found.
 
+## Custom level names
+
+- The **Level names** picker is above the grid, just above the rubric table. Choose a ready-made set from the list, then click **Use these names** and the names go across the level columns from left to right.
+- There are five ready-made sets to choose from: **Excellent / Good / Fair / Needs Improvement**, **Advanced / Proficient / Developing / Beginning**, **A / B / C / D**, **Great / Good / Okay / Not Yet**, and **Wow! / Well Done / Keep Trying / Need Help** — the last one is handy for younger students.
+- Want your own words instead? Click any level name at the top of its column and type over it. You can mix and match: use a ready-made set first, then change just one or two names to your own words.
+- If you have more level columns than names in the set, the extra columns are named **Level 5**, **Level 6**, and so on — click those names to type your own words over them. If you leave a level name blank, it becomes **Level 1**, **Level 2**, and so on, so no column is ever left without a name.
+- Changing the names does not change the points for each level.
+- Your level names are saved with the rubric, so they are still there when you open it again, and they are kept in **My Rubrics** copies, **Version history**, and sharing links. The rubric prints with the names just as you set them. The Level names picker itself does not print.
+- Changed a name by mistake? Click **Undo** above the grid to take the change back.
+
+Tested on 2026-12-14: applied the Advanced set and then the A / B / C / D set, and the names went across the columns each time with the points unchanged; typed my own name over one level; cleared a name and it became Level 2; undid a name change with Undo; saved the rubric, opened the page again, and the names stayed as set; and checked dark mode still works. No problems found.
+
 ## Save your rubric
 
 - Click **Save rubric** above the rubric to save it in your browser. You will see a note like "Saved on Dec 6, 2026, 11:58 AM. It will open again next time you visit this page."
@@ -209,7 +221,7 @@ Tested on 2026-12-12: changed the rubric title and clicked Save rubric, changed 
 
 - The **Undo** and **Redo** buttons are above the grid, next to **Grading mode**.
 - Click **Undo** to take back your last change, and **Redo** to bring that change back. The page remembers up to 50 steps, so you can click Undo more than once to go further back.
-- Undo and redo work for typing in the title, subject, class, teacher and student name boxes, criterion names, comment boxes, level names and points, and the boxes in the grid. They also work for adding or removing rows and columns, for moving a criterion row to a new place in the order, and for changing a column width.
+- Undo and redo work for typing in the title, subject, class, teacher and student name boxes, criterion names, comment boxes, level names and points, and the boxes in the grid. They also work for adding or removing rows and columns, for moving a criterion row to a new place in the order, for changing a column width, and for changing the level names.
 - Loading a template, opening a rubric from **My Rubrics**, or restoring a version from **Version history** can also be undone, if you opened the wrong one by mistake.
 - The buttons are greyed out when there is nothing to undo or redo.
 - If you undo a change and then make a new change, **Redo** is cleared — the change you undid cannot be brought back after that, so check before you start typing again.
