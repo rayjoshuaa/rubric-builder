@@ -10,15 +10,15 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 ## Current task
 
-- **Task:** 25 of 48 — Custom level names (not just 0–4)
-- **Branch:** `pair/25-custom-level-names`
+- **Task:** 26 of 48 — Weighted criteria (different points per row)
+- **Branch:** `pair/26-weighted-criteria`
 - **Status:** RICA-DONE
-- **Ray's part (done):** Added a Level names picker above the grid with five ready-made name sets (Excellent / Good / Fair / Needs Improvement; Advanced / Proficient / Developing / Beginning; A / B / C / D; Great / Good / Okay / Not Yet; Wow! / Well Done / Keep Trying / Need Help). Pick a set and click Use these names and the names go across the level columns from left to right; if there are more columns than names, the extra columns become Level 5, Level 6, and so on. Any level name can still be clicked and typed over with your own words, extra spaces are trimmed, and a name left blank becomes Level 1, Level 2, and so on. Points are not changed. Names are saved with the rubric (Save rubric, My Rubrics copies, version history and sharing links), restored when the rubric opens again, print as set, and Undo takes a name change back. The picker does not print. Verified locally: 22 jsdom tests pass (five presets, apply, undo/redo, custom name trim, blank-name fix, extra column, points untouched, save/reload round-trip, width buttons, dark mode and version history still present).
+- **Ray's part (done):** Added a Weight box under each criterion name (Weight × 1 by default). Weight 2 counts that row double and weight 0.5 counts it half. The maximum score is now the highest level points times all the row weights added together, and the student score in grading mode multiplies each picked box by its row weight, so the total, percentage and grade all use the weights. A blank or negative weight counts as 1, and a new criterion starts at weight 1. Weights are saved with the rubric (Save rubric, My Rubrics copies, version history and sharing links), restored when the rubric opens again, print with the rubric, and Undo takes a weight change back. Rubrics saved before this task open with every weight at 1. Verified locally: 21 jsdom tests pass (default weights, weight 2 and 0.5 maximums, blank and negative weights, weighted student score and grade, new row weight, undo, save/reload round-trip, old saves, level names still present).
 - **Rica's part (to do):**
-  1. Rewrite the hint above the grid (it starts with "Draft:") in plain, friendly teacher words: pick a ready-made set of level names and click Use these names, or click any level name and type your own words; names are saved with the rubric and print as set, Undo takes a change back, and a blank name becomes Level 1, Level 2, and so on.
-  2. Test it: apply the Advanced set, apply the A / B / C / D set, type your own name over one level, clear a name to see it become Level 2 (or its number), undo a change, save the rubric and reopen it to check the names stayed, and check dark mode still works.
-  3. Write a short "Custom level names" guide in README.md: where the Level names picker is, the five ready-made sets, how to type your own name, and that names are saved and print as set.
-  4. Commit with clear messages, push to pair/25-custom-level-names, and set the Status above to RICA-DONE in the same push.
+  1. Rewrite the hint above the grid (it starts with "Draft:") in plain, friendly teacher words: each criterion has a Weight box under its name, weight 1 is normal, weight 2 counts the row double, weight 0.5 counts it half, the maximum score and the student score use the weights, weights are saved and print with the rubric, Undo takes a change back, and a blank weight counts as 1.
+  2. Test it: set the first row to weight 2 and check the maximum score goes from 16 to 20, set a row to 0.5, pick boxes in grading mode and check the student score uses the weights, clear a weight to see it count as 1, undo a weight change, save the rubric and reopen it to check the weights stayed, and check dark mode still works.
+  3. Write a short "Weighted criteria" guide in README.md: where the Weight box is, what weight 1, 2 and 0.5 mean with a small example, and that weights are saved and print with the rubric.
+  4. Commit with clear messages, push to pair/26-weighted-criteria, and set the Status above to RICA-DONE in the same push.
 
 ## Task queue
 
@@ -46,8 +46,8 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 22. Undo / redo for grid edits — DONE (PR #22, 2026-12-13)
 23. Drag to reorder criteria rows — DONE (PR #23, 2026-12-13)
 24. Column width adjustment — DONE (PR #24, 2026-12-14)
-25. Custom level names (not just 0–4) — CURRENT
-26. Weighted criteria (different points per row)
+25. Custom level names (not just 0–4) — DONE (PR #25, 2026-12-14)
+26. Weighted criteria (different points per row) — CURRENT
 27. Rubric scoring guide (help text per level)
 28. Student self-assessment mode
 29. Peer review mode (two students grade each other)
@@ -97,3 +97,4 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 - PR #22 — Task 22: Undo / redo for grid edits, merged 2026-12-13. Count now 23 of 48 for Pair Extraordinaire Gold.
 - PR #23 — Task 23: Drag to reorder criteria rows, merged 2026-12-13. Count now 24 of 48 for Pair Extraordinaire Gold.
 - PR #24 — Task 24: Column width adjustment, merged 2026-12-14. Count now 25 of 48 for Pair Extraordinaire Gold.
+- PR #25 — Task 25: Custom level names (not just 0–4), merged 2026-12-14. Count now 26 of 48 for Pair Extraordinaire Gold.
