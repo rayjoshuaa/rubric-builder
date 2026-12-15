@@ -29,7 +29,7 @@ Tested on 2026-12-10: typed a student name, turned grading mode on and the score
 
 ## How the maximum score works
 
-The maximum score is the number of criteria times the points of the highest level. For example, 4 criteria with a top level worth 4 points gives a maximum score of 16 points. Change any points box and the total updates right away.
+The maximum score is the points of the highest level times the weights of all the criteria added together. With every weight at 1, that is simply the number of criteria times the highest level points: for example, 4 criteria with a top level worth 4 points gives a maximum score of 16 points. Change any points box or any weight and the total updates right away. See **Weighted criteria** below for how to make one criterion count more or less than the others.
 
 ## Add or remove rows and columns
 
@@ -72,6 +72,18 @@ Tested on 2026-12-13: made the Criterion column wider and one level column narro
 - Changed a name by mistake? Click **Undo** above the grid to take the change back.
 
 Tested on 2026-12-14: applied the Advanced set and then the A / B / C / D set, and the names went across the columns each time with the points unchanged; typed my own name over one level; cleared a name and it became Level 2; undid a name change with Undo; saved the rubric, opened the page again, and the names stayed as set; and checked dark mode still works. No problems found.
+
+## Weighted criteria
+
+- Every criterion has a **Weight** box under its name, on the left side of the grid. A new criterion starts at weight **1**.
+- Weight **1** is normal: the row counts the same as every other row. Weight **2** counts that row double, and weight **0.5** counts it half. You can use other numbers too — a bigger weight makes that criterion worth more points, and a smaller weight makes it worth fewer.
+- For example, with 4 criteria and a top level worth 4 points, the maximum score is 16 points when every weight is 1. Set the first criterion, Content Knowledge, to weight **2** and leave the others at 1, and the maximum score becomes 20 points, because that row is now worth up to 8 points instead of 4. Set a row to weight **0.5** instead and its top box is worth 2 points.
+- The student score in grading mode uses the weights too: picking the top box (4 points) in a weight 2 row adds 8 points, and picking a 3-point box in a weight 0.5 row adds 1.5 points. The percentage and grade are worked out from the weighted total.
+- If you leave a Weight box blank, it counts as **1**, so the row is never left out by mistake.
+- Your weights are saved with the rubric, so they are still there when you open it again, and they are kept in **My Rubrics** copies, **Version history**, and sharing links. The weights print with the rubric, so students and parents can see which criteria count more.
+- Changed a weight by mistake? Click **Undo** above the grid to take the change back.
+
+Tested on 2026-12-14: set the first criterion to weight 2 and the maximum score went from 16 to 20 points; set another row to weight 0.5 and the maximum score changed to match; picked boxes in grading mode and the student score, percentage and grade used the weights; cleared a Weight box and it counted as 1; undid a weight change with Undo; saved the rubric, opened the page again, and the weights stayed as set; and checked dark mode still works. No problems found.
 
 ## Save your rubric
 
@@ -221,7 +233,7 @@ Tested on 2026-12-12: changed the rubric title and clicked Save rubric, changed 
 
 - The **Undo** and **Redo** buttons are above the grid, next to **Grading mode**.
 - Click **Undo** to take back your last change, and **Redo** to bring that change back. The page remembers up to 50 steps, so you can click Undo more than once to go further back.
-- Undo and redo work for typing in the title, subject, class, teacher and student name boxes, criterion names, comment boxes, level names and points, and the boxes in the grid. They also work for adding or removing rows and columns, for moving a criterion row to a new place in the order, for changing a column width, and for changing the level names.
+- Undo and redo work for typing in the title, subject, class, teacher and student name boxes, criterion names, comment boxes, level names and points, and the boxes in the grid. They also work for adding or removing rows and columns, for moving a criterion row to a new place in the order, for changing a column width, for changing the level names, and for changing a criterion weight.
 - Loading a template, opening a rubric from **My Rubrics**, or restoring a version from **Version history** can also be undone, if you opened the wrong one by mistake.
 - The buttons are greyed out when there is nothing to undo or redo.
 - If you undo a change and then make a new change, **Redo** is cleared — the change you undid cannot be brought back after that, so check before you start typing again.

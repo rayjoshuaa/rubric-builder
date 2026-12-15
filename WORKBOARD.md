@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 26 of 48 — Weighted criteria (different points per row)
 - **Branch:** `pair/26-weighted-criteria`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added a Weight box under each criterion name (Weight × 1 by default). Weight 2 counts that row double and weight 0.5 counts it half. The maximum score is now the highest level points times all the row weights added together, and the student score in grading mode multiplies each picked box by its row weight, so the total, percentage and grade all use the weights. A blank or negative weight counts as 1, and a new criterion starts at weight 1. Weights are saved with the rubric (Save rubric, My Rubrics copies, version history and sharing links), restored when the rubric opens again, print with the rubric, and Undo takes a weight change back. Rubrics saved before this task open with every weight at 1. Verified locally: 21 jsdom tests pass (default weights, weight 2 and 0.5 maximums, blank and negative weights, weighted student score and grade, new row weight, undo, save/reload round-trip, old saves, level names still present).
 - **Rica's part (to do):**
   1. Rewrite the hint above the grid (it starts with "Draft:") in plain, friendly teacher words: each criterion has a Weight box under its name, weight 1 is normal, weight 2 counts the row double, weight 0.5 counts it half, the maximum score and the student score use the weights, weights are saved and print with the rubric, Undo takes a change back, and a blank weight counts as 1.
