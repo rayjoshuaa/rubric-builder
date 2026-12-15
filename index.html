@@ -113,7 +113,13 @@
   .grid-tools button:disabled:hover{background:#fff}
   td.picked{background:#fdf3d7;box-shadow:inset 0 0 0 2px var(--gold)}
   td.picked textarea{background:transparent}
-  table.grading td{cursor:pointer}
+  td.self-picked{background:#dff3f0;box-shadow:inset 0 0 0 2px #1f7a6d}
+  td.self-picked textarea{background:transparent}
+  table.grading td,table.self-assessing td{cursor:pointer}
+  .self-reflection{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .self-reflection label{display:block;font-weight:600;color:var(--burgundy);margin-bottom:6px}
+  .self-reflection textarea{width:100%;box-sizing:border-box;min-height:64px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+  @media (max-width:760px){.self-reflection{grid-template-columns:1fr}}
   .remove-btn{
     font:inherit;font-size:13px;cursor:pointer;
     background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7);border-radius:6px;
@@ -183,6 +189,8 @@
   body.dark .grid-tools button:hover{background:#3a3340}
   body.dark .rubrics-list .delete-btn,body.dark .rubrics-list .duplicate-btn{background:#2e2933;color:var(--ink)}
   body.dark td.picked{background:#4a3d16}
+  body.dark td.self-picked{background:#173f3a}
+  body.dark .self-reflection textarea{background:#2e2933;color:var(--ink)}
   body.dark tbody th .remove-btn{color:#f3d27a;border-color:#f3d27a}
   body.dark .drag-handle{color:#f3d27a;border-color:#f3d27a}
   body.dark .drag-handle:hover{background:#3a3340}
@@ -194,6 +202,7 @@
     body.dark input[type="text"],body.dark input[type="number"],body.dark textarea{background:#fff;color:#22242a}
     body.dark tbody th{background:#faf7f0}
     body.dark td.picked{background:#fdf3d7}
+    body.dark td.self-picked{background:#dff3f0}
     .wrap{max-width:none;padding:0}
     .card{border:none;box-shadow:none;padding:0;margin-bottom:14px}
     .no-print{display:none !important}
@@ -202,7 +211,7 @@
     .width-tools{display:none !important}
     input[type="text"],input[type="number"],textarea{border:none;padding:2px}
     thead th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    td.picked{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    td.picked,td.self-picked{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .total strong{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     @page{size:landscape;margin:12mm}
   }
@@ -294,6 +303,8 @@
       <button type="button" id="addLevelBtn">+ Add level</button>
       <button type="button" id="gradingModeBtn">Grading mode</button>
       <button type="button" id="clearPicksBtn" style="display:none">Clear picks</button>
+      <button type="button" id="selfAssessmentBtn">Student self-check</button>
+      <button type="button" id="clearSelfBtn" style="display:none">Clear my picks</button>
       <button type="button" id="undoBtn" disabled>Undo</button>
       <button type="button" id="redoBtn" disabled>Redo</button>
     </div>
@@ -315,6 +326,7 @@
     <p class="hint no-print" id="weightHint">Want one criterion to count more than the others? Each criterion has a Weight box under its name. Weight 1 is normal, so every row counts the same. Set a row to weight 2 and it counts double; set it to 0.5 and it counts half. The maximum score and the student score in grading mode use the weights, so a heavier row is worth more points. Your weights are saved with the rubric and print with it. If you leave a Weight box blank, it counts as 1. Changed a weight by mistake? Click Undo to take it back.</p>
     <p class="hint no-print" id="scoringGuideHint">Not sure what each level should look like? Each level column has a small scoring guide box under its name and points. Write a short line in each box to help you and your students see what work at that level looks like. Your guides print at the top of each column and are saved with the rubric. Leave a box blank if you do not want a guide for that level, and a new level starts with an empty guide box. Changed a guide by mistake? Click Undo to take it back.</p>
     <p class="hint no-print" id="gradingHint" style="display:none">Grading mode is on. Click one box in each row to choose the level for this student. Click the gold box again to clear that row, or click Clear picks to start over. Your total appears below the grid as you pick, and your grade shows under the total as a letter, a word, and Pass or Fail. If you typed the student's name above, it shows next to the total. The comment box under each criterion name still works in grading mode — click it to type a note, and it will not pick a box. Adding or removing a row or column clears your picks.</p>
+    <p class="hint no-print" id="selfHint" style="display:none">Your turn to check your own work! Click one box in each row — pick the level that matches your work best, and your box turns teal. Click the teal box again to clear that row, or click Clear my picks to start over. Your total appears below the grid as you pick. Then, in the two boxes below the grid, write one thing you did well and one thing you will improve next time. Your writing is saved with the rubric and prints with it. Adding or removing a row or column clears your picks.</p>
     <table id="rubricTable" aria-label="Rubric grid">
       <colgroup id="rubricCols"><col><col><col><col><col></colgroup>
       <thead>
@@ -393,6 +405,21 @@
     <div class="total score" id="gradeResult" style="display:none">
       <span>Grade</span>
       <strong id="gradeText">Pick a box in each row to see the grade.</strong>
+    </div>
+    <div class="total score" id="selfScoreResult" style="display:none">
+      <span id="selfScoreLabel">My self-check</span>
+      <strong><span id="selfPickedScore">0</span> of <span id="selfPickedMax">16</span> points (<span id="selfPickedPct">0</span>%)</strong>
+    </div>
+    <p class="hint" id="selfMessage" style="display:none" aria-live="polite"></p>
+    <div class="self-reflection" id="selfReflection" style="display:none">
+      <div>
+        <label for="selfDidWell">One thing I did well</label>
+        <textarea id="selfDidWell" placeholder="I did well when I... (for example: I explained my ideas clearly.)"></textarea>
+      </div>
+      <div>
+        <label for="selfImprove">One thing I will improve next time</label>
+        <textarea id="selfImprove" placeholder="Next time, I will... (for example: check my work before I finish.)"></textarea>
+      </div>
     </div>
     <p class="hint no-print">The maximum score is the highest level points times the weights of all the criteria added together (with every weight at 1, that is the number of criteria times the highest level points). Change any points box and it updates right away. Use + Add criterion to add a row and + Add level to add a column. Each row and column has its own Remove button, and at least one row and one column always stay. Each row has a comment box under its name for a short note about this student on that criterion — it prints with the rubric and is saved with it.</p>
   </section>
@@ -504,6 +531,7 @@
     result.style.display = gradingMode ? '' : 'none';
     var gradeResult = document.getElementById('gradeResult');
     if (gradeResult) gradeResult.style.display = gradingMode ? '' : 'none';
+    updateSelfScore();
     var name = (document.getElementById('studentField').value || '').trim();
     var label = document.getElementById('scoreLabel');
     if (label) label.textContent = name ? 'Student score: ' + name : 'Student score';
@@ -533,6 +561,38 @@
       }
     }
   }
+  function updateSelfScore(){
+    var result = document.getElementById('selfScoreResult');
+    if (!result) return;
+    result.style.display = selfAssessmentMode ? '' : 'none';
+    var message = document.getElementById('selfMessage');
+    if (message) message.style.display = selfAssessmentMode ? '' : 'none';
+    var reflection = document.getElementById('selfReflection');
+    if (reflection) reflection.style.display = selfAssessmentMode ? '' : 'none';
+    var name = (document.getElementById('studentField').value || '').trim();
+    var label = document.getElementById('selfScoreLabel');
+    if (label) label.textContent = name ? 'My self-check: ' + name : 'My self-check';
+    if (!selfAssessmentMode) return;
+    var max = parseFloat(document.getElementById('maxScore').textContent) || 0;
+    var total = 0;
+    var headerCells = table.querySelectorAll('thead tr th');
+    body.querySelectorAll('td.self-picked').forEach(function(td){
+      var th = headerCells[td.cellIndex];
+      var input = th ? th.querySelector('.level-points') : null;
+      total += (input ? (parseFloat(input.value) || 0) : 0) * criterionWeight(td.parentNode);
+    });
+    var pct = max > 0 ? Math.round(total / max * 100) : 0;
+    document.getElementById('selfPickedScore').textContent = formatPoints(total);
+    document.getElementById('selfPickedMax').textContent = formatPoints(max);
+    document.getElementById('selfPickedPct').textContent = pct;
+    if (message) {
+      var picks = body.querySelectorAll('td.self-picked').length;
+      if (!picks) message.textContent = 'Pick one box in each row to see how you did — be honest, this is just for you.';
+      else if (pct >= 80) message.textContent = 'Wonderful work! Write below what helped you do so well.';
+      else if (pct >= 50) message.textContent = 'Good effort — you are getting there! Pick one thing below to make even better next time.';
+      else message.textContent = 'Keep going — everyone improves step by step. Choose one small thing below to work on first.';
+    }
+  }
   function updateRemoveButtons(){
     var canRemoveLevel = levelCount() > 1;
     document.querySelectorAll('.remove-level').forEach(function(btn){
@@ -547,10 +607,22 @@
     input.addEventListener('input', recalc);
   }
   var gradingMode = false;
+  var selfAssessmentMode = false;
   function clearPicks(){
     body.querySelectorAll('td.picked').forEach(function(td){
       td.classList.remove('picked');
     });
+    updateScore();
+  }
+  function clearSelfPicks(){
+    body.querySelectorAll('td.self-picked').forEach(function(td){
+      td.classList.remove('self-picked');
+    });
+    updateSelfScore();
+  }
+  function clearAllPicks(){
+    body.querySelectorAll('td.picked').forEach(function(td){ td.classList.remove('picked'); });
+    body.querySelectorAll('td.self-picked').forEach(function(td){ td.classList.remove('self-picked'); });
     updateScore();
   }
   function togglePick(td){
@@ -566,11 +638,24 @@
     td.classList.add('picked');
     updateScore();
   }
-  function setGradingMode(on){
-    gradingMode = !!on;
+  function toggleSelfPick(td){
+    if (!td) return;
+    if (td.classList.contains('self-picked')) {
+      td.classList.remove('self-picked');
+      updateSelfScore();
+      return;
+    }
+    Array.prototype.forEach.call(td.parentNode.querySelectorAll('td'), function(cell){
+      cell.classList.remove('self-picked');
+    });
+    td.classList.add('self-picked');
+    updateSelfScore();
+  }
+  function refreshPickingMode(){
     table.classList.toggle('grading', gradingMode);
+    table.classList.toggle('self-assessing', selfAssessmentMode);
     body.querySelectorAll('td textarea').forEach(function(area){
-      area.readOnly = gradingMode;
+      area.readOnly = gradingMode || selfAssessmentMode;
     });
     var btn = document.getElementById('gradingModeBtn');
     if (btn) btn.textContent = gradingMode ? 'Exit grading mode' : 'Grading mode';
@@ -578,13 +663,39 @@
     if (clearBtn) clearBtn.style.display = gradingMode ? '' : 'none';
     var hint = document.getElementById('gradingHint');
     if (hint) hint.style.display = gradingMode ? '' : 'none';
+    var selfBtn = document.getElementById('selfAssessmentBtn');
+    if (selfBtn) selfBtn.textContent = selfAssessmentMode ? 'Exit student self-check' : 'Student self-check';
+    var clearSelfBtn = document.getElementById('clearSelfBtn');
+    if (clearSelfBtn) clearSelfBtn.style.display = selfAssessmentMode ? '' : 'none';
+    var selfHint = document.getElementById('selfHint');
+    if (selfHint) selfHint.style.display = selfAssessmentMode ? '' : 'none';
+  }
+  function setGradingMode(on){
+    if (on && selfAssessmentMode) {
+      selfAssessmentMode = false;
+      body.querySelectorAll('td.self-picked').forEach(function(td){ td.classList.remove('self-picked'); });
+    }
+    gradingMode = !!on;
+    refreshPickingMode();
     if (!gradingMode) clearPicks();
     updateScore();
   }
+  function setSelfAssessmentMode(on){
+    if (on && gradingMode) {
+      gradingMode = false;
+      body.querySelectorAll('td.picked').forEach(function(td){ td.classList.remove('picked'); });
+    }
+    selfAssessmentMode = !!on;
+    refreshPickingMode();
+    if (!selfAssessmentMode) clearSelfPicks();
+    updateScore();
+  }
   body.addEventListener('click', function(e){
-    if (!gradingMode) return;
+    if (!gradingMode && !selfAssessmentMode) return;
     var td = e.target.closest ? e.target.closest('td') : null;
-    if (td) togglePick(td);
+    if (!td) return;
+    if (gradingMode) togglePick(td);
+    else toggleSelfPick(td);
   });
   var draggedRow = null;
   function makeDragHandle(){
@@ -702,12 +813,12 @@
       var cell = document.createElement('td');
       var area = document.createElement('textarea');
       area.placeholder = 'Describe this level';
-      area.readOnly = gradingMode;
+      area.readOnly = gradingMode || selfAssessmentMode;
       cell.appendChild(area);
       row.appendChild(cell);
     }
     body.appendChild(row);
-    clearPicks();
+    clearAllPicks();
     recalc();
     updateRemoveButtons();
     recordHistory();
@@ -716,7 +827,7 @@
     if (criterionCount() <= 1) return;
     if (suppressHistory === 0) flushHistory();
     row.remove();
-    clearPicks();
+    clearAllPicks();
     recalc();
     updateRemoveButtons();
     recordHistory();
@@ -763,11 +874,11 @@
       var cell = document.createElement('td');
       var area = document.createElement('textarea');
       area.placeholder = 'Describe this level';
-      area.readOnly = gradingMode;
+      area.readOnly = gradingMode || selfAssessmentMode;
       cell.appendChild(area);
       row.appendChild(cell);
     });
-    clearPicks();
+    clearAllPicks();
     recalc();
     updateRemoveButtons();
     recordHistory();
@@ -781,7 +892,7 @@
     body.querySelectorAll('tr').forEach(function(row){
       row.children[index].remove();
     });
-    clearPicks();
+    clearAllPicks();
     recalc();
     updateRemoveButtons();
     recordHistory();
@@ -825,6 +936,10 @@
       className: document.getElementById('classField').value,
       teacher: document.getElementById('teacherField').value,
       studentName: document.getElementById('studentField').value,
+      selfReflection: {
+        didWell: document.getElementById('selfDidWell').value,
+        improve: document.getElementById('selfImprove').value
+      },
       levels: levels,
       columnWidths: columnWidths.slice(),
       criteria: criteria,
@@ -937,7 +1052,7 @@
     if (!data || !Array.isArray(data.levels) || !data.levels.length ||
         !Array.isArray(data.criteria) || !data.criteria.length) return false;
     suppressHistory++;
-    clearPicks();
+    clearAllPicks();
     while (levelCount() < data.levels.length) addLevel();
     while (levelCount() > data.levels.length) {
       removeLevel(table.querySelector('thead tr').lastElementChild);
@@ -951,6 +1066,9 @@
     document.getElementById('classField').value = data.className || '';
     document.getElementById('teacherField').value = data.teacher || '';
     document.getElementById('studentField').value = data.studentName || '';
+    var savedReflection = (data.selfReflection && typeof data.selfReflection === 'object') ? data.selfReflection : {};
+    document.getElementById('selfDidWell').value = savedReflection.didWell || '';
+    document.getElementById('selfImprove').value = savedReflection.improve || '';
     var headerCells = table.querySelectorAll('thead tr th:not(:first-child)');
     data.levels.forEach(function(level, i){
       var th = headerCells[i];
@@ -1271,7 +1389,7 @@
   document.addEventListener('input', function(e){
     var t = e.target;
     if (!t || !t.matches) return;
-    if (t.matches('#rubricTitle, #subjectField, #classField, #teacherField, #studentField, .level-name, .level-points, .level-guide, .criterion-name, .criterion-weight, .criterion-comment, #rubricBody td textarea')) {
+    if (t.matches('#rubricTitle, #subjectField, #classField, #teacherField, #studentField, .level-name, .level-points, .level-guide, .criterion-name, .criterion-weight, .criterion-comment, #selfDidWell, #selfImprove, #rubricBody td textarea')) {
       if (t.matches('.criterion-weight')) recalc();
       scheduleHistory();
     }
@@ -1290,6 +1408,8 @@
   document.getElementById('addLevelBtn').addEventListener('click', addLevel);
   document.getElementById('gradingModeBtn').addEventListener('click', function(){ setGradingMode(!gradingMode); });
   document.getElementById('clearPicksBtn').addEventListener('click', clearPicks);
+  document.getElementById('selfAssessmentBtn').addEventListener('click', function(){ setSelfAssessmentMode(!selfAssessmentMode); });
+  document.getElementById('clearSelfBtn').addEventListener('click', clearSelfPicks);
   document.getElementById('saveRubricBtn').addEventListener('click', function(){ saveRubric(true); });
 
   function pdfFileTitle(){
