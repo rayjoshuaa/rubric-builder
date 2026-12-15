@@ -85,6 +85,17 @@ Tested on 2026-12-14: applied the Advanced set and then the A / B / C / D set, a
 
 Tested on 2026-12-14: set the first criterion to weight 2 and the maximum score went from 16 to 20 points; set another row to weight 0.5 and the maximum score changed to match; picked boxes in grading mode and the student score, percentage and grade used the weights; cleared a Weight box and it counted as 1; undid a weight change with Undo; saved the rubric, opened the page again, and the weights stayed as set; and checked dark mode still works. No problems found.
 
+## Scoring guide
+
+- Each level column has a small **scoring guide** box at the top, under the level name and points. Click a box and type a short line that says what work at that level looks like.
+- Keep each line short, so it fits at the top of its column. For example, under **Excellent** you could write: "Work goes beyond what was asked — complete, correct, and shows extra care or detail." Under **Needs Improvement**, you could write what is missing: "Work does not yet meet what was asked — key parts are missing or incorrect."
+- The guide helps you score the same way every time, and it helps students see what they are aiming for before they start.
+- Leave a box blank if you do not want a guide for that level. A new level starts with an empty guide box, and removing a level removes its guide too.
+- Your guides are saved with the rubric, so they are still there when you open it again, and they are kept in **My Rubrics** copies, **Version history**, and sharing links. The guides print at the top of each column, so students and parents can see them on the printout.
+- Changed a guide by mistake? Click **Undo** above the grid to take the change back, or **Redo** to bring it back.
+
+Tested on 2026-12-15: edited a guide line, undid it with Undo and brought it back with Redo; added a level and its guide box was empty, then removed that level; saved the rubric, opened the page again, and the guides stayed as written; checked the guides show in dark mode; and picked boxes in grading mode and the student score worked as before. No problems found.
+
 ## Save your rubric
 
 - Click **Save rubric** above the rubric to save it in your browser. You will see a note like "Saved on Dec 6, 2026, 11:58 AM. It will open again next time you visit this page."
@@ -233,7 +244,7 @@ Tested on 2026-12-12: changed the rubric title and clicked Save rubric, changed 
 
 - The **Undo** and **Redo** buttons are above the grid, next to **Grading mode**.
 - Click **Undo** to take back your last change, and **Redo** to bring that change back. The page remembers up to 50 steps, so you can click Undo more than once to go further back.
-- Undo and redo work for typing in the title, subject, class, teacher and student name boxes, criterion names, comment boxes, level names and points, and the boxes in the grid. They also work for adding or removing rows and columns, for moving a criterion row to a new place in the order, for changing a column width, for changing the level names, and for changing a criterion weight.
+- Undo and redo work for typing in the title, subject, class, teacher and student name boxes, criterion names, comment boxes, level names and points, and the boxes in the grid. They also work for adding or removing rows and columns, for moving a criterion row to a new place in the order, for changing a column width, for changing the level names, for changing a criterion weight, and for changing a scoring guide.
 - Loading a template, opening a rubric from **My Rubrics**, or restoring a version from **Version history** can also be undone, if you opened the wrong one by mistake.
 - The buttons are greyed out when there is nothing to undo or redo.
 - If you undo a change and then make a new change, **Redo** is cleared — the change you undid cannot be brought back after that, so check before you start typing again.
