@@ -10,16 +10,17 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 ## Current task
 
-- **Task:** 27 of 48 — Rubric scoring guide (help text per level)
-- **Branch:** `pair/27-scoring-guide`
+- **Task:** 28 of 48 — Student self-assessment mode
+- **Branch:** `pair/28-student-self-assessment`
 - **Status:** RICA-DONE
-- **Ray's part (done):** Added a small scoring guide box under the name and points at the top of each level column, with short "Draft:" starter lines for the four default levels. Write a short line in each box to help you and your students know what work at that level looks like. The guide prints at the top of each column, is saved with the rubric (Save rubric, My Rubrics copies, version history and sharing links) and restored when the rubric opens again, and Undo/Redo take a guide change back and forth. A new level starts with an empty guide box, removing a level removes its guide, and rubrics saved before this task (and templates) open with blank guide boxes. Verified locally: 15 jsdom tests pass (four Draft guide boxes, edited guide, undo/redo, new level empty guide, remove level, save/reload round-trip, old saves, maximum score and grading still work).
+- **Ray's part (done):** Added a **Student self-check** button next to Grading mode. In self-check mode the student clicks one box in each row to choose the level that matches their own work; the box turns teal, clicking it again clears the row, and **Clear my picks** starts over. A "My self-check" total under the grid adds up the picked boxes (weights count too) with a percentage, and the student's name shows next to it when typed. A short message under the total changes with the score, and two reflection boxes appear below the grid: one thing I did well, and one thing I will improve next time. The reflection is saved with the rubric (Save rubric, My Rubrics copies, version history and sharing links), restored when the rubric opens again, prints with the rubric while self-check is on, and Undo/Redo take a reflection change back and forth. Self-check and grading mode cannot be on at the same time: switching clears the other mode's picks. Adding or removing a row or column clears the picks, and rubrics saved before this task open with blank reflection boxes. Verified locally: 31 jsdom tests pass (pick/move/clear per row, weighted total, clear picks keeps reflection, switching modes, add row clears picks, save/reload round-trip, old saves, grading still works).
 - **Rica's part (to do):**
-  1. Rewrite the four "Draft:" scoring guide lines at the top of the level columns in plain, friendly teacher words, one short line per level: what Excellent work shows, what Good work shows, what Fair work shows, and what Needs Improvement work is missing. Keep each line short so it fits at the top of its column.
-  2. Rewrite the hint above the grid (it starts with "Draft:") in plain, friendly teacher words: each level column has a small scoring guide box under its name and points, write a short line for what work at that level looks like, the guide prints at the top of each column, it is saved with the rubric, Undo takes a change back, a blank box means no guide for that level, and a new level starts with an empty guide box.
-  3. Test it: edit a guide line, undo and redo the change, add a level and check its guide box is empty, remove that level, save the rubric and reopen it to check the guides stayed, check the guides show in dark mode, and check grading mode still picks boxes and scores as before.
-  4. Write a short "Scoring guide" guide in README.md: where the guide box is, what to write in it with a small example for one level, and that guides are saved and print with the rubric.
-  5. Commit with clear messages, push to pair/27-scoring-guide, and set the Status above to RICA-DONE in the same push.
+  1. Rewrite the hint that appears when self-check is on (it starts with "Draft:") in plain, friendly words a student can understand: click one box in each row for the level that matches your work, click the teal box again to clear it, Clear my picks starts over, your total appears below the grid, then write one thing you did well and one thing you will improve, and adding or removing a row or column clears your picks.
+  2. Rewrite the four short "Draft:" messages under the self-check total in index.html (no picks yet, 80% or more, 50% or more, under 50%) in warm, encouraging student words. Keep each one short.
+  3. Rewrite the two reflection labels and their "Draft:" placeholder lines ("One thing I did well" and "One thing I will improve next time") in plain student words.
+  4. Test it: turn self-check on, pick a box in each row, move a pick, clear a row and Clear my picks, type in both reflection boxes, save the rubric and reopen it to check the reflection stayed, check the teal boxes and reflection in dark mode, switch to grading mode and back, and check grading mode still picks boxes and scores as before.
+  5. Write a short "Student self-check" guide in README.md: how a student uses it, what the teal boxes and total mean, the two reflection boxes, and that the reflection is saved and prints with the rubric.
+  6. Commit with clear messages, push to pair/28-student-self-assessment, and set the Status above to RICA-DONE in the same push.
 
 ## Task queue
 
@@ -49,8 +50,8 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 24. Column width adjustment — DONE (PR #24, 2026-12-14)
 25. Custom level names (not just 0–4) — DONE (PR #25, 2026-12-14)
 26. Weighted criteria (different points per row) — DONE (PR #26, 2026-12-15)
-27. Rubric scoring guide (help text per level) — CURRENT
-28. Student self-assessment mode
+27. Rubric scoring guide (help text per level) — DONE (PR #27, 2026-12-15)
+28. Student self-assessment mode — CURRENT
 29. Peer review mode (two students grade each other)
 30. Class list (save student names, pick from list)
 31. Bulk grading (grade many students, one table)
@@ -100,3 +101,4 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 - PR #24 — Task 24: Column width adjustment, merged 2026-12-14. Count now 25 of 48 for Pair Extraordinaire Gold.
 - PR #25 — Task 25: Custom level names (not just 0–4), merged 2026-12-14. Count now 26 of 48 for Pair Extraordinaire Gold.
 - PR #26 — Task 26: Weighted criteria (different points per row), merged 2026-12-15. Count now 27 of 48 for Pair Extraordinaire Gold.
+- PR #27 — Task 27: Rubric scoring guide (help text per level), merged 2026-12-15. Count now 28 of 48 for Pair Extraordinaire Gold.
