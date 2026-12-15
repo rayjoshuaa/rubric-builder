@@ -10,17 +10,17 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 ## Current task
 
-- **Task:** 28 of 48 — Student self-assessment mode
-- **Branch:** `pair/28-student-self-assessment`
+- **Task:** 29 of 48 — Peer review mode (two students grade each other)
+- **Branch:** `pair/29-peer-review-mode`
 - **Status:** RICA-DONE
-- **Ray's part (done):** Added a **Student self-check** button next to Grading mode. In self-check mode the student clicks one box in each row to choose the level that matches their own work; the box turns teal, clicking it again clears the row, and **Clear my picks** starts over. A "My self-check" total under the grid adds up the picked boxes (weights count too) with a percentage, and the student's name shows next to it when typed. A short message under the total changes with the score, and two reflection boxes appear below the grid: one thing I did well, and one thing I will improve next time. The reflection is saved with the rubric (Save rubric, My Rubrics copies, version history and sharing links), restored when the rubric opens again, prints with the rubric while self-check is on, and Undo/Redo take a reflection change back and forth. Self-check and grading mode cannot be on at the same time: switching clears the other mode's picks. Adding or removing a row or column clears the picks, and rubrics saved before this task open with blank reflection boxes. Verified locally: 31 jsdom tests pass (pick/move/clear per row, weighted total, clear picks keeps reflection, switching modes, add row clears picks, save/reload round-trip, old saves, grading still works).
+- **Ray's part (done):** Added a **Peer review** button next to Student self-check. In peer review mode a student reviews a partner's work: they write their name in the **Reviewed by** box below the grid, click one box in each row to choose the level that matches their partner's work, and the box turns purple. Clicking the purple box again clears that row, and **Clear peer picks** starts over. A "Peer review" total under the grid adds up the picked boxes (weights count too) with a percentage, and it shows the student's name and the reviewer's name when typed, like "Peer review: Maria Santos by Juan Cruz". A short message under the total changes with the score, and two comment boxes appear below the grid: one thing my partner did well, and one kind suggestion for my partner. The reviewer name and comments are saved with the rubric (Save rubric, My Rubrics copies, version history and sharing links), restored when the rubric opens again, print with the rubric while peer review is on, and Undo/Redo take a change back and forth. Peer review, grading mode and student self-check cannot be on at the same time: switching clears the other mode's picks. Adding or removing a row or column clears the picks, and rubrics saved before this task open with blank peer boxes. Verified locally: 33 jsdom tests pass (pick/move/clear per row, weighted total, reviewer label, clear picks keeps comments, switching modes, add row clears picks, save/reload round-trip, old saves, grading still works).
 - **Rica's part (to do):**
-  1. Rewrite the hint that appears when self-check is on (it starts with "Draft:") in plain, friendly words a student can understand: click one box in each row for the level that matches your work, click the teal box again to clear it, Clear my picks starts over, your total appears below the grid, then write one thing you did well and one thing you will improve, and adding or removing a row or column clears your picks.
-  2. Rewrite the four short "Draft:" messages under the self-check total in index.html (no picks yet, 80% or more, 50% or more, under 50%) in warm, encouraging student words. Keep each one short.
-  3. Rewrite the two reflection labels and their "Draft:" placeholder lines ("One thing I did well" and "One thing I will improve next time") in plain student words.
-  4. Test it: turn self-check on, pick a box in each row, move a pick, clear a row and Clear my picks, type in both reflection boxes, save the rubric and reopen it to check the reflection stayed, check the teal boxes and reflection in dark mode, switch to grading mode and back, and check grading mode still picks boxes and scores as before.
-  5. Write a short "Student self-check" guide in README.md: how a student uses it, what the teal boxes and total mean, the two reflection boxes, and that the reflection is saved and prints with the rubric.
-  6. Commit with clear messages, push to pair/28-student-self-assessment, and set the Status above to RICA-DONE in the same push.
+  1. Rewrite the hint that appears when peer review is on (it starts with "Draft:") in plain, friendly words a student can understand: write your name as the reviewer, click one box in each row for the level that matches your partner's work, click the purple box again to clear it, Clear peer picks starts over, the total appears below the grid, then write one thing your partner did well and one kind suggestion, and adding or removing a row or column clears your picks. Remind them to be kind and honest.
+  2. Rewrite the four short "Draft:" messages under the peer review total in index.html (no picks yet, 80% or more, 50% or more, under 50%) in warm, encouraging student words that help the reviewer give kind, useful feedback. Keep each one short.
+  3. Rewrite the reviewer label and its "Draft:" placeholder, and the two comment labels and their "Draft:" placeholder lines ("One thing my partner did well" and "One kind suggestion for my partner") in plain student words.
+  4. Test it: turn peer review on, type a reviewer name, pick a box in each row, move a pick, clear a row and Clear peer picks, type in both comment boxes, save the rubric and reopen it to check the reviewer name and comments stayed, check the purple boxes and comments in dark mode, switch to grading mode and student self-check and back, and check both of those modes still pick boxes and score as before.
+  5. Write a short "Peer review" guide in README.md: how two students use it to review each other, what the purple boxes and total mean, the reviewer name and the two comment boxes, being kind and specific, and that the reviewer name and comments are saved and print with the rubric.
+  6. Commit with clear messages, push to pair/29-peer-review-mode, and set the Status above to RICA-DONE in the same push.
 
 ## Task queue
 
@@ -51,8 +51,8 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 25. Custom level names (not just 0–4) — DONE (PR #25, 2026-12-14)
 26. Weighted criteria (different points per row) — DONE (PR #26, 2026-12-15)
 27. Rubric scoring guide (help text per level) — DONE (PR #27, 2026-12-15)
-28. Student self-assessment mode — CURRENT
-29. Peer review mode (two students grade each other)
+28. Student self-assessment mode — DONE (PR #28, 2026-12-15)
+29. Peer review mode (two students grade each other) — CURRENT
 30. Class list (save student names, pick from list)
 31. Bulk grading (grade many students, one table)
 32. Export grades as CSV
@@ -102,3 +102,4 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 - PR #25 — Task 25: Custom level names (not just 0–4), merged 2026-12-14. Count now 26 of 48 for Pair Extraordinaire Gold.
 - PR #26 — Task 26: Weighted criteria (different points per row), merged 2026-12-15. Count now 27 of 48 for Pair Extraordinaire Gold.
 - PR #27 — Task 27: Rubric scoring guide (help text per level), merged 2026-12-15. Count now 28 of 48 for Pair Extraordinaire Gold.
+- PR #28 — Task 28: Student self-assessment mode, merged 2026-12-15. Count now 29 of 48 for Pair Extraordinaire Gold.
