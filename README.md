@@ -187,6 +187,18 @@ Tested on 2026-12-09: turned grading mode on and picked one box in each row — 
 
 Tested on 2026-12-10: turned grading mode on and picked the best box in every row — 16 of 16 points (100%) showed "A · Excellent · Pass". Picking the lowest box in every row gave 4 of 16 points (25%) and "F · Not yet passing · Fail". Picking 4+3+2+1 gave 10 of 16 points (63%) and "D · Needs improvement · Pass", and 3+2+2+1 gave 8 of 16 points (50%) and "F · Just passing · Pass". Moving a pick updated the grade, clearing all picks brought back the "Pick a box in each row to see the grade." prompt, and exiting grading mode hid the Grade line. No problems found.
 
+## Student self-check
+
+- Click **Student self-check** above the grid, next to **Grading mode**, and let the student check their own work. The button changes to **Exit student self-check**, and a **Clear my picks** button appears.
+- The student clicks one box in each row, picking the level that matches their work best. The picked box turns teal. Clicking the teal box again clears that row, and **Clear my picks** starts over.
+- A **My self-check** total appears below the grid as they pick — for example, "10 of 16 points (63%)". If the student's name is typed above, it shows next to the total. Weighted criteria count too, just like in grading mode. A short, encouraging message under the total changes with the score.
+- Under the total are two reflection boxes: **One thing I did well** and **One thing I will improve next time**. The student writes a short line in each one, in their own words.
+- The reflection is saved with the rubric. It comes back when the rubric opens again, and it is kept in **My Rubrics** copies, **Version history**, and sharing links. **Undo** and **Redo** take a reflection change back and forth.
+- The teal boxes, the total, and the reflection print with the rubric while self-check is on, so the student can keep a copy of their self-check.
+- Self-check and grading mode cannot be on at the same time: turning one on clears the other mode's picks. Adding or removing a row or column also clears the picks, but the reflection writing stays.
+
+Tested on 2026-12-15: turned self-check on and picked one box in each row — the boxes turned teal and the total added up to 10 of 16 points (63%) with an encouraging message; moved a pick, cleared a row, and used Clear my picks to start over; typed in both reflection boxes, saved the rubric, and opened it again and the reflection stayed; checked the teal boxes and reflection in dark mode; switched to grading mode and back; and checked grading mode still picks boxes and scores 10 of 16 points (63%) as before. No problems found.
+
 ## Comment box
 
 - Under each criterion name there is a comment box — a short note about this student on that criterion, for example "Great progress on explaining ideas — keep practising the examples."
@@ -244,7 +256,7 @@ Tested on 2026-12-12: changed the rubric title and clicked Save rubric, changed 
 
 - The **Undo** and **Redo** buttons are above the grid, next to **Grading mode**.
 - Click **Undo** to take back your last change, and **Redo** to bring that change back. The page remembers up to 50 steps, so you can click Undo more than once to go further back.
-- Undo and redo work for typing in the title, subject, class, teacher and student name boxes, criterion names, comment boxes, level names and points, and the boxes in the grid. They also work for adding or removing rows and columns, for moving a criterion row to a new place in the order, for changing a column width, for changing the level names, for changing a criterion weight, and for changing a scoring guide.
+- Undo and redo work for typing in the title, subject, class, teacher and student name boxes, criterion names, comment boxes, level names and points, and the boxes in the grid. They also work for adding or removing rows and columns, for moving a criterion row to a new place in the order, for changing a column width, for changing the level names, for changing a criterion weight, for changing a scoring guide, and for changing a student self-check reflection.
 - Loading a template, opening a rubric from **My Rubrics**, or restoring a version from **Version history** can also be undone, if you opened the wrong one by mistake.
 - The buttons are greyed out when there is nothing to undo or redo.
 - If you undo a change and then make a new change, **Redo** is cleared — the change you undid cannot be brought back after that, so check before you start typing again.
