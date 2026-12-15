@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 27 of 48 — Rubric scoring guide (help text per level)
 - **Branch:** `pair/27-scoring-guide`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added a small scoring guide box under the name and points at the top of each level column, with short "Draft:" starter lines for the four default levels. Write a short line in each box to help you and your students know what work at that level looks like. The guide prints at the top of each column, is saved with the rubric (Save rubric, My Rubrics copies, version history and sharing links) and restored when the rubric opens again, and Undo/Redo take a guide change back and forth. A new level starts with an empty guide box, removing a level removes its guide, and rubrics saved before this task (and templates) open with blank guide boxes. Verified locally: 15 jsdom tests pass (four Draft guide boxes, edited guide, undo/redo, new level empty guide, remove level, save/reload round-trip, old saves, maximum score and grading still work).
 - **Rica's part (to do):**
   1. Rewrite the four "Draft:" scoring guide lines at the top of the level columns in plain, friendly teacher words, one short line per level: what Excellent work shows, what Good work shows, what Fair work shows, and what Needs Improvement work is missing. Keep each line short so it fits at the top of its column.

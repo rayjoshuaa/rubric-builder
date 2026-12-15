@@ -53,6 +53,9 @@
   thead th input:focus{outline:2px solid var(--gold)}
   thead th .pts{display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;color:#f3d27a;margin-top:3px}
   thead th .pts input{width:46px;text-align:center;background:#fff;color:var(--ink);border-radius:4px;font-size:13px}
+  .level-guide{width:100%;min-height:52px;margin-top:6px;font-size:12px;font-weight:normal;line-height:1.4;text-align:center;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:6px;padding:5px 6px;box-sizing:border-box}
+  .level-guide::placeholder{color:rgba(255,255,255,.75)}
+  body.dark .level-guide{background:rgba(255,255,255,.12);color:#fff}
   tbody th{background:#faf7f0;text-align:left;width:170px}
   tbody th input{font-weight:bold}
   .criterion-weight-wrap{display:flex;align-items:center;gap:5px;margin-top:6px;font-size:13px;font-weight:normal}
@@ -310,6 +313,7 @@
     </div>
     <p class="hint no-print" id="levelNamesHint">Want different level names? Pick a ready-made set from the Level names list above the grid and click Use these names, or click any level name at the top of a column and type your own words. The names go across the columns from left to right, and the points do not change. Your names are saved with the rubric and print just as you set them. If you leave a name blank, it becomes Level 1, Level 2, and so on. Changed a name by mistake? Click Undo to take it back.</p>
     <p class="hint no-print" id="weightHint">Want one criterion to count more than the others? Each criterion has a Weight box under its name. Weight 1 is normal, so every row counts the same. Set a row to weight 2 and it counts double; set it to 0.5 and it counts half. The maximum score and the student score in grading mode use the weights, so a heavier row is worth more points. Your weights are saved with the rubric and print with it. If you leave a Weight box blank, it counts as 1. Changed a weight by mistake? Click Undo to take it back.</p>
+    <p class="hint no-print" id="scoringGuideHint">Not sure what each level should look like? Each level column has a small scoring guide box under its name and points. Write a short line in each box to help you and your students see what work at that level looks like. Your guides print at the top of each column and are saved with the rubric. Leave a box blank if you do not want a guide for that level, and a new level starts with an empty guide box. Changed a guide by mistake? Click Undo to take it back.</p>
     <p class="hint no-print" id="gradingHint" style="display:none">Grading mode is on. Click one box in each row to choose the level for this student. Click the gold box again to clear that row, or click Clear picks to start over. Your total appears below the grid as you pick, and your grade shows under the total as a letter, a word, and Pass or Fail. If you typed the student's name above, it shows next to the total. The comment box under each criterion name still works in grading mode — click it to type a note, and it will not pick a box. Adding or removing a row or column clears your picks.</p>
     <table id="rubricTable" aria-label="Rubric grid">
       <colgroup id="rubricCols"><col><col><col><col><col></colgroup>
@@ -319,24 +323,28 @@
           <th>
             <input type="text" class="level-name" aria-label="Level name" value="Excellent">
             <span class="pts"><input type="number" class="level-points" value="4" min="0"> points</span>
+            <textarea class="level-guide" aria-label="Scoring guide for this level" placeholder="Scoring guide for this level">Work goes beyond what was asked — complete, correct, and shows extra care or detail.</textarea>
             <br><button type="button" class="remove-btn remove-level" title="Remove this level">Remove level</button>
             <br><span class="width-tools no-print">Width <button type="button" class="width-btn width-narrow" title="Make this column narrower" aria-label="Make this level column narrower">-</button><button type="button" class="width-btn width-wide" title="Make this column wider" aria-label="Make this level column wider">+</button></span>
           </th>
           <th>
             <input type="text" class="level-name" aria-label="Level name" value="Good">
             <span class="pts"><input type="number" class="level-points" value="3" min="0"> points</span>
+            <textarea class="level-guide" aria-label="Scoring guide for this level" placeholder="Scoring guide for this level">Work meets what was asked, with only small slips that do not get in the way.</textarea>
             <br><button type="button" class="remove-btn remove-level" title="Remove this level">Remove level</button>
             <br><span class="width-tools no-print">Width <button type="button" class="width-btn width-narrow" title="Make this column narrower" aria-label="Make this level column narrower">-</button><button type="button" class="width-btn width-wide" title="Make this column wider" aria-label="Make this level column wider">+</button></span>
           </th>
           <th>
             <input type="text" class="level-name" aria-label="Level name" value="Fair">
             <span class="pts"><input type="number" class="level-points" value="2" min="0"> points</span>
+            <textarea class="level-guide" aria-label="Scoring guide for this level" placeholder="Scoring guide for this level">Work partly meets what was asked — some parts are missing, unclear, or need fixing.</textarea>
             <br><button type="button" class="remove-btn remove-level" title="Remove this level">Remove level</button>
             <br><span class="width-tools no-print">Width <button type="button" class="width-btn width-narrow" title="Make this column narrower" aria-label="Make this level column narrower">-</button><button type="button" class="width-btn width-wide" title="Make this column wider" aria-label="Make this level column wider">+</button></span>
           </th>
           <th>
             <input type="text" class="level-name" aria-label="Level name" value="Needs Improvement">
             <span class="pts"><input type="number" class="level-points" value="1" min="0"> points</span>
+            <textarea class="level-guide" aria-label="Scoring guide for this level" placeholder="Scoring guide for this level">Work does not yet meet what was asked — key parts are missing or incorrect.</textarea>
             <br><button type="button" class="remove-btn remove-level" title="Remove this level">Remove level</button>
             <br><span class="width-tools no-print">Width <button type="button" class="width-btn width-narrow" title="Make this column narrower" aria-label="Make this level column narrower">-</button><button type="button" class="width-btn width-wide" title="Make this column wider" aria-label="Make this level column wider">+</button></span>
           </th>
@@ -733,6 +741,11 @@
     pts.appendChild(points);
     pts.appendChild(document.createTextNode(' points'));
     th.appendChild(pts);
+    var guide = document.createElement('textarea');
+    guide.className = 'level-guide';
+    guide.setAttribute('aria-label', 'Scoring guide for this level');
+    guide.placeholder = 'Scoring guide for this level';
+    th.appendChild(guide);
     th.appendChild(document.createElement('br'));
     var remove = document.createElement('button');
     remove.type = 'button';
@@ -780,7 +793,11 @@
       function(th){
         return {
           name: th.querySelector('.level-name').value,
-          points: th.querySelector('.level-points').value
+          points: th.querySelector('.level-points').value,
+          guide: (function(){
+            var box = th.querySelector('.level-guide');
+            return box ? box.value : '';
+          })()
         };
       }
     );
@@ -940,6 +957,8 @@
       if (!th) return;
       th.querySelector('.level-name').value = level.name || '';
       th.querySelector('.level-points').value = level.points || 0;
+      var guideBox = th.querySelector('.level-guide');
+      if (guideBox) guideBox.value = level.guide || '';
     });
     var rows = body.querySelectorAll('tr');
     data.criteria.forEach(function(criterion, i){
@@ -1252,7 +1271,7 @@
   document.addEventListener('input', function(e){
     var t = e.target;
     if (!t || !t.matches) return;
-    if (t.matches('#rubricTitle, #subjectField, #classField, #teacherField, #studentField, .level-name, .level-points, .criterion-name, .criterion-weight, .criterion-comment, #rubricBody td textarea')) {
+    if (t.matches('#rubricTitle, #subjectField, #classField, #teacherField, #studentField, .level-name, .level-points, .level-guide, .criterion-name, .criterion-weight, .criterion-comment, #rubricBody td textarea')) {
       if (t.matches('.criterion-weight')) recalc();
       scheduleHistory();
     }
