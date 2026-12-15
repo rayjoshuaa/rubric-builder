@@ -10,15 +10,16 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 ## Current task
 
-- **Task:** 26 of 48 — Weighted criteria (different points per row)
-- **Branch:** `pair/26-weighted-criteria`
+- **Task:** 27 of 48 — Rubric scoring guide (help text per level)
+- **Branch:** `pair/27-scoring-guide`
 - **Status:** RICA-DONE
-- **Ray's part (done):** Added a Weight box under each criterion name (Weight × 1 by default). Weight 2 counts that row double and weight 0.5 counts it half. The maximum score is now the highest level points times all the row weights added together, and the student score in grading mode multiplies each picked box by its row weight, so the total, percentage and grade all use the weights. A blank or negative weight counts as 1, and a new criterion starts at weight 1. Weights are saved with the rubric (Save rubric, My Rubrics copies, version history and sharing links), restored when the rubric opens again, print with the rubric, and Undo takes a weight change back. Rubrics saved before this task open with every weight at 1. Verified locally: 21 jsdom tests pass (default weights, weight 2 and 0.5 maximums, blank and negative weights, weighted student score and grade, new row weight, undo, save/reload round-trip, old saves, level names still present).
+- **Ray's part (done):** Added a small scoring guide box under the name and points at the top of each level column, with short "Draft:" starter lines for the four default levels. Write a short line in each box to help you and your students know what work at that level looks like. The guide prints at the top of each column, is saved with the rubric (Save rubric, My Rubrics copies, version history and sharing links) and restored when the rubric opens again, and Undo/Redo take a guide change back and forth. A new level starts with an empty guide box, removing a level removes its guide, and rubrics saved before this task (and templates) open with blank guide boxes. Verified locally: 15 jsdom tests pass (four Draft guide boxes, edited guide, undo/redo, new level empty guide, remove level, save/reload round-trip, old saves, maximum score and grading still work).
 - **Rica's part (to do):**
-  1. Rewrite the hint above the grid (it starts with "Draft:") in plain, friendly teacher words: each criterion has a Weight box under its name, weight 1 is normal, weight 2 counts the row double, weight 0.5 counts it half, the maximum score and the student score use the weights, weights are saved and print with the rubric, Undo takes a change back, and a blank weight counts as 1.
-  2. Test it: set the first row to weight 2 and check the maximum score goes from 16 to 20, set a row to 0.5, pick boxes in grading mode and check the student score uses the weights, clear a weight to see it count as 1, undo a weight change, save the rubric and reopen it to check the weights stayed, and check dark mode still works.
-  3. Write a short "Weighted criteria" guide in README.md: where the Weight box is, what weight 1, 2 and 0.5 mean with a small example, and that weights are saved and print with the rubric.
-  4. Commit with clear messages, push to pair/26-weighted-criteria, and set the Status above to RICA-DONE in the same push.
+  1. Rewrite the four "Draft:" scoring guide lines at the top of the level columns in plain, friendly teacher words, one short line per level: what Excellent work shows, what Good work shows, what Fair work shows, and what Needs Improvement work is missing. Keep each line short so it fits at the top of its column.
+  2. Rewrite the hint above the grid (it starts with "Draft:") in plain, friendly teacher words: each level column has a small scoring guide box under its name and points, write a short line for what work at that level looks like, the guide prints at the top of each column, it is saved with the rubric, Undo takes a change back, a blank box means no guide for that level, and a new level starts with an empty guide box.
+  3. Test it: edit a guide line, undo and redo the change, add a level and check its guide box is empty, remove that level, save the rubric and reopen it to check the guides stayed, check the guides show in dark mode, and check grading mode still picks boxes and scores as before.
+  4. Write a short "Scoring guide" guide in README.md: where the guide box is, what to write in it with a small example for one level, and that guides are saved and print with the rubric.
+  5. Commit with clear messages, push to pair/27-scoring-guide, and set the Status above to RICA-DONE in the same push.
 
 ## Task queue
 
@@ -47,8 +48,8 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 23. Drag to reorder criteria rows — DONE (PR #23, 2026-12-13)
 24. Column width adjustment — DONE (PR #24, 2026-12-14)
 25. Custom level names (not just 0–4) — DONE (PR #25, 2026-12-14)
-26. Weighted criteria (different points per row) — CURRENT
-27. Rubric scoring guide (help text per level)
+26. Weighted criteria (different points per row) — DONE (PR #26, 2026-12-15)
+27. Rubric scoring guide (help text per level) — CURRENT
 28. Student self-assessment mode
 29. Peer review mode (two students grade each other)
 30. Class list (save student names, pick from list)
@@ -98,3 +99,4 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 - PR #23 — Task 23: Drag to reorder criteria rows, merged 2026-12-13. Count now 24 of 48 for Pair Extraordinaire Gold.
 - PR #24 — Task 24: Column width adjustment, merged 2026-12-14. Count now 25 of 48 for Pair Extraordinaire Gold.
 - PR #25 — Task 25: Custom level names (not just 0–4), merged 2026-12-14. Count now 26 of 48 for Pair Extraordinaire Gold.
+- PR #26 — Task 26: Weighted criteria (different points per row), merged 2026-12-15. Count now 27 of 48 for Pair Extraordinaire Gold.
