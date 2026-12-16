@@ -27,6 +27,16 @@ A free, simple rubric maker for teachers. Build a grading rubric in your browser
 
 Tested on 2026-12-10: typed a student name, turned grading mode on and the score line showed the name, picked one box in each row and the total still added up to 10 of 16 points (63%), changed the name and the score line updated right away, cleared the name and the line went back to plain "Student score", saved the rubric and opened the page again and the name came back, saved a copy in My Rubrics and the name was kept, and loaded the Lab / practical work template and the name cleared. No problems found.
 
+## Class list
+
+- Type your students' names in the **Class list** section, in the **Your students' names** box — one name on each line, like the examples shown in the box. Names separated by commas or semicolons also work.
+- Click **Save class list**. Blank lines and repeated names are removed for you, and up to 100 names are kept.
+- To use a name on the rubric, choose it from the **Choose a student...** list, or click **Use** next to the name in the saved list. The name goes into the **Student name** box above the grid, so it shows with the grading, self-check and peer review totals and prints with the rubric. Typing a saved name by hand also selects it in the list.
+- Click **Remove** next to a name to take one student off the list, or **Clear class list** to remove everyone (you will be asked to confirm first).
+- Your class list stays in this browser only. It is not saved inside the rubric and it is not sent in a sharing link, so your students' names stay with you. Choosing a student can be taken back with **Undo** and brought back with **Redo**.
+
+Tested on 2026-12-16: typed student names one on each line with a repeated name and names separated by commas, saved the list and the repeat was removed; chose a student from the list and the Student name box filled in; clicked Use next to another name; turned grading mode on and the name showed with the total; removed one name; opened the page again and the list was still there; checked the section in dark mode; and checked peer review still works. No problems found.
+
 ## How the maximum score works
 
 The maximum score is the points of the highest level times the weights of all the criteria added together. With every weight at 1, that is simply the number of criteria times the highest level points: for example, 4 criteria with a top level worth 4 points gives a maximum score of 16 points. Change any points box or any weight and the total updates right away. See **Weighted criteria** below for how to make one criterion count more or less than the others.
@@ -268,7 +278,7 @@ Tested on 2026-12-12: changed the rubric title and clicked Save rubric, changed 
 
 - The **Undo** and **Redo** buttons are above the grid, next to **Grading mode**.
 - Click **Undo** to take back your last change, and **Redo** to bring that change back. The page remembers up to 50 steps, so you can click Undo more than once to go further back.
-- Undo and redo work for typing in the title, subject, class, teacher and student name boxes, criterion names, comment boxes, level names and points, and the boxes in the grid. They also work for adding or removing rows and columns, for moving a criterion row to a new place in the order, for changing a column width, for changing the level names, for changing a criterion weight, for changing a scoring guide, for changing a student self-check reflection, and for changing a peer review reviewer name or comment.
+- Undo and redo work for typing in the title, subject, class, teacher and student name boxes, criterion names, comment boxes, level names and points, and the boxes in the grid. They also work for adding or removing rows and columns, for moving a criterion row to a new place in the order, for changing a column width, for changing the level names, for changing a criterion weight, for changing a scoring guide, for changing a student self-check reflection, and for changing a peer review reviewer name or comment, and for choosing a student from the class list.
 - Loading a template, opening a rubric from **My Rubrics**, or restoring a version from **Version history** can also be undone, if you opened the wrong one by mistake.
 - The buttons are greyed out when there is nothing to undo or redo.
 - If you undo a change and then make a new change, **Redo** is cleared — the change you undid cannot be brought back after that, so check before you start typing again.

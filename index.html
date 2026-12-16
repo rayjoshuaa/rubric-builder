@@ -292,21 +292,21 @@
       <h2>Class list</h2>
       <button type="button" id="clearClassListBtn" style="display:none">Clear class list</button>
     </div>
-    <p id="classListEmpty" class="rubrics-empty">Draft: No students saved yet. Type your students' names below, one name on each line, then click Save class list.</p>
+    <p id="classListEmpty" class="rubrics-empty">No students saved yet — add your class here! Type each student's name in the box below, one name on each line, then click Save class list.</p>
     <div style="margin-top:12px">
-      <label for="classListInput">Draft: Student names (one name on each line)</label>
-      <textarea id="classListInput" placeholder="Draft: Maria Santos&#10;Juan Cruz&#10;Ana Reyes"></textarea>
+      <label for="classListInput">Your students' names (one name on each line)</label>
+      <textarea id="classListInput" placeholder="Maria Santos&#10;Juan Cruz&#10;Ana Reyes"></textarea>
     </div>
     <div class="class-list-tools">
       <button type="button" id="saveClassListBtn">Save class list</button>
       <select id="classListSelect" aria-label="Pick a student from the class list">
-        <option value="">Draft: Pick a student...</option>
+        <option value="">Choose a student...</option>
       </select>
       <button type="button" id="useStudentBtn">Use this student</button>
     </div>
     <p id="classListCount" class="hint" aria-live="polite"></p>
     <ul id="classListNames" class="rubrics-list"></ul>
-    <p class="hint" id="classListHint">Draft: Save your class list once, then pick a student from the list instead of typing the name every time. The name goes into the Student name box above the grid, so it shows with the score and prints with the rubric. Your class list stays in this browser only. It is not saved inside the rubric and it is not sent in a sharing link. Click Remove next to a name to take one student off the list, or Clear class list to remove them all.</p>
+    <p class="hint" id="classListHint">Save your class once, then choose a name from the list each time instead of typing it again. The chosen name goes into the Student name box above the grid, so it shows with the score and prints with the rubric. Your class list stays in this browser only — it is not saved inside the rubric and is not sent in a sharing link, so your students' names stay with you. Click Remove next to a name to take one student off the list, or Clear class list to remove everyone.</p>
   </section>
 
   <section class="card">
@@ -1251,7 +1251,7 @@
       select.innerHTML = '';
       var first = document.createElement('option');
       first.value = '';
-      first.textContent = 'Draft: Pick a student...';
+      first.textContent = 'Choose a student...';
       select.appendChild(first);
       names.forEach(function(name){
         var option = document.createElement('option');
