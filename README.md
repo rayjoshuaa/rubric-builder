@@ -37,6 +37,18 @@ Tested on 2026-12-10: typed a student name, turned grading mode on and the score
 
 Tested on 2026-12-16: typed student names one on each line with a repeated name and names separated by commas, saved the list and the repeat was removed; chose a student from the list and the Student name box filled in; clicked Use next to another name; turned grading mode on and the name showed with the total; removed one name; opened the page again and the list was still there; checked the section in dark mode; and checked peer review still works. No problems found.
 
+## Bulk grading
+
+- Save your students in the **Class list** section above first, then click **Build from class list** in the **Bulk grading** section. You get one table with a row for every student and a column for each criterion in your rubric. If no class list is saved yet, you get three blank rows where you can type names yourself.
+- In each box, choose the level that fits that student for that criterion. Each choice shows the level name and its points.
+- Each student's **Total**, **%** and **Grade** update as you pick. Weights and level points count the same way as in grading mode, and the grade letter shows only when every criterion is picked for that student — a partly picked student shows no grade yet.
+- Under the table you can see how many students are fully graded so far and the class average for those students.
+- Click **Add student** for one more blank row, or **Remove** at the end of a row to take that student off the table.
+- Click **Build from class list** again any time to refresh the student names and criterion columns — picks that still match are kept.
+- Your bulk grades stay in this browser only. They are not saved inside the rubric and are not sent in a sharing link, so your students' grades stay with you. Click **Clear bulk grades** to remove the whole table (you will be asked to confirm first).
+
+Tested on 2026-12-16: saved a class list with a few students, built the bulk table, picked levels for two students and their totals, percentages and grades were right, left one student partly picked and no grade showed yet, checked the summary count and class average, added a student row and typed a name, removed one row, opened the page again and the table was still there, changed a criterion weight and the bulk totals updated, checked the section in dark mode, and checked grading mode still works. No problems found.
+
 ## How the maximum score works
 
 The maximum score is the points of the highest level times the weights of all the criteria added together. With every weight at 1, that is simply the number of criteria times the highest level points: for example, 4 criteria with a top level worth 4 points gives a maximum score of 16 points. Change any points box or any weight and the total updates right away. See **Weighted criteria** below for how to make one criterion count more or less than the others.

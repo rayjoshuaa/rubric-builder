@@ -329,7 +329,7 @@
       <h2>Bulk grading</h2>
       <button type="button" id="clearBulkBtn" class="no-print" style="display:none">Clear bulk grades</button>
     </div>
-    <p id="bulkEmpty" class="rubrics-empty">Draft: No bulk grading table yet. Save your class list above, then build the table here to grade every student in one table.</p>
+    <p id="bulkEmpty" class="rubrics-empty">No grades table yet — let’s grade the whole class together! Save your class list above first, then click Build from class list to make one table where you can grade every student.</p>
     <div class="bulk-tools no-print">
       <button type="button" id="buildBulkBtn">Build from class list</button>
       <button type="button" id="addBulkRowBtn">Add student</button>
@@ -340,8 +340,8 @@
         <tbody id="bulkBody"></tbody>
       </table>
     </div>
-    <p id="bulkSummary" class="hint" aria-live="polite" style="display:none">Draft: Bulk grading summary will appear here.</p>
-    <p class="hint no-print" id="bulkHint">Draft: Build the table from your class list, pick one level for each student in each criterion column, and each total, percentage and grade updates as you pick. Weights and level points count the same as in grading mode. Add student adds a blank row, and the remove button takes one row off. Building again refreshes the names and criterion columns and keeps picks it can match. Bulk grades stay in this browser only and are not saved inside the rubric or sent in a sharing link. Clear bulk grades removes the whole table.</p>
+    <p id="bulkSummary" class="hint" aria-live="polite" style="display:none">How many students are fully graded, and the class average, will show here once you build the table.</p>
+    <p class="hint no-print" id="bulkHint">Click <strong>Build from class list</strong> to make the table, then pick one level for each student in each criterion column. Each student’s total, percentage and grade update as you pick, and weights and level points count the same way as in grading mode. Use <strong>Add student</strong> for one more blank row, or <strong>Remove</strong> to take a row off. Building again refreshes the names and criterion columns and keeps the picks it can match. Your bulk grades stay in this browser only — they are not saved inside the rubric and are not sent in a sharing link. <strong>Clear bulk grades</strong> removes the whole table.</p>
   </section>
 
   <section class="card">
@@ -1446,7 +1446,7 @@
         select.setAttribute('aria-label', (student.name || 'Student') + ' - ' + criterion);
         var blank = document.createElement('option');
         blank.value = '';
-        blank.textContent = 'Draft: Choose level';
+        blank.textContent = 'Choose a level...';
         select.appendChild(blank);
         levels.forEach(function(level, levelIndex){
           var option = document.createElement('option');
@@ -1515,7 +1515,7 @@
     if (summary) {
       var count = bulkBody.querySelectorAll('tr').length;
       var average = fullyGraded ? Math.round(pctSum / fullyGraded) + '%' : '-';
-      summary.textContent = 'Draft: ' + fullyGraded + ' of ' + count + ' students fully graded. Class average (fully graded students): ' + average + '.';
+      summary.textContent = fullyGraded + ' of ' + count + ' students are fully graded so far. Class average for fully graded students: ' + average + '.';
     }
   }
   function buildBulkFromClassList(){
