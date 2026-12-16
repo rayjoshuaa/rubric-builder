@@ -124,6 +124,21 @@
   .class-list-tools button:hover{background:#f7ecee}
   body.dark .class-list-tools select{background:#2e2933;color:var(--ink)}
   body.dark .class-list-tools button{background:#2e2933;color:#f3d27a;border-color:#f3d27a}
+  .bulk-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .bulk-tools button{font:inherit;font-size:14px;cursor:pointer;background:#fff;color:var(--burgundy);border:1px solid var(--burgundy);border-radius:8px;padding:8px 14px}
+  .bulk-tools button:hover{background:#f7ecee}
+  body.dark .bulk-tools button{background:#2e2933;color:#f3d27a;border-color:#f3d27a}
+  .bulk-table-wrap{overflow-x:auto;margin-top:14px}
+  .bulk-table{min-width:720px}
+  .bulk-table th,.bulk-table td{padding:6px}
+  .bulk-table thead th{text-align:center}
+  .bulk-table tbody th{background:#faf7f0;width:auto}
+  body.dark .bulk-table tbody th{background:#2e2933}
+  .bulk-table select{font:inherit;font-size:14px;width:100%;border:1px solid var(--line);border-radius:6px;padding:6px;background:#fff;color:var(--ink)}
+  body.dark .bulk-table select{background:#2e2933;color:var(--ink)}
+  .bulk-table .bulk-total,.bulk-table .bulk-pct,.bulk-table .bulk-grade{text-align:center;font-weight:bold;white-space:nowrap}
+  .bulk-remove{font:inherit;font-size:13px;cursor:pointer;background:#fff;color:var(--burgundy);border:1px solid var(--burgundy);border-radius:6px;padding:5px 10px}
+  body.dark .bulk-remove{background:#2e2933;color:#f3d27a;border-color:#f3d27a}
   .peer-review{margin-top:14px}
   .peer-review .peer-reviewer{margin-bottom:12px}
   .peer-review label{display:block;font-weight:600;color:var(--burgundy);margin-bottom:6px}
@@ -307,6 +322,26 @@
     <p id="classListCount" class="hint" aria-live="polite"></p>
     <ul id="classListNames" class="rubrics-list"></ul>
     <p class="hint" id="classListHint">Save your class once, then choose a name from the list each time instead of typing it again. The chosen name goes into the Student name box above the grid, so it shows with the score and prints with the rubric. Your class list stays in this browser only — it is not saved inside the rubric and is not sent in a sharing link, so your students' names stay with you. Click Remove next to a name to take one student off the list, or Clear class list to remove everyone.</p>
+  </section>
+
+  <section class="card" aria-label="Bulk grading">
+    <div class="rubrics-head">
+      <h2>Bulk grading</h2>
+      <button type="button" id="clearBulkBtn" class="no-print" style="display:none">Clear bulk grades</button>
+    </div>
+    <p id="bulkEmpty" class="rubrics-empty">No grades table yet — let’s grade the whole class together! Save your class list above first, then click Build from class list to make one table where you can grade every student.</p>
+    <div class="bulk-tools no-print">
+      <button type="button" id="buildBulkBtn">Build from class list</button>
+      <button type="button" id="addBulkRowBtn">Add student</button>
+    </div>
+    <div class="bulk-table-wrap" id="bulkTableWrap" style="display:none">
+      <table class="bulk-table" id="bulkTable" aria-label="Bulk grading table">
+        <thead><tr id="bulkHead"></tr></thead>
+        <tbody id="bulkBody"></tbody>
+      </table>
+    </div>
+    <p id="bulkSummary" class="hint" aria-live="polite" style="display:none">How many students are fully graded, and the class average, will show here once you build the table.</p>
+    <p class="hint no-print" id="bulkHint">Click <strong>Build from class list</strong> to make the table, then pick one level for each student in each criterion column. Each student’s total, percentage and grade update as you pick, and weights and level points count the same way as in grading mode. Use <strong>Add student</strong> for one more blank row, or <strong>Remove</strong> to take a row off. Building again refreshes the names and criterion columns and keeps the picks it can match. Your bulk grades stay in this browser only — they are not saved inside the rubric and are not sent in a sharing link. <strong>Clear bulk grades</strong> removes the whole table.</p>
   </section>
 
   <section class="card">
@@ -585,6 +620,7 @@
     body.querySelectorAll('tr').forEach(function(row){ weightTotal += criterionWeight(row); });
     document.getElementById('maxScore').textContent = formatPoints(highest * weightTotal);
     updateScore();
+    if (typeof updateBulkTotals === 'function') updateBulkTotals();
   }
   function updateScore(){
     var result = document.getElementById('scoreResult');
@@ -1323,6 +1359,226 @@
     var note = document.getElementById('saveNote');
     if (note) note.textContent = 'Class list cleared.';
   }
+  var BULK_KEY = 'rubricBuilderBulkGrades';
+  var bulkCriteria = [];
+  var bulkStudents = [];
+  function currentCriteriaNames(){
+    return Array.prototype.map.call(body.querySelectorAll('tr'), function(row, i){
+      var input = row.querySelector('.criterion-name');
+      var name = input ? input.value.trim() : '';
+      return name || ('Criterion ' + (i + 1));
+    });
+  }
+  function currentLevels(){
+    return Array.prototype.map.call(table.querySelectorAll('thead tr th:not(:first-child)'), function(th, i){
+      var nameInput = th.querySelector('.level-name');
+      var pointsInput = th.querySelector('.level-points');
+      return {
+        name: (nameInput && nameInput.value.trim()) || ('Level ' + (i + 1)),
+        points: pointsInput ? (parseFloat(pointsInput.value) || 0) : 0
+      };
+    });
+  }
+  function readBulkGrades(){
+    var raw = null;
+    try { raw = localStorage.getItem(BULK_KEY); } catch (e) { raw = null; }
+    if (!raw) return null;
+    try {
+      var data = JSON.parse(raw);
+      if (!data || !Array.isArray(data.criteria) || !Array.isArray(data.students)) return null;
+      return data;
+    } catch (e) { return null; }
+  }
+  function writeBulkGrades(){
+    try {
+      localStorage.setItem(BULK_KEY, JSON.stringify({criteria: bulkCriteria, students: bulkStudents}));
+    } catch (e) {}
+  }
+  function syncBulkFromDom(){
+    var rows = document.querySelectorAll('#bulkBody tr');
+    if (!rows.length) return;
+    bulkStudents = Array.prototype.map.call(rows, function(row){
+      var nameInput = row.querySelector('.bulk-name');
+      var picks = Array.prototype.map.call(row.querySelectorAll('.bulk-pick'), function(select){
+        return select.value === '' ? null : parseInt(select.value, 10);
+      });
+      return {name: nameInput ? nameInput.value : '', picks: picks};
+    });
+  }
+  function renderBulk(){
+    var wrap = document.getElementById('bulkTableWrap');
+    var empty = document.getElementById('bulkEmpty');
+    var clearBtn = document.getElementById('clearBulkBtn');
+    var summary = document.getElementById('bulkSummary');
+    var head = document.getElementById('bulkHead');
+    var bulkBody = document.getElementById('bulkBody');
+    if (!wrap || !head || !bulkBody) return;
+    var hasRows = bulkStudents.length > 0;
+    wrap.style.display = hasRows ? '' : 'none';
+    if (empty) empty.style.display = hasRows ? 'none' : '';
+    if (clearBtn) clearBtn.style.display = hasRows ? '' : 'none';
+    if (summary) summary.style.display = hasRows ? '' : 'none';
+    head.innerHTML = '';
+    bulkBody.innerHTML = '';
+    if (!hasRows) return;
+    var levels = currentLevels();
+    ['Student'].concat(bulkCriteria).concat(['Total', '%', 'Grade', '']).forEach(function(label){
+      var th = document.createElement('th');
+      th.textContent = label;
+      if (label === '') th.className = 'no-print';
+      head.appendChild(th);
+    });
+    bulkStudents.forEach(function(student, rowIndex){
+      var tr = document.createElement('tr');
+      var nameCell = document.createElement('th');
+      var nameInput = document.createElement('input');
+      nameInput.type = 'text';
+      nameInput.className = 'bulk-name';
+      nameInput.value = student.name || '';
+      nameInput.placeholder = 'Student name';
+      nameInput.setAttribute('aria-label', 'Student name');
+      nameCell.appendChild(nameInput);
+      tr.appendChild(nameCell);
+      bulkCriteria.forEach(function(criterion, colIndex){
+        var td = document.createElement('td');
+        var select = document.createElement('select');
+        select.className = 'bulk-pick';
+        select.setAttribute('aria-label', (student.name || 'Student') + ' - ' + criterion);
+        var blank = document.createElement('option');
+        blank.value = '';
+        blank.textContent = 'Choose a level...';
+        select.appendChild(blank);
+        levels.forEach(function(level, levelIndex){
+          var option = document.createElement('option');
+          option.value = String(levelIndex);
+          option.textContent = level.name + ' (' + formatPoints(level.points) + ')';
+          select.appendChild(option);
+        });
+        var pick = student.picks && student.picks[colIndex];
+        select.value = (pick === null || pick === undefined || pick < 0 || pick >= levels.length) ? '' : String(pick);
+        td.appendChild(select);
+        tr.appendChild(td);
+      });
+      ['bulk-total', 'bulk-pct', 'bulk-grade'].forEach(function(cls){
+        var td = document.createElement('td');
+        td.className = cls;
+        td.textContent = '-';
+        tr.appendChild(td);
+      });
+      var removeCell = document.createElement('td');
+      removeCell.className = 'no-print';
+      var remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'bulk-remove';
+      remove.textContent = 'Remove';
+      remove.addEventListener('click', function(){
+        syncBulkFromDom();
+        bulkStudents.splice(rowIndex, 1);
+        writeBulkGrades();
+        renderBulk();
+      });
+      removeCell.appendChild(remove);
+      tr.appendChild(removeCell);
+      bulkBody.appendChild(tr);
+    });
+    updateBulkTotals();
+  }
+  function updateBulkTotals(){
+    var bulkBody = document.getElementById('bulkBody');
+    if (!bulkBody || !bulkBody.children.length) return;
+    var levels = currentLevels();
+    var rows = body.querySelectorAll('tr');
+    var max = parseFloat(document.getElementById('maxScore').textContent) || 0;
+    var fullyGraded = 0;
+    var pctSum = 0;
+    Array.prototype.forEach.call(bulkBody.querySelectorAll('tr'), function(row){
+      var total = 0;
+      var picked = 0;
+      var selects = row.querySelectorAll('.bulk-pick');
+      selects.forEach(function(select, colIndex){
+        if (select.value === '') return;
+        var level = levels[parseInt(select.value, 10)];
+        if (!level) return;
+        picked++;
+        total += level.points * criterionWeight(rows[colIndex]);
+      });
+      var pct = max > 0 ? Math.round(total / max * 100) : 0;
+      var complete = selects.length > 0 && picked === selects.length;
+      if (complete) { fullyGraded++; pctSum += pct; }
+      row.querySelector('.bulk-total').textContent = picked ? formatPoints(total) + ' of ' + formatPoints(max) : '-';
+      row.querySelector('.bulk-pct').textContent = picked ? pct + '%' : '-';
+      row.querySelector('.bulk-grade').textContent = complete
+        ? (pct >= 90 ? 'A' : pct >= 80 ? 'B' : pct >= 70 ? 'C' : pct >= 60 ? 'D' : 'F')
+        : '-';
+    });
+    var summary = document.getElementById('bulkSummary');
+    if (summary) {
+      var count = bulkBody.querySelectorAll('tr').length;
+      var average = fullyGraded ? Math.round(pctSum / fullyGraded) + '%' : '-';
+      summary.textContent = fullyGraded + ' of ' + count + ' students are fully graded so far. Class average for fully graded students: ' + average + '.';
+    }
+  }
+  function buildBulkFromClassList(){
+    syncBulkFromDom();
+    var oldCriteria = bulkCriteria.slice();
+    var oldByName = {};
+    bulkStudents.forEach(function(student){
+      var key = (student.name || '').trim().toLowerCase();
+      if (key && !oldByName[key]) oldByName[key] = student;
+    });
+    bulkCriteria = currentCriteriaNames();
+    var names = readClassList();
+    if (!names.length) names = ['', '', ''];
+    bulkStudents = names.map(function(name){
+      var old = oldByName[name.trim().toLowerCase()];
+      var picks = bulkCriteria.map(function(criterion, colIndex){
+        if (!old || !Array.isArray(old.picks)) return null;
+        if (oldCriteria.length === bulkCriteria.length) {
+          return old.picks[colIndex] === undefined ? null : old.picks[colIndex];
+        }
+        var oldIndex = oldCriteria.indexOf(criterion);
+        return oldIndex >= 0 && old.picks[oldIndex] !== undefined ? old.picks[oldIndex] : null;
+      });
+      return {name: name, picks: picks};
+    });
+    writeBulkGrades();
+    renderBulk();
+    var note = document.getElementById('saveNote');
+    if (note) note.textContent = 'Bulk grading table built for ' + bulkStudents.length + (bulkStudents.length === 1 ? ' student.' : ' students.');
+  }
+  function addBulkRow(){
+    syncBulkFromDom();
+    if (!bulkCriteria.length) bulkCriteria = currentCriteriaNames();
+    bulkStudents.push({name: '', picks: bulkCriteria.map(function(){ return null; })});
+    writeBulkGrades();
+    renderBulk();
+  }
+  function clearBulkGrades(){
+    if (!bulkStudents.length) return;
+    if (!window.confirm('Clear the whole bulk grading table saved in this browser?')) return;
+    bulkCriteria = [];
+    bulkStudents = [];
+    writeBulkGrades();
+    renderBulk();
+    var note = document.getElementById('saveNote');
+    if (note) note.textContent = 'Bulk grading table cleared.';
+  }
+  function loadBulkGrades(){
+    var data = readBulkGrades();
+    if (!data) { bulkCriteria = []; bulkStudents = []; renderBulk(); return; }
+    bulkCriteria = data.criteria.map(function(name){ return String(name || ''); });
+    bulkStudents = data.students.map(function(student){
+      return {
+        name: String((student && student.name) || ''),
+        picks: bulkCriteria.map(function(_, i){
+          var pick = student && Array.isArray(student.picks) ? student.picks[i] : null;
+          return (typeof pick === 'number' && pick >= 0) ? pick : null;
+        })
+      };
+    });
+    renderBulk();
+  }
+
   function applyRubric(data){
     if (!data || !Array.isArray(data.levels) || !data.levels.length ||
         !Array.isArray(data.criteria) || !data.criteria.length) return false;
@@ -1815,6 +2071,18 @@
     if (select) pickStudentFromClassList(select.value);
   });
   renderClassList();
+  var buildBulkBtn = document.getElementById('buildBulkBtn');
+  if (buildBulkBtn) buildBulkBtn.addEventListener('click', buildBulkFromClassList);
+  var addBulkRowBtn = document.getElementById('addBulkRowBtn');
+  if (addBulkRowBtn) addBulkRowBtn.addEventListener('click', addBulkRow);
+  var clearBulkBtn = document.getElementById('clearBulkBtn');
+  if (clearBulkBtn) clearBulkBtn.addEventListener('click', clearBulkGrades);
+  var bulkBodyEl = document.getElementById('bulkBody');
+  if (bulkBodyEl) {
+    bulkBodyEl.addEventListener('change', function(){ syncBulkFromDom(); writeBulkGrades(); updateBulkTotals(); });
+    bulkBodyEl.addEventListener('input', function(){ syncBulkFromDom(); writeBulkGrades(); });
+  }
+  loadBulkGrades();
 </script>
 </body>
 </html>
