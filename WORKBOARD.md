@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 30 of 48 — Class list (save student names, pick from list)
 - **Branch:** `pair/30-class-list`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added a **Class list** section above the rubric fields. A teacher types student names in a box (one name on each line, commas and semicolons also work), clicks **Save class list**, and the names are kept in this browser only (up to 100, blank lines and repeated names are removed). Saved names appear in a pick list and as a list with **Use** and **Remove** buttons. Picking a name, or clicking **Use** next to it, puts that name into the **Student name** box above the grid, so it shows with the grading, self-check and peer review totals and prints with the rubric. Typing a saved name by hand also selects it in the pick list. **Clear class list** removes every saved name after a confirm. The class list is not saved inside the rubric and is not sent in a sharing link, so student names stay in the teacher's browser. Picking a student can be taken back with Undo and brought back with Redo. Verified locally: 28 jsdom tests pass (save with duplicates and commas, pick from list, Use button, grading label, undo/redo pick, typing syncs the list, reload keeps the list, remove one name, clear all, broken saved data opens empty, peer review still works).
 - **Rica's part (to do):**
   1. Rewrite the "Draft:" empty-state line in the Class list section in plain, friendly teacher words: no students saved yet, type names below one on each line, then click Save class list.

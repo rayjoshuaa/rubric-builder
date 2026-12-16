@@ -118,6 +118,12 @@
   td.peer-picked{background:#ece4f7;box-shadow:inset 0 0 0 2px #6d4c9f}
   td.peer-picked textarea{background:transparent}
   table.grading td,table.self-assessing td,table.peer-reviewing td{cursor:pointer}
+  .class-list-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .class-list-tools select{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink);min-width:240px}
+  .class-list-tools button{font:inherit;font-size:14px;cursor:pointer;background:#fff;color:var(--burgundy);border:1px solid var(--burgundy);border-radius:8px;padding:8px 14px}
+  .class-list-tools button:hover{background:#f7ecee}
+  body.dark .class-list-tools select{background:#2e2933;color:var(--ink)}
+  body.dark .class-list-tools button{background:#2e2933;color:#f3d27a;border-color:#f3d27a}
   .peer-review{margin-top:14px}
   .peer-review .peer-reviewer{margin-bottom:12px}
   .peer-review label{display:block;font-weight:600;color:var(--burgundy);margin-bottom:6px}
@@ -279,6 +285,28 @@
     <p id="historyEmpty" class="rubrics-empty">No saved versions yet. Click "Save rubric" at the top of the page and a version will appear here.</p>
     <ul id="historyList" class="rubrics-list"></ul>
     <p class="hint" id="historyHint">Changed your mind? Every time you click <strong>Save rubric</strong> at the top of the page, a version of your rubric is kept here, newest first — up to 20 versions, in this browser only. Click <strong>Restore</strong> to bring an older version back onto the page, <strong>Delete</strong> to remove one version, or <strong>Clear history</strong> to remove them all.</p>
+  </section>
+
+  <section class="card no-print" aria-label="Class list">
+    <div class="rubrics-head">
+      <h2>Class list</h2>
+      <button type="button" id="clearClassListBtn" style="display:none">Clear class list</button>
+    </div>
+    <p id="classListEmpty" class="rubrics-empty">No students saved yet — add your class here! Type each student's name in the box below, one name on each line, then click Save class list.</p>
+    <div style="margin-top:12px">
+      <label for="classListInput">Your students' names (one name on each line)</label>
+      <textarea id="classListInput" placeholder="Maria Santos&#10;Juan Cruz&#10;Ana Reyes"></textarea>
+    </div>
+    <div class="class-list-tools">
+      <button type="button" id="saveClassListBtn">Save class list</button>
+      <select id="classListSelect" aria-label="Pick a student from the class list">
+        <option value="">Choose a student...</option>
+      </select>
+      <button type="button" id="useStudentBtn">Use this student</button>
+    </div>
+    <p id="classListCount" class="hint" aria-live="polite"></p>
+    <ul id="classListNames" class="rubrics-list"></ul>
+    <p class="hint" id="classListHint">Save your class once, then choose a name from the list each time instead of typing it again. The chosen name goes into the Student name box above the grid, so it shows with the score and prints with the rubric. Your class list stays in this browser only — it is not saved inside the rubric and is not sent in a sharing link, so your students' names stay with you. Click Remove next to a name to take one student off the list, or Clear class list to remove everyone.</p>
   </section>
 
   <section class="card">
@@ -1177,6 +1205,124 @@
     var note = document.getElementById('saveNote');
     if (note) note.textContent = 'Version history cleared.';
   }
+  var CLASS_LIST_KEY = 'rubricBuilderClassList';
+  var CLASS_LIST_LIMIT = 100;
+  function cleanClassNames(names){
+    var seen = {};
+    var clean = [];
+    (Array.isArray(names) ? names : []).forEach(function(name){
+      var trimmed = String(name == null ? '' : name).trim().replace(/\s+/g, ' ');
+      if (!trimmed) return;
+      var key = trimmed.toLowerCase();
+      if (seen[key]) return;
+      seen[key] = true;
+      if (clean.length < CLASS_LIST_LIMIT) clean.push(trimmed);
+    });
+    return clean;
+  }
+  function readClassList(){
+    var raw = null;
+    try { raw = localStorage.getItem(CLASS_LIST_KEY); } catch (e) { raw = null; }
+    if (!raw) return [];
+    try { return cleanClassNames(JSON.parse(raw)); } catch (e) { return []; }
+  }
+  function writeClassList(names){
+    try { localStorage.setItem(CLASS_LIST_KEY, JSON.stringify(cleanClassNames(names))); } catch (e) {}
+  }
+  function parseClassListInput(text){
+    return cleanClassNames(String(text || '').split(/[\n,;]+/));
+  }
+  function renderClassList(){
+    var names = readClassList();
+    var select = document.getElementById('classListSelect');
+    var ul = document.getElementById('classListNames');
+    var empty = document.getElementById('classListEmpty');
+    var clearBtn = document.getElementById('clearClassListBtn');
+    var count = document.getElementById('classListCount');
+    var input = document.getElementById('classListInput');
+    if (input) input.value = names.join('\n');
+    if (empty) empty.style.display = names.length ? 'none' : '';
+    if (clearBtn) clearBtn.style.display = names.length ? '' : 'none';
+    if (count) count.textContent = names.length
+      ? names.length + (names.length === 1 ? ' student' : ' students') + ' saved in this browser.'
+      : '';
+    if (select) {
+      var current = (document.getElementById('studentField').value || '').trim();
+      select.innerHTML = '';
+      var first = document.createElement('option');
+      first.value = '';
+      first.textContent = 'Choose a student...';
+      select.appendChild(first);
+      names.forEach(function(name){
+        var option = document.createElement('option');
+        option.value = name;
+        option.textContent = name;
+        select.appendChild(option);
+      });
+      select.value = names.indexOf(current) >= 0 ? current : '';
+      select.disabled = !names.length;
+    }
+    var useBtn = document.getElementById('useStudentBtn');
+    if (useBtn) useBtn.disabled = !names.length;
+    if (!ul) return;
+    ul.innerHTML = '';
+    names.forEach(function(name, index){
+      var item = document.createElement('li');
+      var label = document.createElement('span');
+      label.className = 'rubric-name';
+      label.textContent = name;
+      item.appendChild(label);
+      var use = document.createElement('button');
+      use.type = 'button';
+      use.className = 'load-btn use-student-btn';
+      use.textContent = 'Use';
+      use.addEventListener('click', function(){ pickStudentFromClassList(name); });
+      item.appendChild(use);
+      var remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'delete-btn remove-student-btn';
+      remove.textContent = 'Remove';
+      remove.addEventListener('click', function(){ removeStudentFromClassList(index); });
+      item.appendChild(remove);
+      ul.appendChild(item);
+    });
+  }
+  function pickStudentFromClassList(name){
+    var trimmed = String(name || '').trim();
+    if (!trimmed) return;
+    document.getElementById('studentField').value = trimmed;
+    var select = document.getElementById('classListSelect');
+    if (select) select.value = trimmed;
+    updateScore();
+    recordHistory();
+  }
+  function saveClassList(){
+    var input = document.getElementById('classListInput');
+    var names = parseClassListInput(input ? input.value : '');
+    writeClassList(names);
+    renderClassList();
+    var note = document.getElementById('saveNote');
+    if (note) note.textContent = names.length
+      ? 'Class list saved: ' + names.length + (names.length === 1 ? ' student' : ' students') + ' in this browser.'
+      : 'Class list cleared. No students are saved in this browser.';
+  }
+  function removeStudentFromClassList(index){
+    var names = readClassList();
+    var name = names[index];
+    if (!name) return;
+    if (!window.confirm('Remove "' + name + '" from the class list?')) return;
+    names.splice(index, 1);
+    writeClassList(names);
+    renderClassList();
+  }
+  function clearClassList(){
+    if (!readClassList().length) return;
+    if (!window.confirm('Clear the whole class list saved in this browser?')) return;
+    writeClassList([]);
+    renderClassList();
+    var note = document.getElementById('saveNote');
+    if (note) note.textContent = 'Class list cleared.';
+  }
   function applyRubric(data){
     if (!data || !Array.isArray(data.levels) || !data.levels.length ||
         !Array.isArray(data.criteria) || !data.criteria.length) return false;
@@ -1509,7 +1655,12 @@
   });
   renderColumnWidths();
   document.querySelectorAll('.level-points').forEach(bindPointsInput);
-  document.getElementById('studentField').addEventListener('input', updateScore);
+  document.getElementById('studentField').addEventListener('input', function(){
+    updateScore();
+    var select = document.getElementById('classListSelect');
+    var current = (document.getElementById('studentField').value || '').trim();
+    if (select) select.value = readClassList().indexOf(current) >= 0 ? current : '';
+  });
   document.getElementById('peerReviewer').addEventListener('input', updatePeerScore);
   document.querySelectorAll('.remove-level').forEach(function(btn){
     btn.addEventListener('click', function(){ removeLevel(btn.closest('th')); });
@@ -1652,6 +1803,18 @@
   var clearHistoryBtn = document.getElementById('clearHistoryBtn');
   if (clearHistoryBtn) clearHistoryBtn.addEventListener('click', clearVersionHistory);
   renderVersionHistory();
+  var saveClassListBtn = document.getElementById('saveClassListBtn');
+  if (saveClassListBtn) saveClassListBtn.addEventListener('click', saveClassList);
+  var clearClassListBtn = document.getElementById('clearClassListBtn');
+  if (clearClassListBtn) clearClassListBtn.addEventListener('click', clearClassList);
+  var classListSelect = document.getElementById('classListSelect');
+  if (classListSelect) classListSelect.addEventListener('change', function(){ pickStudentFromClassList(classListSelect.value); });
+  var useStudentBtn = document.getElementById('useStudentBtn');
+  if (useStudentBtn) useStudentBtn.addEventListener('click', function(){
+    var select = document.getElementById('classListSelect');
+    if (select) pickStudentFromClassList(select.value);
+  });
+  renderClassList();
 </script>
 </body>
 </html>
