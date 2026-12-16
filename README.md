@@ -199,6 +199,18 @@ Tested on 2026-12-10: turned grading mode on and picked the best box in every ro
 
 Tested on 2026-12-15: turned self-check on and picked one box in each row — the boxes turned teal and the total added up to 10 of 16 points (63%) with an encouraging message; moved a pick, cleared a row, and used Clear my picks to start over; typed in both reflection boxes, saved the rubric, and opened it again and the reflection stayed; checked the teal boxes and reflection in dark mode; switched to grading mode and back; and checked grading mode still picks boxes and scores 10 of 16 points (63%) as before. No problems found.
 
+## Peer review
+
+- Click **Peer review** above the grid, next to **Student self-check**, and let two students review each other's work. The button changes to **Exit peer review**, and a **Clear peer picks** button appears.
+- The reviewer writes their name in the **Reviewed by** box below the grid, then clicks one box in each row, picking the level that matches their partner's work best. The picked box turns purple. Clicking the purple box again clears that row, and **Clear peer picks** starts over.
+- A **Peer review** total appears below the grid as they pick — for example, "Peer review: Maria Santos by Juan Cruz" with "10 of 16 points (63%)". Weighted criteria count too, just like in grading mode. A short, encouraging message under the total changes with the score.
+- Under the total are two comment boxes: **One thing my partner did well** and **One kind suggestion for my partner**. Remind students to be kind, honest and specific — name exactly what was strong, and suggest one small, clear next step.
+- The reviewer name and comments are saved with the rubric. They come back when the rubric opens again, and they are kept in **My Rubrics** copies, **Version history**, and sharing links. **Undo** and **Redo** take a reviewer name or comment change back and forth.
+- The purple boxes, the total, the reviewer name and the comments print with the rubric while peer review is on, so each student can keep the feedback they received.
+- Peer review, grading mode and student self-check cannot be on at the same time: turning one on clears the other mode's picks. Adding or removing a row or column also clears the picks, but the reviewer name and comments stay.
+
+Tested on 2026-12-15: turned peer review on, typed a reviewer name and picked one box in each row — the boxes turned purple and the total added up to 10 of 16 points (63%) with the student and reviewer names and an encouraging message; moved a pick, cleared a row, and used Clear peer picks to start over; typed in both comment boxes, saved the rubric, and opened it again and the reviewer name and comments stayed; checked the purple boxes and comments in dark mode; switched to grading mode and student self-check and back; and checked both of those modes still pick boxes and score as before. No problems found.
+
 ## Comment box
 
 - Under each criterion name there is a comment box — a short note about this student on that criterion, for example "Great progress on explaining ideas — keep practising the examples."
@@ -256,7 +268,7 @@ Tested on 2026-12-12: changed the rubric title and clicked Save rubric, changed 
 
 - The **Undo** and **Redo** buttons are above the grid, next to **Grading mode**.
 - Click **Undo** to take back your last change, and **Redo** to bring that change back. The page remembers up to 50 steps, so you can click Undo more than once to go further back.
-- Undo and redo work for typing in the title, subject, class, teacher and student name boxes, criterion names, comment boxes, level names and points, and the boxes in the grid. They also work for adding or removing rows and columns, for moving a criterion row to a new place in the order, for changing a column width, for changing the level names, for changing a criterion weight, for changing a scoring guide, and for changing a student self-check reflection.
+- Undo and redo work for typing in the title, subject, class, teacher and student name boxes, criterion names, comment boxes, level names and points, and the boxes in the grid. They also work for adding or removing rows and columns, for moving a criterion row to a new place in the order, for changing a column width, for changing the level names, for changing a criterion weight, for changing a scoring guide, for changing a student self-check reflection, and for changing a peer review reviewer name or comment.
 - Loading a template, opening a rubric from **My Rubrics**, or restoring a version from **Version history** can also be undone, if you opened the wrong one by mistake.
 - The buttons are greyed out when there is nothing to undo or redo.
 - If you undo a change and then make a new change, **Redo** is cleared — the change you undid cannot be brought back after that, so check before you start typing again.

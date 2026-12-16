@@ -115,7 +115,13 @@
   td.picked textarea{background:transparent}
   td.self-picked{background:#dff3f0;box-shadow:inset 0 0 0 2px #1f7a6d}
   td.self-picked textarea{background:transparent}
-  table.grading td,table.self-assessing td{cursor:pointer}
+  td.peer-picked{background:#ece4f7;box-shadow:inset 0 0 0 2px #6d4c9f}
+  td.peer-picked textarea{background:transparent}
+  table.grading td,table.self-assessing td,table.peer-reviewing td{cursor:pointer}
+  .peer-review{margin-top:14px}
+  .peer-review .peer-reviewer{margin-bottom:12px}
+  .peer-review label{display:block;font-weight:600;color:var(--burgundy);margin-bottom:6px}
+  .peer-review input[type="text"]{width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
   .self-reflection{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
   .self-reflection label{display:block;font-weight:600;color:var(--burgundy);margin-bottom:6px}
   .self-reflection textarea{width:100%;box-sizing:border-box;min-height:64px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
@@ -190,6 +196,8 @@
   body.dark .rubrics-list .delete-btn,body.dark .rubrics-list .duplicate-btn{background:#2e2933;color:var(--ink)}
   body.dark td.picked{background:#4a3d16}
   body.dark td.self-picked{background:#173f3a}
+  body.dark td.peer-picked{background:#3a2d52}
+  body.dark .peer-review input[type="text"]{background:#2e2933;color:var(--ink)}
   body.dark .self-reflection textarea{background:#2e2933;color:var(--ink)}
   body.dark tbody th .remove-btn{color:#f3d27a;border-color:#f3d27a}
   body.dark .drag-handle{color:#f3d27a;border-color:#f3d27a}
@@ -203,6 +211,7 @@
     body.dark tbody th{background:#faf7f0}
     body.dark td.picked{background:#fdf3d7}
     body.dark td.self-picked{background:#dff3f0}
+    body.dark td.peer-picked{background:#ece4f7}
     .wrap{max-width:none;padding:0}
     .card{border:none;box-shadow:none;padding:0;margin-bottom:14px}
     .no-print{display:none !important}
@@ -211,7 +220,7 @@
     .width-tools{display:none !important}
     input[type="text"],input[type="number"],textarea{border:none;padding:2px}
     thead th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    td.picked,td.self-picked{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    td.picked,td.self-picked,td.peer-picked{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .total strong{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     @page{size:landscape;margin:12mm}
   }
@@ -305,6 +314,8 @@
       <button type="button" id="clearPicksBtn" style="display:none">Clear picks</button>
       <button type="button" id="selfAssessmentBtn">Student self-check</button>
       <button type="button" id="clearSelfBtn" style="display:none">Clear my picks</button>
+      <button type="button" id="peerReviewBtn">Peer review</button>
+      <button type="button" id="clearPeerBtn" style="display:none">Clear peer picks</button>
       <button type="button" id="undoBtn" disabled>Undo</button>
       <button type="button" id="redoBtn" disabled>Redo</button>
     </div>
@@ -327,6 +338,7 @@
     <p class="hint no-print" id="scoringGuideHint">Not sure what each level should look like? Each level column has a small scoring guide box under its name and points. Write a short line in each box to help you and your students see what work at that level looks like. Your guides print at the top of each column and are saved with the rubric. Leave a box blank if you do not want a guide for that level, and a new level starts with an empty guide box. Changed a guide by mistake? Click Undo to take it back.</p>
     <p class="hint no-print" id="gradingHint" style="display:none">Grading mode is on. Click one box in each row to choose the level for this student. Click the gold box again to clear that row, or click Clear picks to start over. Your total appears below the grid as you pick, and your grade shows under the total as a letter, a word, and Pass or Fail. If you typed the student's name above, it shows next to the total. The comment box under each criterion name still works in grading mode — click it to type a note, and it will not pick a box. Adding or removing a row or column clears your picks.</p>
     <p class="hint no-print" id="selfHint" style="display:none">Your turn to check your own work! Click one box in each row — pick the level that matches your work best, and your box turns teal. Click the teal box again to clear that row, or click Clear my picks to start over. Your total appears below the grid as you pick. Then, in the two boxes below the grid, write one thing you did well and one thing you will improve next time. Your writing is saved with the rubric and prints with it. Adding or removing a row or column clears your picks.</p>
+    <p class="hint no-print" id="peerHint" style="display:none">Time to review your partner's work — be kind and honest! First, write your name in the Reviewed by box below the grid. Then click one box in each row — pick the level that matches your partner's work best, and your box turns purple. Click the purple box again to clear that row, or click Clear peer picks to start over. Your partner's total appears below the grid as you pick. Then, in the two boxes below the grid, write one thing your partner did well and one kind suggestion to help them improve. Adding or removing a row or column clears your picks.</p>
     <table id="rubricTable" aria-label="Rubric grid">
       <colgroup id="rubricCols"><col><col><col><col><col></colgroup>
       <thead>
@@ -419,6 +431,27 @@
       <div>
         <label for="selfImprove">One thing I will improve next time</label>
         <textarea id="selfImprove" placeholder="Next time, I will... (for example: check my work before I finish.)"></textarea>
+      </div>
+    </div>
+    <div class="total score" id="peerScoreResult" style="display:none">
+      <span id="peerScoreLabel">Peer review</span>
+      <strong><span id="peerPickedScore">0</span> of <span id="peerPickedMax">16</span> points (<span id="peerPickedPct">0</span>%)</strong>
+    </div>
+    <p class="hint" id="peerMessage" style="display:none" aria-live="polite"></p>
+    <div class="peer-review" id="peerReview" style="display:none">
+      <div class="peer-reviewer">
+        <label for="peerReviewer">Reviewed by</label>
+        <input type="text" id="peerReviewer" placeholder="Write your name here (for example: Juan Cruz)">
+      </div>
+      <div class="self-reflection">
+        <div>
+          <label for="peerDidWell">One thing my partner did well</label>
+          <textarea id="peerDidWell" placeholder="My partner did well when... (for example: they explained their ideas clearly.)"></textarea>
+        </div>
+        <div>
+          <label for="peerSuggestion">One kind suggestion for my partner</label>
+          <textarea id="peerSuggestion" placeholder="One kind suggestion is... (for example: add one more example to make it even stronger.)"></textarea>
+        </div>
       </div>
     </div>
     <p class="hint no-print">The maximum score is the highest level points times the weights of all the criteria added together (with every weight at 1, that is the number of criteria times the highest level points). Change any points box and it updates right away. Use + Add criterion to add a row and + Add level to add a column. Each row and column has its own Remove button, and at least one row and one column always stay. Each row has a comment box under its name for a short note about this student on that criterion — it prints with the rubric and is saved with it.</p>
@@ -532,6 +565,7 @@
     var gradeResult = document.getElementById('gradeResult');
     if (gradeResult) gradeResult.style.display = gradingMode ? '' : 'none';
     updateSelfScore();
+    updatePeerScore();
     var name = (document.getElementById('studentField').value || '').trim();
     var label = document.getElementById('scoreLabel');
     if (label) label.textContent = name ? 'Student score: ' + name : 'Student score';
@@ -593,6 +627,45 @@
       else message.textContent = 'Keep going — everyone improves step by step. Choose one small thing below to work on first.';
     }
   }
+  function updatePeerScore(){
+    var result = document.getElementById('peerScoreResult');
+    if (!result) return;
+    result.style.display = peerReviewMode ? '' : 'none';
+    var message = document.getElementById('peerMessage');
+    if (message) message.style.display = peerReviewMode ? '' : 'none';
+    var section = document.getElementById('peerReview');
+    if (section) section.style.display = peerReviewMode ? '' : 'none';
+    var student = (document.getElementById('studentField').value || '').trim();
+    var reviewerBox = document.getElementById('peerReviewer');
+    var reviewer = reviewerBox ? (reviewerBox.value || '').trim() : '';
+    var label = document.getElementById('peerScoreLabel');
+    if (label) {
+      if (student && reviewer) label.textContent = 'Peer review: ' + student + ' by ' + reviewer;
+      else if (student) label.textContent = 'Peer review: ' + student;
+      else if (reviewer) label.textContent = 'Peer review by ' + reviewer;
+      else label.textContent = 'Peer review';
+    }
+    if (!peerReviewMode) return;
+    var max = parseFloat(document.getElementById('maxScore').textContent) || 0;
+    var total = 0;
+    var headerCells = table.querySelectorAll('thead tr th');
+    body.querySelectorAll('td.peer-picked').forEach(function(td){
+      var th = headerCells[td.cellIndex];
+      var input = th ? th.querySelector('.level-points') : null;
+      total += (input ? (parseFloat(input.value) || 0) : 0) * criterionWeight(td.parentNode);
+    });
+    var pct = max > 0 ? Math.round(total / max * 100) : 0;
+    document.getElementById('peerPickedScore').textContent = formatPoints(total);
+    document.getElementById('peerPickedMax').textContent = formatPoints(max);
+    document.getElementById('peerPickedPct').textContent = pct;
+    if (message) {
+      var picks = body.querySelectorAll('td.peer-picked').length;
+      if (!picks) message.textContent = 'Start by picking one box in each row for your partner — you can do it!';
+      else if (pct >= 80) message.textContent = 'Wonderful work from your partner! Tell them what stood out most.';
+      else if (pct >= 50) message.textContent = 'Good work from your partner! Name one strength and one kind next step.';
+      else message.textContent = 'Be kind and specific — one strength and one small next step will help your partner most.';
+    }
+  }
   function updateRemoveButtons(){
     var canRemoveLevel = levelCount() > 1;
     document.querySelectorAll('.remove-level').forEach(function(btn){
@@ -608,6 +681,7 @@
   }
   var gradingMode = false;
   var selfAssessmentMode = false;
+  var peerReviewMode = false;
   function clearPicks(){
     body.querySelectorAll('td.picked').forEach(function(td){
       td.classList.remove('picked');
@@ -620,9 +694,16 @@
     });
     updateSelfScore();
   }
+  function clearPeerPicks(){
+    body.querySelectorAll('td.peer-picked').forEach(function(td){
+      td.classList.remove('peer-picked');
+    });
+    updatePeerScore();
+  }
   function clearAllPicks(){
     body.querySelectorAll('td.picked').forEach(function(td){ td.classList.remove('picked'); });
     body.querySelectorAll('td.self-picked').forEach(function(td){ td.classList.remove('self-picked'); });
+    body.querySelectorAll('td.peer-picked').forEach(function(td){ td.classList.remove('peer-picked'); });
     updateScore();
   }
   function togglePick(td){
@@ -651,11 +732,25 @@
     td.classList.add('self-picked');
     updateSelfScore();
   }
+  function togglePeerPick(td){
+    if (!td) return;
+    if (td.classList.contains('peer-picked')) {
+      td.classList.remove('peer-picked');
+      updatePeerScore();
+      return;
+    }
+    Array.prototype.forEach.call(td.parentNode.querySelectorAll('td'), function(cell){
+      cell.classList.remove('peer-picked');
+    });
+    td.classList.add('peer-picked');
+    updatePeerScore();
+  }
   function refreshPickingMode(){
     table.classList.toggle('grading', gradingMode);
     table.classList.toggle('self-assessing', selfAssessmentMode);
+    table.classList.toggle('peer-reviewing', peerReviewMode);
     body.querySelectorAll('td textarea').forEach(function(area){
-      area.readOnly = gradingMode || selfAssessmentMode;
+      area.readOnly = gradingMode || selfAssessmentMode || peerReviewMode;
     });
     var btn = document.getElementById('gradingModeBtn');
     if (btn) btn.textContent = gradingMode ? 'Exit grading mode' : 'Grading mode';
@@ -669,11 +764,21 @@
     if (clearSelfBtn) clearSelfBtn.style.display = selfAssessmentMode ? '' : 'none';
     var selfHint = document.getElementById('selfHint');
     if (selfHint) selfHint.style.display = selfAssessmentMode ? '' : 'none';
+    var peerBtn = document.getElementById('peerReviewBtn');
+    if (peerBtn) peerBtn.textContent = peerReviewMode ? 'Exit peer review' : 'Peer review';
+    var clearPeerBtn = document.getElementById('clearPeerBtn');
+    if (clearPeerBtn) clearPeerBtn.style.display = peerReviewMode ? '' : 'none';
+    var peerHint = document.getElementById('peerHint');
+    if (peerHint) peerHint.style.display = peerReviewMode ? '' : 'none';
   }
   function setGradingMode(on){
     if (on && selfAssessmentMode) {
       selfAssessmentMode = false;
       body.querySelectorAll('td.self-picked').forEach(function(td){ td.classList.remove('self-picked'); });
+    }
+    if (on && peerReviewMode) {
+      peerReviewMode = false;
+      body.querySelectorAll('td.peer-picked').forEach(function(td){ td.classList.remove('peer-picked'); });
     }
     gradingMode = !!on;
     refreshPickingMode();
@@ -685,17 +790,36 @@
       gradingMode = false;
       body.querySelectorAll('td.picked').forEach(function(td){ td.classList.remove('picked'); });
     }
+    if (on && peerReviewMode) {
+      peerReviewMode = false;
+      body.querySelectorAll('td.peer-picked').forEach(function(td){ td.classList.remove('peer-picked'); });
+    }
     selfAssessmentMode = !!on;
     refreshPickingMode();
     if (!selfAssessmentMode) clearSelfPicks();
     updateScore();
   }
+  function setPeerReviewMode(on){
+    if (on && gradingMode) {
+      gradingMode = false;
+      body.querySelectorAll('td.picked').forEach(function(td){ td.classList.remove('picked'); });
+    }
+    if (on && selfAssessmentMode) {
+      selfAssessmentMode = false;
+      body.querySelectorAll('td.self-picked').forEach(function(td){ td.classList.remove('self-picked'); });
+    }
+    peerReviewMode = !!on;
+    refreshPickingMode();
+    if (!peerReviewMode) clearPeerPicks();
+    updateScore();
+  }
   body.addEventListener('click', function(e){
-    if (!gradingMode && !selfAssessmentMode) return;
+    if (!gradingMode && !selfAssessmentMode && !peerReviewMode) return;
     var td = e.target.closest ? e.target.closest('td') : null;
     if (!td) return;
     if (gradingMode) togglePick(td);
-    else toggleSelfPick(td);
+    else if (selfAssessmentMode) toggleSelfPick(td);
+    else togglePeerPick(td);
   });
   var draggedRow = null;
   function makeDragHandle(){
@@ -813,7 +937,7 @@
       var cell = document.createElement('td');
       var area = document.createElement('textarea');
       area.placeholder = 'Describe this level';
-      area.readOnly = gradingMode || selfAssessmentMode;
+      area.readOnly = gradingMode || selfAssessmentMode || peerReviewMode;
       cell.appendChild(area);
       row.appendChild(cell);
     }
@@ -874,7 +998,7 @@
       var cell = document.createElement('td');
       var area = document.createElement('textarea');
       area.placeholder = 'Describe this level';
-      area.readOnly = gradingMode || selfAssessmentMode;
+      area.readOnly = gradingMode || selfAssessmentMode || peerReviewMode;
       cell.appendChild(area);
       row.appendChild(cell);
     });
@@ -939,6 +1063,11 @@
       selfReflection: {
         didWell: document.getElementById('selfDidWell').value,
         improve: document.getElementById('selfImprove').value
+      },
+      peerReview: {
+        reviewer: document.getElementById('peerReviewer').value,
+        didWell: document.getElementById('peerDidWell').value,
+        suggestion: document.getElementById('peerSuggestion').value
       },
       levels: levels,
       columnWidths: columnWidths.slice(),
@@ -1069,6 +1198,10 @@
     var savedReflection = (data.selfReflection && typeof data.selfReflection === 'object') ? data.selfReflection : {};
     document.getElementById('selfDidWell').value = savedReflection.didWell || '';
     document.getElementById('selfImprove').value = savedReflection.improve || '';
+    var savedPeer = (data.peerReview && typeof data.peerReview === 'object') ? data.peerReview : {};
+    document.getElementById('peerReviewer').value = savedPeer.reviewer || '';
+    document.getElementById('peerDidWell').value = savedPeer.didWell || '';
+    document.getElementById('peerSuggestion').value = savedPeer.suggestion || '';
     var headerCells = table.querySelectorAll('thead tr th:not(:first-child)');
     data.levels.forEach(function(level, i){
       var th = headerCells[i];
@@ -1377,6 +1510,7 @@
   renderColumnWidths();
   document.querySelectorAll('.level-points').forEach(bindPointsInput);
   document.getElementById('studentField').addEventListener('input', updateScore);
+  document.getElementById('peerReviewer').addEventListener('input', updatePeerScore);
   document.querySelectorAll('.remove-level').forEach(function(btn){
     btn.addEventListener('click', function(){ removeLevel(btn.closest('th')); });
   });
@@ -1389,7 +1523,7 @@
   document.addEventListener('input', function(e){
     var t = e.target;
     if (!t || !t.matches) return;
-    if (t.matches('#rubricTitle, #subjectField, #classField, #teacherField, #studentField, .level-name, .level-points, .level-guide, .criterion-name, .criterion-weight, .criterion-comment, #selfDidWell, #selfImprove, #rubricBody td textarea')) {
+    if (t.matches('#rubricTitle, #subjectField, #classField, #teacherField, #studentField, .level-name, .level-points, .level-guide, .criterion-name, .criterion-weight, .criterion-comment, #selfDidWell, #selfImprove, #peerReviewer, #peerDidWell, #peerSuggestion, #rubricBody td textarea')) {
       if (t.matches('.criterion-weight')) recalc();
       scheduleHistory();
     }
@@ -1410,6 +1544,8 @@
   document.getElementById('clearPicksBtn').addEventListener('click', clearPicks);
   document.getElementById('selfAssessmentBtn').addEventListener('click', function(){ setSelfAssessmentMode(!selfAssessmentMode); });
   document.getElementById('clearSelfBtn').addEventListener('click', clearSelfPicks);
+  document.getElementById('peerReviewBtn').addEventListener('click', function(){ setPeerReviewMode(!peerReviewMode); });
+  document.getElementById('clearPeerBtn').addEventListener('click', clearPeerPicks);
   document.getElementById('saveRubricBtn').addEventListener('click', function(){ saveRubric(true); });
 
   function pdfFileTitle(){
