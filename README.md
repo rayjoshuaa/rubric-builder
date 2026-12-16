@@ -49,6 +49,16 @@ Tested on 2026-12-16: typed student names one on each line with a repeated name 
 
 Tested on 2026-12-16: saved a class list with a few students, built the bulk table, picked levels for two students and their totals, percentages and grades were right, left one student partly picked and no grade showed yet, checked the summary count and class average, added a student row and typed a name, removed one row, opened the page again and the table was still there, changed a criterion weight and the bulk totals updated, checked the section in dark mode, and checked grading mode still works. No problems found.
 
+## Export grades as CSV
+
+- Build and grade your table in the **Bulk grading** section first (see above), then click **Export grades as CSV**. The button sits with **Build from class list** and **Add student**, and it appears only while a bulk table exists — clear the table and the button disappears again.
+- A spreadsheet file downloads to your device. Open it in Excel, or upload it to Google Sheets, and your grades are ready to sort, share with your records, or keep for report cards.
+- The first row is the header: **Student**, one column for each criterion in your rubric, then **Total**, **Maximum**, **%** and **Grade**. Under it there is one row for each student, showing the level picked for every criterion with its points, for example "Excellent (4)".
+- Totals, percentages and grades match the bulk table, weights included. A student you have only partly graded still exports, with blanks where no level is picked yet and no grade until every criterion is picked. A name with a comma in it still sits safely in one cell.
+- The file name comes from your rubric title: a rubric called "Science Project" gives you `science-project-grades.csv`, and a blank title gives you `rubric-grades.csv`. A note on the page confirms the export and how many students were in it.
+
+Tested on 2026-12-16: saved a class list, built the bulk table, graded two students fully and left one partly picked, exported the grades and checked the downloaded file — the header row, each student's levels, totals, percentages and grades matched the table, the partly picked student had blanks and no grade, and a name with a comma stayed in one cell; changed the rubric title and the file name changed with it; cleared the bulk table and the export button disappeared; and checked the section in dark mode. No problems found.
+
 ## How the maximum score works
 
 The maximum score is the points of the highest level times the weights of all the criteria added together. With every weight at 1, that is simply the number of criteria times the highest level points: for example, 4 criteria with a top level worth 4 points gives a maximum score of 16 points. Change any points box or any weight and the total updates right away. See **Weighted criteria** below for how to make one criterion count more or less than the others.
