@@ -167,6 +167,18 @@ Tested on 2026-12-07: saved two copies with different names, opened each one bac
 
 Tested on 2026-12-11: saved a copy of the starting rubric, clicked Duplicate and "Assessment Rubric (copy)" appeared right below it, clicked Duplicate on the original again and "Assessment Rubric (copy 2)" appeared, opened the copy and the title and grid came back right, deleted a copy and the original was still there, and the original's saved title and criteria were untouched. No problems found.
 
+## Search my rubrics
+
+- When you have at least one saved copy, a **Search my rubrics** box appears at the top of the **My Rubrics** section. If you have no saved copies yet, the box stays hidden.
+- Type in the box and the list filters by name as you type, so only the rubrics whose name contains what you typed stay on show.
+- Capital letters do not matter, extra spaces at the start or end of what you type are ignored, and you only need part of the name — typing "essay" finds "Essay Writing Rubric" and "Final Essay Rubric" alike. A rubric with no name is listed as "Untitled rubric", so searching for "untitled" finds it.
+- A note under the box tells you how many rubrics match your search.
+- If no saved rubric has what you typed in its name, the page says so and suggests trying a shorter word or clicking **Clear search**. The "no saved rubrics yet" message stays hidden, because your rubrics are still there — they just do not match.
+- A **Clear search** button appears while you are searching. Click it to clear the box and bring the full list back.
+- Searching never deletes anything. It only hides the rubrics that do not match, and **Open**, **Duplicate**, and **Delete** on a rubric you found by searching still act on that exact rubric.
+
+Tested on 2026-12-17: saved three rubrics with different names, searched for part of one name and only the matching rubrics stayed, tried capital letters and extra spaces, searched for a word no rubric has and saw the no-match message, clicked Clear search and the full list came back, opened a rubric from a filtered list and the right rubric loaded, and checked the section in dark mode. No problems found.
+
 ## Templates gallery
 
 - The gallery is under **Start from a template**, below the rubric. It shows one card for each ready-made template.
