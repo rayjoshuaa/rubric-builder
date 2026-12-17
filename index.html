@@ -95,6 +95,13 @@
   .rubrics-list .duplicate-btn:hover{background:#f3f3f3}
   .rubrics-list .delete-btn:hover{background:#f7ecee}
   .rubrics-empty{color:var(--muted);font-size:14px;margin:12px 0 0}
+  .rubric-search{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:14px}
+  .rubric-search .rubric-search-field{flex:1;min-width:220px}
+  .rubric-search input[type="search"]{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+  .rubric-search button{font:inherit;font-size:14px;cursor:pointer;background:#fff;color:var(--burgundy);border:1px solid var(--burgundy);border-radius:8px;padding:8px 14px}
+  .rubric-search button:hover{background:#f7ecee}
+  body.dark .rubric-search input[type="search"]{background:#2e2933;color:var(--ink)}
+  body.dark .rubric-search button{background:#2e2933;color:#f3d27a;border-color:#f3d27a}
   .rubrics-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
   .rubrics-head h2{margin:0;font-size:20px;color:var(--burgundy)}
   .rubrics-head button{
@@ -287,9 +294,19 @@
       <h2>My Rubrics</h2>
       <button type="button" id="saveCopyBtn">Save a copy of this rubric</button>
     </div>
+    <div class="rubric-search" id="rubricSearchRow" style="display:none">
+      <div class="rubric-search-field">
+        <label for="rubricSearchInput">Search my rubrics</label>
+        <input type="search" id="rubricSearchInput" placeholder="Type part of a rubric name" autocomplete="off">
+      </div>
+      <button type="button" id="clearRubricSearchBtn" style="display:none">Clear search</button>
+    </div>
+    <p id="rubricSearchNote" class="hint" aria-live="polite" style="display:none"></p>
     <p id="myRubricsEmpty" class="rubrics-empty">You have no saved rubrics yet. When you like this rubric, click "Save a copy of this rubric" above to keep it here, and open it again any time.</p>
+    <p id="myRubricsNoMatch" class="rubrics-empty" style="display:none"></p>
     <ul id="myRubricsList" class="rubrics-list"></ul>
     <p class="hint">Saved copies stay in this browser only. Open one to work on it again, click Duplicate to make a copy of it, or delete one you no longer need.</p>
+    <p class="hint" id="rubricSearchHint">Looking for one rubric in a long list? Type in the <strong>Search my rubrics</strong> box above and your saved rubrics are filtered by name as you type. Capital letters do not matter, and you only need part of the name — for example, typing <strong>essay</strong> finds every rubric with "essay" in its name. The note under the box tells you how many rubrics match. Click <strong>Clear search</strong> to bring the full list back. Searching only hides the rubrics that do not match — it never deletes anything.</p>
   </section>
 
   <section class="card no-print" aria-label="Version history">
@@ -1899,18 +1916,31 @@
   function writeMyRubrics(list){
     try { localStorage.setItem(LIST_KEY, JSON.stringify(list)); } catch (e) {}
   }
+  function rubricSearchQuery(){
+    var input = document.getElementById('rubricSearchInput');
+    return input ? input.value.trim().toLowerCase() : '';
+  }
   function renderMyRubrics(){
     var list = readMyRubrics();
     var ul = document.getElementById('myRubricsList');
     var empty = document.getElementById('myRubricsEmpty');
     if (!ul) return;
+    var query = rubricSearchQuery();
+    var row = document.getElementById('rubricSearchRow');
+    if (row) row.style.display = list.length ? '' : 'none';
+    var clearBtn = document.getElementById('clearRubricSearchBtn');
+    if (clearBtn) clearBtn.style.display = query ? '' : 'none';
     ul.innerHTML = '';
     if (empty) empty.style.display = list.length ? 'none' : '';
+    var shown = 0;
     list.forEach(function(entry, index){
+      var entryName = entry.name || 'Untitled rubric';
+      if (query && entryName.toLowerCase().indexOf(query) === -1) return;
+      shown++;
       var item = document.createElement('li');
       var name = document.createElement('span');
       name.className = 'rubric-name';
-      name.textContent = entry.name || 'Untitled rubric';
+      name.textContent = entryName;
       item.appendChild(name);
       var date = document.createElement('span');
       date.className = 'rubric-date';
@@ -1936,6 +1966,29 @@
       item.appendChild(del);
       ul.appendChild(item);
     });
+    var note = document.getElementById('rubricSearchNote');
+    if (note) {
+      if (query && list.length) {
+        note.textContent = shown === 1
+          ? '1 rubric matches your search.'
+          : shown + ' rubrics match your search.';
+        note.style.display = '';
+      } else {
+        note.textContent = '';
+        note.style.display = 'none';
+      }
+    }
+    var noMatch = document.getElementById('myRubricsNoMatch');
+    if (noMatch) {
+      if (query && list.length && shown === 0) {
+        var input = document.getElementById('rubricSearchInput');
+        noMatch.textContent = 'No saved rubric has "' + (input ? input.value.trim() : '') + '" in its name. Try a shorter word, or click Clear search to see all your rubrics again.';
+        noMatch.style.display = '';
+      } else {
+        noMatch.textContent = '';
+        noMatch.style.display = 'none';
+      }
+    }
   }
   function saveCopyRubric(){
     var data = collectRubric();
@@ -2215,6 +2268,14 @@
   renderTemplateGallery();
   var saveCopyBtn = document.getElementById('saveCopyBtn');
   if (saveCopyBtn) saveCopyBtn.addEventListener('click', saveCopyRubric);
+  var rubricSearchInput = document.getElementById('rubricSearchInput');
+  if (rubricSearchInput) rubricSearchInput.addEventListener('input', renderMyRubrics);
+  var clearRubricSearchBtn = document.getElementById('clearRubricSearchBtn');
+  if (clearRubricSearchBtn) clearRubricSearchBtn.addEventListener('click', function(){
+    var input = document.getElementById('rubricSearchInput');
+    if (input) { input.value = ''; input.focus(); }
+    renderMyRubrics();
+  });
   recalc();
   updateRemoveButtons();
   if (!loadSharedRubric()) loadSavedRubric();

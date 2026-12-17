@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 34 of 48 — Rubric search (find a rubric by name)
 - **Branch:** `pair/34-rubric-search`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added a **Search my rubrics** box in the My Rubrics section (shown when at least one rubric is saved there). Typing filters the saved rubrics by name as you type: capital letters do not matter, extra spaces at the start or end are ignored, and only part of the name is needed (a rubric with no name matches "untitled"). A note under the box says how many rubrics match, a **Clear search** button appears while searching and brings the full list back, and when nothing matches the page says so and suggests a shorter word or Clear search, while the "no saved rubrics yet" message stays hidden. Searching never deletes anything, and Open, Duplicate and Delete on a filtered row still act on that exact rubric. Verified locally: 22 jsdom tests pass (search box and draft hint present, all shown at first, filter by part of a name, capital letters, spaces, match counts for one and many, no-match message, clear search restores the list, filtered Duplicate/Delete/Open act on the right rubric, search box hidden when no rubrics are saved, untitled match).
 - **Rica's part (to do):**
   1. Rewrite the "Draft:" hint under the My Rubrics section (the rubricSearchHint line) in plain, friendly teacher words: type in the Search my rubrics box to filter your saved rubrics by name as you type, capital letters do not matter, you only need part of the name, the note under the box says how many match, Clear search brings the full list back, and searching never deletes anything. Leave no "Draft:" in the search wording.
