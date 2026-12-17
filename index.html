@@ -334,6 +334,8 @@
       <button type="button" id="buildBulkBtn">Build from class list</button>
       <button type="button" id="addBulkRowBtn">Add student</button>
       <button type="button" id="exportCsvBtn" style="display:none">Export grades as CSV</button>
+      <button type="button" id="importCsvBtn">Import grades from CSV</button>
+      <input type="file" id="importCsvFile" accept=".csv,text/csv" style="display:none" aria-label="Choose a grades CSV file to import">
     </div>
     <div class="bulk-table-wrap" id="bulkTableWrap" style="display:none">
       <table class="bulk-table" id="bulkTable" aria-label="Bulk grading table">
@@ -343,6 +345,7 @@
     </div>
     <p id="bulkSummary" class="hint" aria-live="polite" style="display:none">How many students are fully graded, and the class average, will show here once you build the table.</p>
     <p class="hint no-print" id="bulkHint">Click <strong>Build from class list</strong> to make the table, then pick one level for each student in each criterion column. Each student’s total, percentage and grade update as you pick, and weights and level points count the same way as in grading mode. Use <strong>Add student</strong> for one more blank row, or <strong>Remove</strong> to take a row off. Building again refreshes the names and criterion columns and keeps the picks it can match. Your bulk grades stay in this browser only — they are not saved inside the rubric and are not sent in a sharing link. <strong>Clear bulk grades</strong> removes the whole table.</p>
+    <p class="hint no-print" id="importCsvHint">Already have grades in a spreadsheet? Click <strong>Import grades from CSV</strong> and choose a grades file you exported earlier, or one you saved as CSV from Excel or Google Sheets, to bring your students and their picked levels back into the table above. The first row needs to be the header row, with <strong>Student</strong> first and then one column for each criterion. Each cell can hold a level name like Excellent, a level with its points like Excellent (4), or just the points number. Blank cells stay unpicked, so a partly graded student comes back partly graded. The Total, Maximum, % and Grade columns are ignored — they are worked out again here from the levels picked. Importing replaces the table above, and you will be asked to confirm first.</p>
     <p class="hint no-print" id="exportCsvHint">Want these grades in a spreadsheet? Build the table above and grade your students first, then click <strong>Export grades as CSV</strong> to download a file you can open in Excel or Google Sheets. There is one row for each student, with the level picked for every criterion, plus the total, maximum, percentage and grade. A student you have only partly graded still goes in the file, with blanks where no level is picked yet and no grade. The file name comes from your rubric title.</p>
   </section>
 
@@ -1622,6 +1625,110 @@
     setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
     if (note) note.textContent = 'Grades exported as ' + fileName + ' (' + bulkStudents.length + (bulkStudents.length === 1 ? ' student' : ' students') + ').';
   }
+
+  function parseCsv(text){
+    var rows = [];
+    var row = [];
+    var cell = '';
+    var quoted = false;
+    var src = String(text || '').replace(/^\ufeff/, '');
+    for (var i = 0; i < src.length; i++) {
+      var ch = src[i];
+      if (quoted) {
+        if (ch === '"') {
+          if (src[i + 1] === '"') { cell += '"'; i++; }
+          else quoted = false;
+        } else cell += ch;
+      } else if (ch === '"') {
+        quoted = true;
+      } else if (ch === ',') {
+        row.push(cell); cell = '';
+      } else if (ch === '\n' || ch === '\r') {
+        if (ch === '\r' && src[i + 1] === '\n') i++;
+        row.push(cell); cell = '';
+        rows.push(row); row = [];
+      } else cell += ch;
+    }
+    if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+    return rows.filter(function(r){
+      return r.some(function(c){ return String(c).trim() !== ''; });
+    });
+  }
+  function levelIndexFromCell(value, levels){
+    var text = String(value || '').trim();
+    if (!text) return {index: null, matched: true};
+    var nameOnly = text.replace(/\s*\([^)]*\)\s*$/, '').trim().toLowerCase();
+    for (var i = 0; i < levels.length; i++) {
+      if (levels[i].name.trim().toLowerCase() === nameOnly) return {index: i, matched: true};
+    }
+    var num = parseFloat(text);
+    if (!isNaN(num) && /^-?\d+(\.\d+)?$/.test(text)) {
+      for (var j = 0; j < levels.length; j++) {
+        if (levels[j].points === num) return {index: j, matched: true};
+      }
+    }
+    return {index: null, matched: false};
+  }
+  function importGradesCsvText(text){
+    var note = document.getElementById('saveNote');
+    var rows = parseCsv(text);
+    if (rows.length < 2) {
+      if (note) note.textContent = 'That file has no student rows to import. Export grades as CSV first, or check the file has a header row and one row per student.';
+      return false;
+    }
+    var header = rows[0].map(function(c){ return String(c).trim(); });
+    var fileCriteria = header.slice(1);
+    while (fileCriteria.length && ['total','maximum','%','grade'].indexOf(fileCriteria[fileCriteria.length - 1].toLowerCase()) >= 0) {
+      fileCriteria.pop();
+    }
+    var criteria = currentCriteriaNames();
+    var levels = currentLevels();
+    var columnFor = criteria.map(function(criterion, colIndex){
+      var wanted = criterion.trim().toLowerCase();
+      for (var i = 0; i < fileCriteria.length; i++) {
+        if (fileCriteria[i].toLowerCase() === wanted) return i + 1;
+      }
+      return fileCriteria.length === criteria.length ? colIndex + 1 : -1;
+    });
+    var unmatched = 0;
+    var students = [];
+    rows.slice(1).forEach(function(r){
+      var name = String(r[0] || '').trim();
+      var picks = criteria.map(function(_, colIndex){
+        var col = columnFor[colIndex];
+        var result = levelIndexFromCell(col >= 0 ? r[col] : '', levels);
+        if (!result.matched) unmatched++;
+        return result.index;
+      });
+      if (!name && picks.every(function(pick){ return pick === null; })) return;
+      students.push({name: name, picks: picks});
+    });
+    if (!students.length) {
+      if (note) note.textContent = 'No students could be read from that file. Check the first column holds student names.';
+      return false;
+    }
+    bulkCriteria = criteria;
+    bulkStudents = students.slice(0, 200);
+    writeBulkGrades();
+    renderBulk();
+    if (note) {
+      note.textContent = 'Imported grades for ' + bulkStudents.length + (bulkStudents.length === 1 ? ' student' : ' students') + ' from CSV.' +
+        (unmatched ? ' ' + unmatched + (unmatched === 1 ? ' cell' : ' cells') + ' could not be matched to a level and ' + (unmatched === 1 ? 'was' : 'were') + ' left blank.' : '');
+    }
+    return true;
+  }
+  function importGradesCsvFile(file){
+    if (!file) return;
+    syncBulkFromDom();
+    if (bulkStudents.length && !window.confirm('Importing will replace the bulk grading table above. Continue?')) return;
+    var reader = new FileReader();
+    reader.onload = function(){ importGradesCsvText(String(reader.result || '')); };
+    reader.onerror = function(){
+      var note = document.getElementById('saveNote');
+      if (note) note.textContent = 'That file could not be read. Please try the CSV file again.';
+    };
+    reader.readAsText(file);
+  }
   function loadBulkGrades(){
     var data = readBulkGrades();
     if (!data) { bulkCriteria = []; bulkStudents = []; renderBulk(); return; }
@@ -2138,6 +2245,15 @@
   if (clearBulkBtn) clearBulkBtn.addEventListener('click', clearBulkGrades);
   var exportCsvBtn = document.getElementById('exportCsvBtn');
   if (exportCsvBtn) exportCsvBtn.addEventListener('click', exportGradesCsv);
+  var importCsvBtn = document.getElementById('importCsvBtn');
+  var importCsvFile = document.getElementById('importCsvFile');
+  if (importCsvBtn && importCsvFile) {
+    importCsvBtn.addEventListener('click', function(){ importCsvFile.click(); });
+    importCsvFile.addEventListener('change', function(){
+      importGradesCsvFile(importCsvFile.files && importCsvFile.files[0]);
+      importCsvFile.value = '';
+    });
+  }
   var bulkBodyEl = document.getElementById('bulkBody');
   if (bulkBodyEl) {
     bulkBodyEl.addEventListener('change', function(){ syncBulkFromDom(); writeBulkGrades(); updateBulkTotals(); });
