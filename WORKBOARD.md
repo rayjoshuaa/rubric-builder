@@ -10,15 +10,15 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 ## Current task
 
-- **Task:** 33 of 48 — Import grades from CSV
-- **Branch:** `pair/33-import-grades-csv`
+- **Task:** 34 of 48 — Rubric search (find a rubric by name)
+- **Branch:** `pair/34-rubric-search`
 - **Status:** RICA-DONE
-- **Ray's part (done):** Added an **Import grades from CSV** button in the Bulk grading section (always shown, so a file can be brought back even when no table exists yet). Choosing a CSV file reads the header row (Student first, then one column per criterion, matched to the rubric criteria by name even if the columns are in a different order) and one row per student, and rebuilds the bulk table with each student's picked levels. Cells can hold a level name, a level name with points like `Excellent (4)` (the exact shape Export grades as CSV writes), or just the points number. Blank cells stay unpicked, cells that match no level are left blank and counted in the note, and the Total, Maximum, % and Grade columns are ignored because totals are worked out again from the current level points and weights. Names with commas or quotes import correctly, a BOM and Windows line endings are handled, importing over an existing table asks for confirmation first, a file with no student rows changes nothing and says so, and the imported table is saved in this browser like any other bulk table. Verified locally: 17 jsdom tests pass (button and draft hint present, comma name, full and partial rows, numeric-points cells, unknown cell left blank and counted, import note, grade recomputed, export button appears, saved in browser, cancel-confirm keeps the table, reordered criterion columns map by name, bad file keeps the table, export still works).
+- **Ray's part (done):** Added a **Search my rubrics** box in the My Rubrics section (shown when at least one rubric is saved there). Typing filters the saved rubrics by name as you type: capital letters do not matter, extra spaces at the start or end are ignored, and only part of the name is needed (a rubric with no name matches "untitled"). A note under the box says how many rubrics match, a **Clear search** button appears while searching and brings the full list back, and when nothing matches the page says so and suggests a shorter word or Clear search, while the "no saved rubrics yet" message stays hidden. Searching never deletes anything, and Open, Duplicate and Delete on a filtered row still act on that exact rubric. Verified locally: 22 jsdom tests pass (search box and draft hint present, all shown at first, filter by part of a name, capital letters, spaces, match counts for one and many, no-match message, clear search restores the list, filtered Duplicate/Delete/Open act on the right rubric, search box hidden when no rubrics are saved, untitled match).
 - **Rica's part (to do):**
-  1. Rewrite the "Draft:" hint under the Bulk grading section (the importCsvHint line) in plain, friendly teacher words: click Import grades from CSV, choose a grades file exported earlier or saved as CSV from Excel or Google Sheets, the header row has Student first and then one column per criterion, cells can hold a level name, a level with points, or just the points number, blank cells stay unpicked, Total/Maximum/%/Grade are ignored and worked out again, and importing replaces the table above. Leave no "Draft:" in the import wording.
-  2. Test it: export a graded bulk table as CSV, clear the bulk table, import that same file back and check the students, picks, totals, percentages and grades match what you exported, import a file with one partly graded student and one name with a comma, try editing one cell in a spreadsheet to a plain level name and one to just a points number and import again, check a wrong word in a cell is left blank and mentioned in the note, cancel the replace confirmation and check the table is unchanged, and check the section in dark mode.
-  3. Write a short "Import grades from CSV" guide in README.md: where the button is, the file shape it expects, the three cell shapes it accepts, partly graded students, ignored total columns, and that importing replaces the current table.
-  4. Commit with clear messages, push to pair/33-import-grades-csv, and set the Status above to RICA-DONE in the same push.
+  1. Rewrite the "Draft:" hint under the My Rubrics section (the rubricSearchHint line) in plain, friendly teacher words: type in the Search my rubrics box to filter your saved rubrics by name as you type, capital letters do not matter, you only need part of the name, the note under the box says how many match, Clear search brings the full list back, and searching never deletes anything. Leave no "Draft:" in the search wording.
+  2. Test it: save a few rubrics with different names, search for part of one name and check only the matching rubrics stay, try capital letters, search for a word no rubric has and check the no-match message, click Clear search and check the full list is back, and while a search is showing only some rubrics, open one and check it is the right rubric, then check the section in dark mode.
+  3. Write a short "Search my rubrics" guide in README.md: where the box is, that it filters by name as you type, capital letters and part of a name, the match count, the no-match message, Clear search, and that searching never deletes a rubric.
+  4. Commit with clear messages, push to pair/34-rubric-search, and set the Status above to RICA-DONE in the same push.
 
 ## Task queue
 
@@ -54,8 +54,8 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 30. Class list (save student names, pick from list) — DONE (PR #30, 2026-12-16)
 31. Bulk grading (grade many students, one table) — DONE (PR #31, 2026-12-16)
 32. Export grades as CSV — DONE (PR #32, 2026-12-17)
-33. Import grades from CSV — CURRENT
-34. Rubric search (find a rubric by name)
+33. Import grades from CSV — DONE (PR #33, 2026-12-17)
+34. Rubric search (find a rubric by name) — CURRENT
 35. Rubric tags / categories
 36. Rubric preview before print
 37. Print multiple rubrics (batch print)
@@ -105,3 +105,4 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 - PR #30 — Task 30: Class list (save student names, pick from list), merged 2026-12-16. Count now 31 of 48 for Pair Extraordinaire Gold.
 - PR #31 — Task 31: Bulk grading (grade many students, one table), merged 2026-12-16. Count now 32 of 48 for Pair Extraordinaire Gold.
 - PR #32 — Task 32: Export grades as CSV, merged 2026-12-17. Count now 33 of 48 for Pair Extraordinaire Gold.
+- PR #33 — Task 33: Import grades from CSV, merged 2026-12-17. Count now 34 of 48 for Pair Extraordinaire Gold.
