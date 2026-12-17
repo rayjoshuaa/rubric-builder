@@ -333,6 +333,7 @@
     <div class="bulk-tools no-print">
       <button type="button" id="buildBulkBtn">Build from class list</button>
       <button type="button" id="addBulkRowBtn">Add student</button>
+      <button type="button" id="exportCsvBtn" style="display:none">Export grades as CSV</button>
     </div>
     <div class="bulk-table-wrap" id="bulkTableWrap" style="display:none">
       <table class="bulk-table" id="bulkTable" aria-label="Bulk grading table">
@@ -342,6 +343,7 @@
     </div>
     <p id="bulkSummary" class="hint" aria-live="polite" style="display:none">How many students are fully graded, and the class average, will show here once you build the table.</p>
     <p class="hint no-print" id="bulkHint">Click <strong>Build from class list</strong> to make the table, then pick one level for each student in each criterion column. Each student’s total, percentage and grade update as you pick, and weights and level points count the same way as in grading mode. Use <strong>Add student</strong> for one more blank row, or <strong>Remove</strong> to take a row off. Building again refreshes the names and criterion columns and keeps the picks it can match. Your bulk grades stay in this browser only — they are not saved inside the rubric and are not sent in a sharing link. <strong>Clear bulk grades</strong> removes the whole table.</p>
+    <p class="hint no-print" id="exportCsvHint">Want these grades in a spreadsheet? Build the table above and grade your students first, then click <strong>Export grades as CSV</strong> to download a file you can open in Excel or Google Sheets. There is one row for each student, with the level picked for every criterion, plus the total, maximum, percentage and grade. A student you have only partly graded still goes in the file, with blanks where no level is picked yet and no grade. The file name comes from your rubric title.</p>
   </section>
 
   <section class="card">
@@ -1409,6 +1411,7 @@
     var wrap = document.getElementById('bulkTableWrap');
     var empty = document.getElementById('bulkEmpty');
     var clearBtn = document.getElementById('clearBulkBtn');
+    var exportBtn = document.getElementById('exportCsvBtn');
     var summary = document.getElementById('bulkSummary');
     var head = document.getElementById('bulkHead');
     var bulkBody = document.getElementById('bulkBody');
@@ -1417,6 +1420,7 @@
     wrap.style.display = hasRows ? '' : 'none';
     if (empty) empty.style.display = hasRows ? 'none' : '';
     if (clearBtn) clearBtn.style.display = hasRows ? '' : 'none';
+    if (exportBtn) exportBtn.style.display = hasRows ? '' : 'none';
     if (summary) summary.style.display = hasRows ? '' : 'none';
     head.innerHTML = '';
     bulkBody.innerHTML = '';
@@ -1562,6 +1566,61 @@
     renderBulk();
     var note = document.getElementById('saveNote');
     if (note) note.textContent = 'Bulk grading table cleared.';
+  }
+  function csvCell(value){
+    var text = String(value === null || value === undefined ? '' : value);
+    return '"' + text.replace(/"/g, '""') + '"';
+  }
+  function buildGradesCsv(){
+    syncBulkFromDom();
+    var levels = currentLevels();
+    var rows = body.querySelectorAll('tr');
+    var max = parseFloat(document.getElementById('maxScore').textContent) || 0;
+    var lines = [];
+    lines.push(['Student'].concat(bulkCriteria).concat(['Total', 'Maximum', '%', 'Grade']).map(csvCell).join(','));
+    bulkStudents.forEach(function(student){
+      var total = 0;
+      var picked = 0;
+      var cells = [student.name || ''];
+      bulkCriteria.forEach(function(criterion, colIndex){
+        var pick = student.picks ? student.picks[colIndex] : null;
+        var level = (pick === null || pick === undefined) ? null : levels[pick];
+        if (!level) { cells.push(''); return; }
+        picked++;
+        total += level.points * criterionWeight(rows[colIndex]);
+        cells.push(level.name + ' (' + formatPoints(level.points) + ')');
+      });
+      var pct = max > 0 ? Math.round(total / max * 100) : 0;
+      var complete = bulkCriteria.length > 0 && picked === bulkCriteria.length;
+      cells.push(picked ? formatPoints(total) : '');
+      cells.push(formatPoints(max));
+      cells.push(picked ? String(pct) : '');
+      cells.push(complete ? (pct >= 90 ? 'A' : pct >= 80 ? 'B' : pct >= 70 ? 'C' : pct >= 60 ? 'D' : 'F') : '');
+      lines.push(cells.map(csvCell).join(','));
+    });
+    return lines.join('\r\n') + '\r\n';
+  }
+  function exportGradesCsv(){
+    syncBulkFromDom();
+    var note = document.getElementById('saveNote');
+    if (!bulkStudents.length) {
+      if (note) note.textContent = 'Build the bulk grading table first, then export the grades.';
+      return;
+    }
+    var titleInput = document.getElementById('rubricTitle');
+    var slug = (titleInput ? titleInput.value : '').trim().toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    var fileName = (slug || 'rubric') + '-grades.csv';
+    var blob = new Blob(['\ufeff' + buildGradesCsv()], {type: 'text/csv;charset=utf-8'});
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement('a');
+    link.href = url;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    if (note) note.textContent = 'Grades exported as ' + fileName + ' (' + bulkStudents.length + (bulkStudents.length === 1 ? ' student' : ' students') + ').';
   }
   function loadBulkGrades(){
     var data = readBulkGrades();
@@ -2077,6 +2136,8 @@
   if (addBulkRowBtn) addBulkRowBtn.addEventListener('click', addBulkRow);
   var clearBulkBtn = document.getElementById('clearBulkBtn');
   if (clearBulkBtn) clearBulkBtn.addEventListener('click', clearBulkGrades);
+  var exportCsvBtn = document.getElementById('exportCsvBtn');
+  if (exportCsvBtn) exportCsvBtn.addEventListener('click', exportGradesCsv);
   var bulkBodyEl = document.getElementById('bulkBody');
   if (bulkBodyEl) {
     bulkBodyEl.addEventListener('change', function(){ syncBulkFromDom(); writeBulkGrades(); updateBulkTotals(); });
