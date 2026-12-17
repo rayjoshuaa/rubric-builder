@@ -59,6 +59,17 @@ Tested on 2026-12-16: saved a class list with a few students, built the bulk tab
 
 Tested on 2026-12-16: saved a class list, built the bulk table, graded two students fully and left one partly picked, exported the grades and checked the downloaded file — the header row, each student's levels, totals, percentages and grades matched the table, the partly picked student had blanks and no grade, and a name with a comma stayed in one cell; changed the rubric title and the file name changed with it; cleared the bulk table and the export button disappeared; and checked the section in dark mode. No problems found.
 
+## Import grades from CSV
+
+- In the **Bulk grading** section, click **Import grades from CSV** — it sits with **Build from class list**, **Add student** and **Export grades as CSV**, and it is always there, so you can bring a file back even when no table exists yet. Choose a grades file you exported earlier, or one you saved as CSV from Excel or Google Sheets.
+- The file needs a header row first: **Student** first, then one column for each criterion in your rubric, with one row under it for each student. The criterion columns are matched by name, so they still import correctly if your spreadsheet has them in a different order.
+- Each cell can hold a level name like "Excellent", a level with its points like "Excellent (4)" — the shape **Export grades as CSV** writes — or just the points number, like "4". So you can grade or fix levels right in your spreadsheet, save it as CSV, and import it back.
+- Blank cells stay unpicked, so a partly graded student comes back partly graded, with no grade until every criterion is picked. A cell with a word that matches no level is left blank, and the note on the page tells you how many cells could not be matched.
+- The **Total**, **Maximum**, **%** and **Grade** columns in the file are ignored — they are worked out again here from the levels picked, using the level points and weights in your rubric now. Changing a total in the spreadsheet will not change a grade; change the level in that student's row instead.
+- Importing replaces the current bulk table. If a table already exists, you will be asked to confirm first, and cancelling leaves your table unchanged. The imported table is saved in this browser, just like a table you built here.
+
+Tested on 2026-12-17: exported a graded bulk table as CSV, cleared the bulk table, imported that same file back and the students, picks, totals, percentages and grades matched what was exported; imported a file with a partly graded student and a name with a comma and both came back correctly; edited one cell to a plain level name and one to just a points number and imported again; put a wrong word in a cell and it was left blank and mentioned in the note; cancelled the replace confirmation and the table was unchanged; and checked the section in dark mode. No problems found.
+
 ## How the maximum score works
 
 The maximum score is the points of the highest level times the weights of all the criteria added together. With every weight at 1, that is simply the number of criteria times the highest level points: for example, 4 criteria with a top level worth 4 points gives a maximum score of 16 points. Change any points box or any weight and the total updates right away. See **Weighted criteria** below for how to make one criterion count more or less than the others.
