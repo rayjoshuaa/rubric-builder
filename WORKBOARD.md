@@ -10,15 +10,15 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 ## Current task
 
-- **Task:** 34 of 48 — Rubric search (find a rubric by name)
-- **Branch:** `pair/34-rubric-search`
+- **Task:** 35 of 48 — Rubric tags / categories
+- **Branch:** `pair/35-rubric-tags-categories`
 - **Status:** RICA-DONE
-- **Ray's part (done):** Added a **Search my rubrics** box in the My Rubrics section (shown when at least one rubric is saved there). Typing filters the saved rubrics by name as you type: capital letters do not matter, extra spaces at the start or end are ignored, and only part of the name is needed (a rubric with no name matches "untitled"). A note under the box says how many rubrics match, a **Clear search** button appears while searching and brings the full list back, and when nothing matches the page says so and suggests a shorter word or Clear search, while the "no saved rubrics yet" message stays hidden. Searching never deletes anything, and Open, Duplicate and Delete on a filtered row still act on that exact rubric. Verified locally: 22 jsdom tests pass (search box and draft hint present, all shown at first, filter by part of a name, capital letters, spaces, match counts for one and many, no-match message, clear search restores the list, filtered Duplicate/Delete/Open act on the right rubric, search box hidden when no rubrics are saved, untitled match).
+- **Ray's part (done):** Added tags to saved rubrics in **My Rubrics**. Each saved rubric now has a tags box (type tags separated by commas, then **Save tags**) and its tags show as small labels on its row. Tags are tidied up when saved: extra spaces are trimmed, repeats are removed even with different capital letters, semicolons work too, and up to 8 tags are kept. When any saved rubric has tags, **Filter by tag** buttons appear above the list (one per tag, plus **All tags**); clicking a tag shows only rubrics with that tag, and it works together with the Search my rubrics box, which now also matches tag names. The match note and no-match message cover both. Duplicating a rubric copies its tags, saving over a rubric with the same name keeps its tags, older saved rubrics with no tags still open fine, and filtering never deletes anything. Verified locally: 14 jsdom tests pass (rows and old entries, draft hint, filter buttons sorted, tag labels, tag filter, match note, combined search and tag no-match, All tags restores, search matches a tag, tag tidying, duplicate keeps tags, clearing tags, re-saving keeps tags, filter hidden when empty).
 - **Rica's part (to do):**
-  1. Rewrite the "Draft:" hint under the My Rubrics section (the rubricSearchHint line) in plain, friendly teacher words: type in the Search my rubrics box to filter your saved rubrics by name as you type, capital letters do not matter, you only need part of the name, the note under the box says how many match, Clear search brings the full list back, and searching never deletes anything. Leave no "Draft:" in the search wording.
-  2. Test it: save a few rubrics with different names, search for part of one name and check only the matching rubrics stay, try capital letters, search for a word no rubric has and check the no-match message, click Clear search and check the full list is back, and while a search is showing only some rubrics, open one and check it is the right rubric, then check the section in dark mode.
-  3. Write a short "Search my rubrics" guide in README.md: where the box is, that it filters by name as you type, capital letters and part of a name, the match count, the no-match message, Clear search, and that searching never deletes a rubric.
-  4. Commit with clear messages, push to pair/34-rubric-search, and set the Status above to RICA-DONE in the same push.
+  1. Rewrite the "Draft:" hint under the My Rubrics section (the rubricTagsHint line) in plain, friendly teacher words: each saved rubric has a tags box, type tags separated by commas (for example English, Year 5) and click Save tags, the tags show as labels on the rubric, the Filter by tag buttons above the list show only rubrics with that tag and All tags brings the full list back, tags work together with the search box, and filtering never deletes anything. Leave no "Draft:" in the tags wording.
+  2. Test it: save a few rubrics, give two of them the same tag (for example English) and one a different tag, click the English filter button and check only those two stay, click All tags and check the full list is back, try the search box together with a tag filter, duplicate a tagged rubric and check the copy keeps the tags, remove all tags from one rubric, and check the section in dark mode.
+  3. Write a short "Rubric tags" guide in README.md: where the tags box is, commas between tags, Save tags, the labels, Filter by tag and All tags, using tags with search, duplicate keeping tags, and that filtering never deletes a rubric.
+  4. Commit with clear messages, push to pair/35-rubric-tags-categories, and set the Status above to RICA-DONE in the same push.
 
 ## Task queue
 
@@ -55,8 +55,8 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 31. Bulk grading (grade many students, one table) — DONE (PR #31, 2026-12-16)
 32. Export grades as CSV — DONE (PR #32, 2026-12-17)
 33. Import grades from CSV — DONE (PR #33, 2026-12-17)
-34. Rubric search (find a rubric by name) — CURRENT
-35. Rubric tags / categories
+34. Rubric search (find a rubric by name) — DONE (PR #34, 2026-12-17)
+35. Rubric tags / categories — CURRENT
 36. Rubric preview before print
 37. Print multiple rubrics (batch print)
 38. Rubric comments (teacher notes on the rubric)
@@ -106,3 +106,4 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 - PR #31 — Task 31: Bulk grading (grade many students, one table), merged 2026-12-16. Count now 32 of 48 for Pair Extraordinaire Gold.
 - PR #32 — Task 32: Export grades as CSV, merged 2026-12-17. Count now 33 of 48 for Pair Extraordinaire Gold.
 - PR #33 — Task 33: Import grades from CSV, merged 2026-12-17. Count now 34 of 48 for Pair Extraordinaire Gold.
+- PR #34 — Task 34: Rubric search (find a rubric by name), merged 2026-12-17. Count now 35 of 48 for Pair Extraordinaire Gold.
