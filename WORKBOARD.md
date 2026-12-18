@@ -10,15 +10,15 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 ## Current task
 
-- **Task:** 36 of 48 — Rubric preview before print
-- **Branch:** `pair/36-rubric-preview-before-print`
+- **Task:** 37 of 48 — Print multiple rubrics (batch print)
+- **Branch:** `pair/37-batch-print`
 - **Status:** RICA-DONE
-- **Ray's part (done):** Added a **Preview before print** button at the top of the page, next to Print. Clicking it switches the page to a clean print preview: the editing sections and buttons are hidden (templates, My Rubrics, tools, remove/drag/width controls), the page goes white even in dark mode, and every box becomes read-only so nothing can be changed by accident. A burgundy **Print preview** bar at the top says editing is paused and offers **Print this** (opens the print window) and **Back to editing** (returns to the normal editor with everything editable again). Pressing the Escape key also goes back to editing. The preview bar itself never prints. Verified locally: 19 jsdom tests pass (button and draft hint, preview on/off, read-only boxes, Print this, Back to editing, Escape exit, print/export and tags features intact, preview bar hidden in print).
+- **Ray's part (done):** Added batch printing to **My Rubrics**. Every saved rubric now has a **Print** tick box, with **Select all**, **Clear selection** and **Print selected (N)** buttons above the list (shown only when rubrics are saved, and Print selected stays greyed out until at least one rubric is ticked). Clicking Print selected prints every ticked rubric in one print job, each rubric on its own page, with its title, subject/class/teacher/student line, the full grid with level names, points and scoring guides, criterion comments, and its maximum score (weights counted). Searching or filtering by tag does not untick a rubric, so a hidden rubric stays selected. The normal editor does not print in a batch job, and after printing the page returns to normal. Verified locally: 27 jsdom tests pass (tick boxes, select all/clear, counts, search keeps selection, one page per rubric, weighted maximum, HTML escaping, after-print cleanup, preview feature intact).
 - **Rica's part (to do):**
-  1. Rewrite the "Draft:" hint at the top of the page (the previewHint line) in plain, friendly teacher words: click Preview before print to see how the rubric will look on paper, editing is paused in the preview so nothing changes by accident, Print this prints it, and Back to editing (or the Escape key) returns to the editor. Leave no "Draft:" in the preview wording.
-  2. Test it: type a title and a student name, click Preview before print and check the editing sections are gone and the boxes cannot be typed in, check it in dark mode (the preview should still be white), click Back to editing and check you can type again, try the Escape key to leave the preview, and check Print this opens the print window.
-  3. Write a short "Preview before print" guide in README.md: where the button is, what the preview hides, that editing is paused, Print this, and Back to editing or Escape to return.
-  4. Commit with clear messages, push to pair/36-rubric-preview-before-print, and set the Status above to RICA-DONE in the same push.
+  1. Rewrite the "Draft:" hint in My Rubrics (the batchPrintHint line) in plain, friendly teacher words: tick Print on each saved rubric you want (or Select all), then Print selected prints them all in one go, each rubric on its own page, and Clear selection unticks them. Leave no "Draft:" in the batch-print wording.
+  2. Test it: save two rubrics with different titles, tick Print on both (and try Select all and Clear selection), click Print selected and check the print preview shows each rubric on its own page with its title and grid, then cancel and check the normal page is back. Also check Print selected is greyed out when nothing is ticked.
+  3. Write a short "Print multiple rubrics" guide in README.md: where the Print tick boxes are, Select all / Clear selection, Print selected, and that each rubric prints on its own page in one print job.
+  4. Commit with clear messages, push to pair/37-batch-print, and set the Status above to RICA-DONE in the same push.
 
 ## Task queue
 
@@ -57,8 +57,8 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 33. Import grades from CSV — DONE (PR #33, 2026-12-17)
 34. Rubric search (find a rubric by name) — DONE (PR #34, 2026-12-17)
 35. Rubric tags / categories — DONE (PR #35, 2026-12-18)
-36. Rubric preview before print — CURRENT
-37. Print multiple rubrics (batch print)
+36. Rubric preview before print — DONE (PR #36, 2026-12-18)
+37. Print multiple rubrics (batch print) — CURRENT
 38. Rubric comments (teacher notes on the rubric)
 39. Rubric locking (freeze a finished rubric)
 40. Rubric archiving (hide old rubrics)
@@ -108,3 +108,4 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 - PR #33 — Task 33: Import grades from CSV, merged 2026-12-17. Count now 34 of 48 for Pair Extraordinaire Gold.
 - PR #34 — Task 34: Rubric search (find a rubric by name), merged 2026-12-17. Count now 35 of 48 for Pair Extraordinaire Gold.
 - PR #35 — Task 35: Rubric tags / categories, merged 2026-12-18. Count now 36 of 48 for Pair Extraordinaire Gold.
+- PR #36 — Task 36: Rubric preview before print, merged 2026-12-18. Count now 37 of 48 for Pair Extraordinaire Gold.
