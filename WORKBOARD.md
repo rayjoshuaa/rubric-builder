@@ -10,15 +10,15 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 ## Current task
 
-- **Task:** 35 of 48 — Rubric tags / categories
-- **Branch:** `pair/35-rubric-tags-categories`
+- **Task:** 36 of 48 — Rubric preview before print
+- **Branch:** `pair/36-rubric-preview-before-print`
 - **Status:** RICA-DONE
-- **Ray's part (done):** Added tags to saved rubrics in **My Rubrics**. Each saved rubric now has a tags box (type tags separated by commas, then **Save tags**) and its tags show as small labels on its row. Tags are tidied up when saved: extra spaces are trimmed, repeats are removed even with different capital letters, semicolons work too, and up to 8 tags are kept. When any saved rubric has tags, **Filter by tag** buttons appear above the list (one per tag, plus **All tags**); clicking a tag shows only rubrics with that tag, and it works together with the Search my rubrics box, which now also matches tag names. The match note and no-match message cover both. Duplicating a rubric copies its tags, saving over a rubric with the same name keeps its tags, older saved rubrics with no tags still open fine, and filtering never deletes anything. Verified locally: 14 jsdom tests pass (rows and old entries, draft hint, filter buttons sorted, tag labels, tag filter, match note, combined search and tag no-match, All tags restores, search matches a tag, tag tidying, duplicate keeps tags, clearing tags, re-saving keeps tags, filter hidden when empty).
+- **Ray's part (done):** Added a **Preview before print** button at the top of the page, next to Print. Clicking it switches the page to a clean print preview: the editing sections and buttons are hidden (templates, My Rubrics, tools, remove/drag/width controls), the page goes white even in dark mode, and every box becomes read-only so nothing can be changed by accident. A burgundy **Print preview** bar at the top says editing is paused and offers **Print this** (opens the print window) and **Back to editing** (returns to the normal editor with everything editable again). Pressing the Escape key also goes back to editing. The preview bar itself never prints. Verified locally: 19 jsdom tests pass (button and draft hint, preview on/off, read-only boxes, Print this, Back to editing, Escape exit, print/export and tags features intact, preview bar hidden in print).
 - **Rica's part (to do):**
-  1. Rewrite the "Draft:" hint under the My Rubrics section (the rubricTagsHint line) in plain, friendly teacher words: each saved rubric has a tags box, type tags separated by commas (for example English, Year 5) and click Save tags, the tags show as labels on the rubric, the Filter by tag buttons above the list show only rubrics with that tag and All tags brings the full list back, tags work together with the search box, and filtering never deletes anything. Leave no "Draft:" in the tags wording.
-  2. Test it: save a few rubrics, give two of them the same tag (for example English) and one a different tag, click the English filter button and check only those two stay, click All tags and check the full list is back, try the search box together with a tag filter, duplicate a tagged rubric and check the copy keeps the tags, remove all tags from one rubric, and check the section in dark mode.
-  3. Write a short "Rubric tags" guide in README.md: where the tags box is, commas between tags, Save tags, the labels, Filter by tag and All tags, using tags with search, duplicate keeping tags, and that filtering never deletes a rubric.
-  4. Commit with clear messages, push to pair/35-rubric-tags-categories, and set the Status above to RICA-DONE in the same push.
+  1. Rewrite the "Draft:" hint at the top of the page (the previewHint line) in plain, friendly teacher words: click Preview before print to see how the rubric will look on paper, editing is paused in the preview so nothing changes by accident, Print this prints it, and Back to editing (or the Escape key) returns to the editor. Leave no "Draft:" in the preview wording.
+  2. Test it: type a title and a student name, click Preview before print and check the editing sections are gone and the boxes cannot be typed in, check it in dark mode (the preview should still be white), click Back to editing and check you can type again, try the Escape key to leave the preview, and check Print this opens the print window.
+  3. Write a short "Preview before print" guide in README.md: where the button is, what the preview hides, that editing is paused, Print this, and Back to editing or Escape to return.
+  4. Commit with clear messages, push to pair/36-rubric-preview-before-print, and set the Status above to RICA-DONE in the same push.
 
 ## Task queue
 
@@ -56,8 +56,8 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 32. Export grades as CSV — DONE (PR #32, 2026-12-17)
 33. Import grades from CSV — DONE (PR #33, 2026-12-17)
 34. Rubric search (find a rubric by name) — DONE (PR #34, 2026-12-17)
-35. Rubric tags / categories — CURRENT
-36. Rubric preview before print
+35. Rubric tags / categories — DONE (PR #35, 2026-12-18)
+36. Rubric preview before print — CURRENT
 37. Print multiple rubrics (batch print)
 38. Rubric comments (teacher notes on the rubric)
 39. Rubric locking (freeze a finished rubric)
@@ -107,3 +107,4 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 - PR #32 — Task 32: Export grades as CSV, merged 2026-12-17. Count now 33 of 48 for Pair Extraordinaire Gold.
 - PR #33 — Task 33: Import grades from CSV, merged 2026-12-17. Count now 34 of 48 for Pair Extraordinaire Gold.
 - PR #34 — Task 34: Rubric search (find a rubric by name), merged 2026-12-17. Count now 35 of 48 for Pair Extraordinaire Gold.
+- PR #35 — Task 35: Rubric tags / categories, merged 2026-12-18. Count now 36 of 48 for Pair Extraordinaire Gold.
