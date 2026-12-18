@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 37 of 48 — Print multiple rubrics (batch print)
 - **Branch:** `pair/37-batch-print`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added batch printing to **My Rubrics**. Every saved rubric now has a **Print** tick box, with **Select all**, **Clear selection** and **Print selected (N)** buttons above the list (shown only when rubrics are saved, and Print selected stays greyed out until at least one rubric is ticked). Clicking Print selected prints every ticked rubric in one print job, each rubric on its own page, with its title, subject/class/teacher/student line, the full grid with level names, points and scoring guides, criterion comments, and its maximum score (weights counted). Searching or filtering by tag does not untick a rubric, so a hidden rubric stays selected. The normal editor does not print in a batch job, and after printing the page returns to normal. Verified locally: 27 jsdom tests pass (tick boxes, select all/clear, counts, search keeps selection, one page per rubric, weighted maximum, HTML escaping, after-print cleanup, preview feature intact).
 - **Rica's part (to do):**
   1. Rewrite the "Draft:" hint in My Rubrics (the batchPrintHint line) in plain, friendly teacher words: tick Print on each saved rubric you want (or Select all), then Print selected prints them all in one go, each rubric on its own page, and Clear selection unticks them. Leave no "Draft:" in the batch-print wording.

@@ -257,6 +257,10 @@
     .drag-handle{display:none !important}
     .width-tools{display:none !important}
     .preview-bar{display:none !important}
+    body.batch-printing .wrap{display:none !important}
+    body.batch-printing #batchPrintArea{display:block}
+    .batch-page{page-break-after:always;break-after:page}
+    .batch-page:last-child{page-break-after:auto;break-after:auto}
     input[type="text"],input[type="number"],textarea{border:none;padding:2px}
     thead th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     td.picked,td.self-picked,td.peer-picked{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -276,6 +280,18 @@
   body.preview input[type="text"],body.preview input[type="number"],body.preview textarea{border:none;background:transparent}
   body.preview thead th input{background:transparent;color:#fff}
   body.preview thead th .pts input{background:#fff;color:#22242a}
+  .batch-print-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  .batch-print-tools button{font:inherit;font-size:14px;cursor:pointer;background:#fff;color:var(--burgundy);border:1px solid var(--burgundy);border-radius:8px;padding:8px 14px}
+  .batch-print-tools button:hover{background:#f7ecee}
+  .batch-print-tools button:disabled{opacity:.35;cursor:not-allowed}
+  .batch-print-tools button:disabled:hover{background:#fff}
+  body.dark .batch-print-tools button{background:#2e2933;color:#f3d27a;border-color:#f3d27a}
+  .batch-select{display:inline-flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}
+  .batch-select input{width:18px;height:18px;cursor:pointer}
+  #batchPrintArea{display:none}
+  .batch-page h2{color:var(--burgundy);margin:0 0 6px;font-size:24px}
+  .batch-page .batch-meta{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .batch-page .batch-max{text-align:right;font-size:16px;margin-top:12px}
   footer.app{color:var(--muted);font-size:13px;text-align:center;margin-top:8px}
   @media (max-width:760px){
     .fields{grid-template-columns:1fr}
@@ -337,9 +353,16 @@
     <p id="rubricSearchNote" class="hint" aria-live="polite" style="display:none"></p>
     <p id="myRubricsEmpty" class="rubrics-empty">You have no saved rubrics yet. When you like this rubric, click "Save a copy of this rubric" above to keep it here, and open it again any time.</p>
     <p id="myRubricsNoMatch" class="rubrics-empty" style="display:none"></p>
+    <div class="batch-print-tools" id="batchPrintTools" style="display:none">
+      <button type="button" id="batchSelectAllBtn">Select all</button>
+      <button type="button" id="batchClearBtn">Clear selection</button>
+      <button type="button" id="batchPrintBtn" disabled>Print selected (0)</button>
+      <span class="hint" id="batchPrintNote" aria-live="polite" style="margin-top:0"></span>
+    </div>
     <ul id="myRubricsList" class="rubrics-list"></ul>
     <p class="hint">Saved copies stay in this browser only. Open one to work on it again, click Duplicate to make a copy of it, or delete one you no longer need.</p>
     <p class="hint" id="rubricSearchHint">Looking for one rubric in a long list? Type in the <strong>Search my rubrics</strong> box above and your saved rubrics are filtered by name as you type. Capital letters do not matter, and you only need part of the name — for example, typing <strong>essay</strong> finds every rubric with "essay" in its name. The note under the box tells you how many rubrics match. Click <strong>Clear search</strong> to bring the full list back. Searching only hides the rubrics that do not match — it never deletes anything.</p>
+    <p class="hint" id="batchPrintHint">Need to print a few rubrics at once? Tick the <strong>Print</strong> box next to each saved rubric you want — or click <strong>Select all</strong> to tick every one — then click <strong>Print selected</strong>. They all print in one go, each rubric on its own page, so you do not have to open and print them one by one. Click <strong>Clear selection</strong> to untick them all. <strong>Print selected</strong> stays greyed out until you tick at least one rubric, and searching or filtering by tag does not untick a rubric you have already chosen.</p>
     <p class="hint" id="rubricTagsHint">Want to group your rubrics? Each saved rubric has its own <strong>tags box</strong> — type tags separated by commas, for example <strong>English, Year 5</strong>, then click <strong>Save tags</strong>. Your tags show as small labels on the rubric. When any rubric has tags, <strong>Filter by tag</strong> buttons appear above the list: click a tag to see only the rubrics with that tag, or click <strong>All tags</strong> to bring the full list back. Tags work together with the search box, so you can narrow the list by both at once. Filtering only hides the rubrics that do not match — it never deletes anything.</p>
   </section>
 
@@ -579,6 +602,7 @@
   <footer class="app">Rubric Builder — made by Ray Joshua and Rica Mae Supa, for teachers everywhere.</footer>
 
 </div>
+<div id="batchPrintArea" aria-hidden="true"></div>
 
 <script src="templates.js"></script>
 <script>
@@ -2033,6 +2057,21 @@
       date.className = 'rubric-date';
       date.textContent = entry.savedAt ? 'Saved ' + formatSaveTime(entry.savedAt) : '';
       item.appendChild(date);
+      var batchLabel = document.createElement('label');
+      batchLabel.className = 'batch-select';
+      var batchBox = document.createElement('input');
+      batchBox.type = 'checkbox';
+      batchBox.className = 'batch-print-check';
+      batchBox.checked = !!selectedBatchNames[entryName];
+      batchBox.setAttribute('aria-label', 'Select ' + entryName + ' for batch printing');
+      batchBox.addEventListener('change', function(){
+        if (batchBox.checked) selectedBatchNames[entryName] = true;
+        else delete selectedBatchNames[entryName];
+        updateBatchPrintTools();
+      });
+      batchLabel.appendChild(batchBox);
+      batchLabel.appendChild(document.createTextNode('Print'));
+      item.appendChild(batchLabel);
       var load = document.createElement('button');
       load.type = 'button';
       load.className = 'load-btn';
@@ -2093,6 +2132,104 @@
         noMatch.style.display = 'none';
       }
     }
+    updateBatchPrintTools();
+  }
+  var selectedBatchNames = {};
+  function batchSelectedEntries(){
+    return readMyRubrics().filter(function(entry){
+      return !!selectedBatchNames[entry.name || 'Untitled rubric'];
+    });
+  }
+  function updateBatchPrintTools(){
+    var list = readMyRubrics();
+    var names = {};
+    list.forEach(function(entry){ names[entry.name || 'Untitled rubric'] = true; });
+    Object.keys(selectedBatchNames).forEach(function(name){
+      if (!names[name]) delete selectedBatchNames[name];
+    });
+    var tools = document.getElementById('batchPrintTools');
+    if (tools) tools.style.display = list.length ? '' : 'none';
+    var count = batchSelectedEntries().length;
+    var btn = document.getElementById('batchPrintBtn');
+    if (btn) {
+      btn.textContent = 'Print selected (' + count + ')';
+      btn.disabled = count === 0;
+    }
+    var note = document.getElementById('batchPrintNote');
+    if (note) note.textContent = count === 0 ? 'Tick Print on the rubrics you want.' :
+      (count === 1 ? '1 rubric selected.' : count + ' rubrics selected.');
+    return count;
+  }
+  function batchEscape(value){
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+  function batchPageHtml(entry){
+    var data = entry.data || {};
+    var levels = Array.isArray(data.levels) ? data.levels : [];
+    var criteria = Array.isArray(data.criteria) ? data.criteria : [];
+    var highest = 0;
+    levels.forEach(function(level){
+      var pts = parseFloat(level.points);
+      if (!isNaN(pts) && pts > highest) highest = pts;
+    });
+    var weightSum = 0;
+    criteria.forEach(function(criterion){
+      var w = parseFloat(criterion.weight);
+      weightSum += (!isNaN(w) && w >= 0) ? w : 1;
+    });
+    var maxScore = highest * weightSum;
+    var meta = [];
+    if (data.subject) meta.push('Subject: ' + data.subject);
+    if (data.className) meta.push('Class: ' + data.className);
+    if (data.teacher) meta.push('Teacher: ' + data.teacher);
+    if (data.studentName) meta.push('Student: ' + data.studentName);
+    var html = '<section class="batch-page"><h2>' +
+      batchEscape(data.title || entry.name || 'Untitled rubric') + '</h2>';
+    if (meta.length) html += '<p class="batch-meta">' + batchEscape(meta.join('  |  ')) + '</p>';
+    html += '<table><thead><tr><th>Criterion</th>';
+    levels.forEach(function(level){
+      html += '<th>' + batchEscape(level.name || '') + '<br>' +
+        batchEscape(level.points == null ? '' : level.points) + ' points';
+      if (level.guide) html += '<br><small>' + batchEscape(level.guide) + '</small>';
+      html += '</th>';
+    });
+    html += '</tr></thead><tbody>';
+    criteria.forEach(function(criterion){
+      html += '<tr><th>' + batchEscape(criterion.name || '');
+      if (criterion.comment) html += '<br><small>' + batchEscape(criterion.comment) + '</small>';
+      html += '</th>';
+      levels.forEach(function(level, i){
+        var cell = (criterion.cells || [])[i] || '';
+        html += '<td>' + batchEscape(cell).replace(/\n/g, '<br>') + '</td>';
+      });
+      html += '</tr>';
+    });
+    html += '</tbody></table>';
+    html += '<p class="batch-max">Maximum score: <strong>' +
+      batchEscape(String(Math.round(maxScore * 100) / 100)) + '</strong></p></section>';
+    return html;
+  }
+  function printSelectedRubrics(){
+    var entries = batchSelectedEntries();
+    var note = document.getElementById('batchPrintNote');
+    if (!entries.length) {
+      if (note) note.textContent = 'Tick Print on at least one rubric first.';
+      return;
+    }
+    var area = document.getElementById('batchPrintArea');
+    if (!area) return;
+    area.innerHTML = entries.map(batchPageHtml).join('');
+    document.body.classList.add('batch-printing');
+    if (note) note.textContent = entries.length === 1 ?
+      'Printing 1 rubric.' : 'Printing ' + entries.length + ' rubrics, one per page.';
+    window.print();
+  }
+  function endBatchPrint(){
+    document.body.classList.remove('batch-printing');
+    var area = document.getElementById('batchPrintArea');
+    if (area) area.innerHTML = '';
   }
   function saveCopyRubric(){
     var data = collectRubric();
@@ -2398,6 +2535,21 @@
   renderTemplateGallery();
   var saveCopyBtn = document.getElementById('saveCopyBtn');
   if (saveCopyBtn) saveCopyBtn.addEventListener('click', saveCopyRubric);
+  var batchSelectAllBtn = document.getElementById('batchSelectAllBtn');
+  if (batchSelectAllBtn) batchSelectAllBtn.addEventListener('click', function(){
+    readMyRubrics().forEach(function(entry){
+      selectedBatchNames[entry.name || 'Untitled rubric'] = true;
+    });
+    renderMyRubrics();
+  });
+  var batchClearBtn = document.getElementById('batchClearBtn');
+  if (batchClearBtn) batchClearBtn.addEventListener('click', function(){
+    selectedBatchNames = {};
+    renderMyRubrics();
+  });
+  var batchPrintBtn = document.getElementById('batchPrintBtn');
+  if (batchPrintBtn) batchPrintBtn.addEventListener('click', printSelectedRubrics);
+  window.addEventListener('afterprint', endBatchPrint);
   var rubricSearchInput = document.getElementById('rubricSearchInput');
   if (rubricSearchInput) rubricSearchInput.addEventListener('input', renderMyRubrics);
   var clearRubricSearchBtn = document.getElementById('clearRubricSearchBtn');

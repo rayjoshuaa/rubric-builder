@@ -298,6 +298,17 @@ Tested on 2026-12-10: typed a short comment under a criterion, turned grading mo
 
 Tested on 2026-12-18: typed a rubric title and a student name, clicked Preview before print and checked the editing sections were hidden and the boxes could not be typed in, checked the preview in dark mode and it stayed white, clicked Back to editing and checked typing worked again, opened the preview again and pressed Escape to leave it, and clicked Print this and checked the print window opened. No problems found.
 
+## Print multiple rubrics
+
+- Every saved rubric under **My Rubrics** has a **Print** tick box next to its name. Tick **Print** on each rubric you want to print. The buttons above the list only appear when you have at least one saved rubric.
+- Click **Select all** above the list to tick every saved rubric at once, or **Clear selection** to untick them all and start again.
+- The **Print selected** button shows how many rubrics you have ticked — for example, "Print selected (2)". It stays greyed out until you tick at least one rubric, so you cannot print an empty selection by mistake.
+- Click **Print selected** and all the ticked rubrics print in one print job, each rubric on its own page, with its title, its subject, class, teacher and student line if you typed them, the full grid, and its maximum score. You do not have to open and print them one by one.
+- Searching or filtering by tag does not untick a rubric. If a ticked rubric is hidden by your search or tag filter, it is still selected and still prints — the number on **Print selected** tells you how many will print.
+- When the print window closes, the page goes back to normal, with the editor just as you left it.
+
+Tested on 2026-12-18: saved two rubrics with different titles, checked Print selected was greyed out with nothing ticked, ticked Print on both rubrics and the button showed "Print selected (2)", clicked Print selected and checked each rubric was ready on its own page with its title and grid and the normal editor was hidden for the print job, closed the print window and checked the normal page was back, tried Select all and Clear selection, searched so one ticked rubric was hidden and checked it stayed selected, and checked the section in dark mode. No problems found.
+
 ## Export as PDF
 
 1. Click the **Export as PDF** button at the top of the page, next to **Print**.
