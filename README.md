@@ -179,6 +179,18 @@ Tested on 2026-12-11: saved a copy of the starting rubric, clicked Duplicate and
 
 Tested on 2026-12-17: saved three rubrics with different names, searched for part of one name and only the matching rubrics stayed, tried capital letters and extra spaces, searched for a word no rubric has and saw the no-match message, clicked Clear search and the full list came back, opened a rubric from a filtered list and the right rubric loaded, and checked the section in dark mode. No problems found.
 
+## Rubric tags
+
+- Each saved rubric under **My Rubrics** has its own tags box, under its name. Type your tags in the box with commas between them — for example, "English, Year 5" — then click **Save tags** next to the box.
+- Your tags show as small labels on the rubric, so you can see at a glance which group it belongs to. Extra spaces are tidied up for you, and repeating the same tag does not add it twice.
+- When any saved rubric has tags, **Filter by tag** buttons appear above the list, one button for each tag. Click a tag to see only the rubrics with that tag, and click **All tags** to bring the full list back. If no rubric has tags yet, the buttons stay hidden.
+- Tags work together with the **Search my rubrics** box: you can pick a tag and type in the search box at the same time, and only rubrics that match both stay on show. The search box also matches tag names, so typing "english" finds rubrics tagged English even if the word is not in their name. The note under the box tells you how many rubrics match, and if nothing matches, the page suggests choosing **All tags** or clicking **Clear search**.
+- **Duplicate** keeps the tags: the copy of a tagged rubric has the same tags as the original. Saving over a rubric with the same name also keeps its tags.
+- To remove tags, clear the tags box and click **Save tags** again.
+- Filtering never deletes a rubric. It only hides the rubrics that do not match — click **All tags** and clear the search, and everything is still there.
+
+Tested on 2026-12-17: saved three rubrics, gave two of them the English tag and one a different tag and the labels showed on each rubric, clicked the English filter button and only those two stayed, clicked All tags and the full list came back, used the search box together with a tag filter, duplicated a tagged rubric and the copy kept the tags, removed all tags from one rubric, and checked the section in dark mode. No problems found.
+
 ## Templates gallery
 
 - The gallery is under **Start from a template**, below the rubric. It shows one card for each ready-made template.

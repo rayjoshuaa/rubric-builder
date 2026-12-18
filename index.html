@@ -102,6 +102,16 @@
   .rubric-search button:hover{background:#f7ecee}
   body.dark .rubric-search input[type="search"]{background:#2e2933;color:var(--ink)}
   body.dark .rubric-search button{background:#2e2933;color:#f3d27a;border-color:#f3d27a}
+  .rubric-tags-filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .rubric-tags-filter .tags-filter-label{font-size:14px;font-weight:bold}
+  .rubric-tags-filter button,.rubric-tag-chip{font:inherit;font-size:13px;border-radius:999px;padding:5px 12px;border:1px solid var(--burgundy);background:#fff;color:var(--burgundy)}
+  .rubric-tags-filter button{cursor:pointer}
+  .rubric-tags-filter button.active{background:var(--burgundy);color:#fff}
+  .rubric-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%}
+  .rubric-tags input{flex:1;min-width:200px;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+  .rubrics-list .save-tags-btn{background:#fff;color:var(--ink,#333);border:1px solid #bbb}
+  body.dark .rubric-tags-filter button,body.dark .rubric-tag-chip,body.dark .rubric-tags input,body.dark .rubrics-list .save-tags-btn{background:#2e2933;color:var(--ink)}
+  body.dark .rubric-tags-filter button.active{background:#f3d27a;color:#2e2933}
   .rubrics-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
   .rubrics-head h2{margin:0;font-size:20px;color:var(--burgundy)}
   .rubrics-head button{
@@ -301,12 +311,14 @@
       </div>
       <button type="button" id="clearRubricSearchBtn" style="display:none">Clear search</button>
     </div>
+    <div class="rubric-tags-filter" id="rubricTagsFilter" style="display:none"></div>
     <p id="rubricSearchNote" class="hint" aria-live="polite" style="display:none"></p>
     <p id="myRubricsEmpty" class="rubrics-empty">You have no saved rubrics yet. When you like this rubric, click "Save a copy of this rubric" above to keep it here, and open it again any time.</p>
     <p id="myRubricsNoMatch" class="rubrics-empty" style="display:none"></p>
     <ul id="myRubricsList" class="rubrics-list"></ul>
     <p class="hint">Saved copies stay in this browser only. Open one to work on it again, click Duplicate to make a copy of it, or delete one you no longer need.</p>
     <p class="hint" id="rubricSearchHint">Looking for one rubric in a long list? Type in the <strong>Search my rubrics</strong> box above and your saved rubrics are filtered by name as you type. Capital letters do not matter, and you only need part of the name — for example, typing <strong>essay</strong> finds every rubric with "essay" in its name. The note under the box tells you how many rubrics match. Click <strong>Clear search</strong> to bring the full list back. Searching only hides the rubrics that do not match — it never deletes anything.</p>
+    <p class="hint" id="rubricTagsHint">Want to group your rubrics? Each saved rubric has its own <strong>tags box</strong> — type tags separated by commas, for example <strong>English, Year 5</strong>, then click <strong>Save tags</strong>. Your tags show as small labels on the rubric. When any rubric has tags, <strong>Filter by tag</strong> buttons appear above the list: click a tag to see only the rubrics with that tag, or click <strong>All tags</strong> to bring the full list back. Tags work together with the search box, so you can narrow the list by both at once. Filtering only hides the rubrics that do not match — it never deletes anything.</p>
   </section>
 
   <section class="card no-print" aria-label="Version history">
@@ -1920,12 +1932,62 @@
     var input = document.getElementById('rubricSearchInput');
     return input ? input.value.trim().toLowerCase() : '';
   }
+  var activeTagFilter = '';
+  function cleanRubricTags(raw){
+    var parts = Array.isArray(raw) ? raw : String(raw || '').split(/[,;]/);
+    var seen = {}, tags = [];
+    parts.forEach(function(part){
+      var tag = String(part || '').trim().replace(/\s+/g, ' ').slice(0, 30).trim();
+      var key = tag.toLowerCase();
+      if (!tag || seen[key] || tags.length >= 8) return;
+      seen[key] = true; tags.push(tag);
+    });
+    return tags;
+  }
+  function entryTags(entry){ return cleanRubricTags(entry && entry.tags); }
+  function renderTagFilter(list){
+    var box = document.getElementById('rubricTagsFilter');
+    if (!box) return;
+    var seen = {}, tags = [];
+    list.forEach(function(entry){ entryTags(entry).forEach(function(tag){
+      var key = tag.toLowerCase();
+      if (!seen[key]) { seen[key] = true; tags.push(tag); }
+    }); });
+    tags.sort(function(a,b){ return a.toLowerCase() < b.toLowerCase() ? -1 : 1; });
+    if (activeTagFilter && !seen[activeTagFilter.toLowerCase()]) activeTagFilter = '';
+    box.innerHTML = '';
+    box.style.display = tags.length ? '' : 'none';
+    if (!tags.length) return;
+    var label = document.createElement('span');
+    label.className = 'tags-filter-label'; label.textContent = 'Filter by tag:';
+    box.appendChild(label);
+    function chip(text, value){
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'tag-filter-btn'; btn.textContent = text;
+      if (activeTagFilter.toLowerCase() === value.toLowerCase()) btn.classList.add('active');
+      btn.addEventListener('click', function(){ activeTagFilter = value; renderMyRubrics(); });
+      box.appendChild(btn);
+    }
+    chip('All tags', '');
+    tags.forEach(function(tag){ chip(tag, tag); });
+  }
+  function saveRubricTags(index, input){
+    var list = readMyRubrics(); var entry = list[index];
+    if (!entry) return;
+    entry.tags = cleanRubricTags(input ? input.value : '');
+    writeMyRubrics(list); renderMyRubrics();
+    var note = document.getElementById('saveNote');
+    if (note) note.textContent = entry.tags.length
+      ? 'Saved tags for "' + (entry.name || 'Untitled rubric') + '": ' + entry.tags.join(', ') + '.'
+      : 'Removed all tags from "' + (entry.name || 'Untitled rubric') + '".';
+  }
   function renderMyRubrics(){
     var list = readMyRubrics();
     var ul = document.getElementById('myRubricsList');
     var empty = document.getElementById('myRubricsEmpty');
     if (!ul) return;
     var query = rubricSearchQuery();
+    renderTagFilter(list);
     var row = document.getElementById('rubricSearchRow');
     if (row) row.style.display = list.length ? '' : 'none';
     var clearBtn = document.getElementById('clearRubricSearchBtn');
@@ -1935,7 +1997,10 @@
     var shown = 0;
     list.forEach(function(entry, index){
       var entryName = entry.name || 'Untitled rubric';
-      if (query && entryName.toLowerCase().indexOf(query) === -1) return;
+      var tags = entryTags(entry);
+      if (activeTagFilter && !tags.some(function(t){ return t.toLowerCase() === activeTagFilter.toLowerCase(); })) return;
+      if (query && entryName.toLowerCase().indexOf(query) === -1 &&
+          !tags.some(function(t){ return t.toLowerCase().indexOf(query) !== -1; })) return;
       shown++;
       var item = document.createElement('li');
       var name = document.createElement('span');
@@ -1964,14 +2029,32 @@
       del.textContent = 'Delete';
       del.addEventListener('click', function(){ deleteMyRubric(index); });
       item.appendChild(del);
+      var tagsRow = document.createElement('div');
+      tagsRow.className = 'rubric-tags';
+      tags.forEach(function(tag){
+        var chipEl = document.createElement('span');
+        chipEl.className = 'rubric-tag-chip'; chipEl.textContent = tag;
+        tagsRow.appendChild(chipEl);
+      });
+      var tagsInput = document.createElement('input');
+      tagsInput.type = 'text'; tagsInput.className = 'rubric-tags-input';
+      tagsInput.placeholder = 'Tags, e.g. English, Year 5';
+      tagsInput.value = tags.join(', ');
+      tagsInput.setAttribute('aria-label', 'Tags for ' + entryName);
+      tagsRow.appendChild(tagsInput);
+      var saveTags = document.createElement('button');
+      saveTags.type = 'button'; saveTags.className = 'save-tags-btn'; saveTags.textContent = 'Save tags';
+      saveTags.addEventListener('click', function(){ saveRubricTags(index, tagsInput); });
+      tagsRow.appendChild(saveTags);
+      item.appendChild(tagsRow);
       ul.appendChild(item);
     });
     var note = document.getElementById('rubricSearchNote');
     if (note) {
-      if (query && list.length) {
+      if ((query || activeTagFilter) && list.length) {
         note.textContent = shown === 1
-          ? '1 rubric matches your search.'
-          : shown + ' rubrics match your search.';
+          ? '1 rubric matches.'
+          : shown + ' rubrics match.';
         note.style.display = '';
       } else {
         note.textContent = '';
@@ -1980,9 +2063,8 @@
     }
     var noMatch = document.getElementById('myRubricsNoMatch');
     if (noMatch) {
-      if (query && list.length && shown === 0) {
-        var input = document.getElementById('rubricSearchInput');
-        noMatch.textContent = 'No saved rubric has "' + (input ? input.value.trim() : '') + '" in its name. Try a shorter word, or click Clear search to see all your rubrics again.';
+      if ((query || activeTagFilter) && list.length && shown === 0) {
+        noMatch.textContent = 'No saved rubric matches. Try a shorter search word, choose All tags, or click Clear search to see all your rubrics again.';
         noMatch.style.display = '';
       } else {
         noMatch.textContent = '';
@@ -1996,7 +2078,7 @@
     var list = readMyRubrics();
     var found = -1;
     list.forEach(function(entry, i){ if (entry.name === name) found = i; });
-    var entry = {name: name, savedAt: data.savedAt, data: data};
+    var entry = {name: name, savedAt: data.savedAt, data: data, tags: found >= 0 ? entryTags(list[found]) : []};
     if (found >= 0) list[found] = entry;
     else list.unshift(entry);
     writeMyRubrics(list);
@@ -2039,7 +2121,7 @@
     var data = JSON.parse(JSON.stringify(entry.data));
     data.title = copyName;
     data.savedAt = new Date().toISOString();
-    list.splice(index + 1, 0, {name: copyName, savedAt: data.savedAt, data: data});
+    list.splice(index + 1, 0, {name: copyName, savedAt: data.savedAt, data: data, tags: entryTags(entry)});
     writeMyRubrics(list);
     renderMyRubrics();
     var note = document.getElementById('saveNote');
