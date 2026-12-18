@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 36 of 48 — Rubric preview before print
 - **Branch:** `pair/36-rubric-preview-before-print`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added a **Preview before print** button at the top of the page, next to Print. Clicking it switches the page to a clean print preview: the editing sections and buttons are hidden (templates, My Rubrics, tools, remove/drag/width controls), the page goes white even in dark mode, and every box becomes read-only so nothing can be changed by accident. A burgundy **Print preview** bar at the top says editing is paused and offers **Print this** (opens the print window) and **Back to editing** (returns to the normal editor with everything editable again). Pressing the Escape key also goes back to editing. The preview bar itself never prints. Verified locally: 19 jsdom tests pass (button and draft hint, preview on/off, read-only boxes, Print this, Back to editing, Escape exit, print/export and tags features intact, preview bar hidden in print).
 - **Rica's part (to do):**
   1. Rewrite the "Draft:" hint at the top of the page (the previewHint line) in plain, friendly teacher words: click Preview before print to see how the rubric will look on paper, editing is paused in the preview so nothing changes by accident, Print this prints it, and Back to editing (or the Escape key) returns to the editor. Leave no "Draft:" in the preview wording.

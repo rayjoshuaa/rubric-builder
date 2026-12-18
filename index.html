@@ -256,12 +256,26 @@
     .remove-btn{display:none !important}
     .drag-handle{display:none !important}
     .width-tools{display:none !important}
+    .preview-bar{display:none !important}
     input[type="text"],input[type="number"],textarea{border:none;padding:2px}
     thead th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     td.picked,td.self-picked,td.peer-picked{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .total strong{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     @page{size:landscape;margin:12mm}
   }
+  .preview-bar{display:none;align-items:center;gap:12px;flex-wrap:wrap;background:var(--burgundy);color:#fff;border-radius:10px;padding:12px 16px;margin-bottom:20px}
+  .preview-bar strong{font-size:16px}
+  .preview-bar span{flex:1;min-width:200px;font-size:14px}
+  .preview-bar button{font:inherit;font-size:14px;cursor:pointer;background:#fff;color:var(--burgundy);border:none;border-radius:8px;padding:8px 14px}
+  body.preview .preview-bar{display:flex}
+  body.preview{background:#fff}
+  body.preview .no-print{display:none !important}
+  body.preview .remove-btn,body.preview .drag-handle,body.preview .width-tools{display:none !important}
+  body.preview .card{border:none;box-shadow:none}
+  body.preview table{pointer-events:none}
+  body.preview input[type="text"],body.preview input[type="number"],body.preview textarea{border:none;background:transparent}
+  body.preview thead th input{background:transparent;color:#fff}
+  body.preview thead th .pts input{background:#fff;color:#22242a}
   footer.app{color:var(--muted);font-size:13px;text-align:center;margin-top:8px}
   @media (max-width:760px){
     .fields{grid-template-columns:1fr}
@@ -279,11 +293,19 @@
   </header>
 
   <div class="actions no-print">
+    <button type="button" id="previewBtn" aria-pressed="false">Preview before print</button>
     <button type="button" id="printBtn">Print</button>
     <button type="button" id="exportPdfBtn">Export as PDF</button>
     <button type="button" id="saveRubricBtn">Save rubric</button>
     <button type="button" id="shareLinkBtn">Copy sharing link</button>
     <button type="button" id="darkModeBtn" aria-pressed="false">Dark mode</button>
+  </div>
+  <p class="hint no-print" id="previewHint">Want to check it before you print? Click <strong>Preview before print</strong> at the top of the page to see how your rubric will look on paper. Editing is paused in the preview, so nothing can be changed by accident. Click <strong>Print this</strong> to print it, or <strong>Back to editing</strong> (or press the <strong>Escape</strong> key) to return to the editor.</p>
+  <div class="preview-bar" id="previewBar" role="region" aria-label="Print preview">
+    <strong>Print preview</strong>
+    <span>This is how your rubric will look when printed. Editing is paused here.</span>
+    <button type="button" id="previewPrintBtn">Print this</button>
+    <button type="button" id="previewExitBtn">Back to editing</button>
   </div>
   <p class="hint no-print" id="darkHint">Working late? Click <strong>Dark mode</strong> at the top of the page for a dark page that is easier on your eyes at night, and click <strong>Light mode</strong> to go back. The page remembers your choice in this browser, and printing always uses the light page, so your printout stays clear.</p>
   <p class="hint no-print" id="exportHint">Want a PDF copy? Click <strong>Export as PDF</strong> at the top of the page. In the print window that opens, choose <strong>Save as PDF</strong>. The file name comes from your rubric title — and if you typed a student's name, that is added too, so each student's copy is easy to find.</p>
@@ -2276,6 +2298,32 @@
     window.print();
     setTimeout(restoreTitle, 1000);
   }
+  var previewOn = false;
+  function setPreview(on){
+    previewOn = !!on;
+    document.body.classList.toggle('preview', previewOn);
+    var btn = document.getElementById('previewBtn');
+    if (btn) {
+      btn.setAttribute('aria-pressed', previewOn ? 'true' : 'false');
+      btn.textContent = previewOn ? 'Back to editing' : 'Preview before print';
+    }
+    var fields = document.querySelectorAll('input, textarea');
+    for (var i = 0; i < fields.length; i++) {
+      if (fields[i].id === 'shareLinkField') continue;
+      fields[i].readOnly = previewOn;
+    }
+    if (previewOn) {
+      var exit = document.getElementById('previewExitBtn');
+      if (exit) exit.focus();
+      window.scrollTo(0, 0);
+    }
+  }
+  document.getElementById('previewBtn').addEventListener('click', function(){ setPreview(!previewOn); });
+  document.getElementById('previewExitBtn').addEventListener('click', function(){ setPreview(false); });
+  document.getElementById('previewPrintBtn').addEventListener('click', function(){ window.print(); });
+  document.addEventListener('keydown', function(e){
+    if (previewOn && (e.key === 'Escape' || e.key === 'Esc')) setPreview(false);
+  });
   document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
   document.getElementById('exportPdfBtn').addEventListener('click', exportPdf);
 
