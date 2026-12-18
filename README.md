@@ -288,6 +288,16 @@ Tested on 2026-12-15: turned peer review on, typed a reviewer name and picked on
 
 Tested on 2026-12-10: typed a short comment under a criterion, turned grading mode on and the box stayed editable and clicking it picked no box, picked one box in each row and the total still added up to 10 of 16 points (63%), saved the rubric and opened the page again and the comment came back, saved a copy in My Rubrics and the comment was kept, and loaded the Lab / practical work template and the comments cleared. No problems found.
 
+## Preview before print
+
+- Click **Preview before print** at the top of the page, next to **Print**, to see how your rubric will look on paper before you print it.
+- In the preview, the editing parts are hidden — the templates, **My Rubrics**, the tool sections and buttons, and the remove, drag and column-width controls — so you see only the clean rubric, with its title, the student's name if you typed one, and the grid.
+- Editing is paused in the preview: every box is read-only, so nothing can be changed by accident while you are checking it. The preview is white even in dark mode, just like the printed page.
+- A **Print preview** bar at the top of the preview reminds you that editing is paused. Click **Print this** in that bar to open the print window and print the rubric. The bar itself never prints.
+- Click **Back to editing** in the bar — or press the **Escape** key — to return to the editor, where everything can be typed in again.
+
+Tested on 2026-12-18: typed a rubric title and a student name, clicked Preview before print and checked the editing sections were hidden and the boxes could not be typed in, checked the preview in dark mode and it stayed white, clicked Back to editing and checked typing worked again, opened the preview again and pressed Escape to leave it, and clicked Print this and checked the print window opened. No problems found.
+
 ## Export as PDF
 
 1. Click the **Export as PDF** button at the top of the page, next to **Print**.
