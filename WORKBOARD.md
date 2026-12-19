@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 40 of 48 — Rubric archiving (hide old rubrics)
 - **Branch:** `pair/40-rubric-archiving`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added an **Archive** button next to each saved rubric in **My Rubrics**. Archiving hides that rubric from the list without deleting it: archived rubrics stay hidden (including from search and tag filtering) until the **Show archived rubrics (n)** box above the list is ticked, then they show with an **Archived** label and an **Unarchive** button that brings them back. If every saved rubric is archived, the list explains that and points to the tick box, and a search with no match mentions hidden archived rubrics. Archiving unticks the rubric from batch printing, a Duplicate of an archived rubric starts unarchived, saving a copy again under the same title brings it back unarchived, and older saved rubrics without an archived flag show as normal. Verified locally: 25 jsdom tests pass (archive/unarchive, hidden by default, show-archived toggle and count, Archived label, search, duplicate, re-save, reload persistence, old entries).
 - **Rica's part (to do):**
   1. Rewrite the "Draft:" hint in My Rubrics (the archiveHint line) in plain, friendly teacher words: Archive hides an old saved rubric without deleting it, archived rubrics stay hidden until Show archived rubrics is ticked, Unarchive brings one back, and archiving never deletes anything. Leave no "Draft:" in the archiving wording.

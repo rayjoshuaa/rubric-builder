@@ -361,6 +361,9 @@
       <button type="button" id="clearRubricSearchBtn" style="display:none">Clear search</button>
     </div>
     <div class="rubric-tags-filter" id="rubricTagsFilter" style="display:none"></div>
+    <div class="rubric-archive-row" id="rubricArchiveRow" style="display:none;margin:8px 0">
+      <label><input type="checkbox" id="showArchivedToggle"> <span id="showArchivedLabel">Show archived rubrics</span></label>
+    </div>
     <p id="rubricSearchNote" class="hint" aria-live="polite" style="display:none"></p>
     <p id="myRubricsEmpty" class="rubrics-empty">You have no saved rubrics yet. When you like this rubric, click "Save a copy of this rubric" above to keep it here, and open it again any time.</p>
     <p id="myRubricsNoMatch" class="rubrics-empty" style="display:none"></p>
@@ -374,6 +377,7 @@
     <p class="hint">Saved copies stay in this browser only. Open one to work on it again, click Duplicate to make a copy of it, or delete one you no longer need.</p>
     <p class="hint" id="rubricSearchHint">Looking for one rubric in a long list? Type in the <strong>Search my rubrics</strong> box above and your saved rubrics are filtered by name as you type. Capital letters do not matter, and you only need part of the name — for example, typing <strong>essay</strong> finds every rubric with "essay" in its name. The note under the box tells you how many rubrics match. Click <strong>Clear search</strong> to bring the full list back. Searching only hides the rubrics that do not match — it never deletes anything.</p>
     <p class="hint" id="batchPrintHint">Need to print a few rubrics at once? Tick the <strong>Print</strong> box next to each saved rubric you want — or click <strong>Select all</strong> to tick every one — then click <strong>Print selected</strong>. They all print in one go, each rubric on its own page, so you do not have to open and print them one by one. Click <strong>Clear selection</strong> to untick them all. <strong>Print selected</strong> stays greyed out until you tick at least one rubric, and searching or filtering by tag does not untick a rubric you have already chosen.</p>
+    <p class="hint" id="archiveHint">Finished with a rubric for now, but want to keep it? Click <strong>Archive</strong> next to it in <strong>My Rubrics</strong> and it will be hidden from the list — archiving never deletes anything. Archived rubrics stay hidden, including from search, until you tick <strong>Show archived rubrics</strong> above the list; then they appear with an <strong>Archived</strong> label. Click <strong>Unarchive</strong> to bring one back into your list.</p>
     <p class="hint" id="rubricTagsHint">Want to group your rubrics? Each saved rubric has its own <strong>tags box</strong> — type tags separated by commas, for example <strong>English, Year 5</strong>, then click <strong>Save tags</strong>. Your tags show as small labels on the rubric. When any rubric has tags, <strong>Filter by tag</strong> buttons appear above the list: click a tag to see only the rubrics with that tag, or click <strong>All tags</strong> to bring the full list back. Tags work together with the search box, so you can narrow the list by both at once. Filtering only hides the rubrics that do not match — it never deletes anything.</p>
   </section>
 
@@ -2094,6 +2098,20 @@
       ? 'Saved tags for "' + (entry.name || 'Untitled rubric') + '": ' + entry.tags.join(', ') + '.'
       : 'Removed all tags from "' + (entry.name || 'Untitled rubric') + '".';
   }
+  var showArchived = false;
+  function entryArchived(entry){ return !!(entry && entry.archived === true); }
+  function setRubricArchived(index, archived){
+    var list = readMyRubrics(); var entry = list[index];
+    if (!entry) return;
+    entry.archived = !!archived;
+    entry.archivedAt = archived ? new Date().toISOString() : null;
+    if (archived) delete selectedBatchNames[entry.name || 'Untitled rubric'];
+    writeMyRubrics(list); renderMyRubrics();
+    var note = document.getElementById('saveNote');
+    if (note) note.textContent = archived
+      ? 'Archived "' + (entry.name || 'Untitled rubric') + '". Tick "Show archived rubrics" to see it again.'
+      : 'Unarchived "' + (entry.name || 'Untitled rubric') + '". It is back in My Rubrics.';
+  }
   function renderMyRubrics(){
     var list = readMyRubrics();
     var ul = document.getElementById('myRubricsList');
@@ -2105,12 +2123,20 @@
     if (row) row.style.display = list.length ? '' : 'none';
     var clearBtn = document.getElementById('clearRubricSearchBtn');
     if (clearBtn) clearBtn.style.display = query ? '' : 'none';
+    var archivedCount = list.filter(entryArchived).length;
+    var archiveRow = document.getElementById('rubricArchiveRow');
+    if (archiveRow) archiveRow.style.display = archivedCount ? '' : 'none';
+    var archiveLabel = document.getElementById('showArchivedLabel');
+    if (archiveLabel) archiveLabel.textContent = 'Show archived rubrics (' + archivedCount + ')';
+    var archiveToggle = document.getElementById('showArchivedToggle');
+    if (archiveToggle) archiveToggle.checked = showArchived;
     ul.innerHTML = '';
     if (empty) empty.style.display = list.length ? 'none' : '';
     var shown = 0;
     list.forEach(function(entry, index){
       var entryName = entry.name || 'Untitled rubric';
       var tags = entryTags(entry);
+      if (entryArchived(entry) && !showArchived) return;
       if (activeTagFilter && !tags.some(function(t){ return t.toLowerCase() === activeTagFilter.toLowerCase(); })) return;
       if (query && entryName.toLowerCase().indexOf(query) === -1 &&
           !tags.some(function(t){ return t.toLowerCase().indexOf(query) !== -1; })) return;
@@ -2125,6 +2151,12 @@
         lockedLabel.className = 'rubric-date rubric-locked-label';
         lockedLabel.textContent = 'Locked';
         item.appendChild(lockedLabel);
+      }
+      if (entryArchived(entry)) {
+        var archivedLabel = document.createElement('span');
+        archivedLabel.className = 'rubric-date rubric-archived-label';
+        archivedLabel.textContent = 'Archived';
+        item.appendChild(archivedLabel);
       }
       var date = document.createElement('span');
       date.className = 'rubric-date';
@@ -2157,6 +2189,12 @@
       dup.textContent = 'Duplicate';
       dup.addEventListener('click', function(){ duplicateMyRubric(index); });
       item.appendChild(dup);
+      var arch = document.createElement('button');
+      arch.type = 'button';
+      arch.className = 'archive-btn';
+      arch.textContent = entryArchived(entry) ? 'Unarchive' : 'Archive';
+      arch.addEventListener('click', function(){ setRubricArchived(index, !entryArchived(entry)); });
+      item.appendChild(arch);
       var del = document.createElement('button');
       del.type = 'button';
       del.className = 'delete-btn';
@@ -2197,8 +2235,11 @@
     }
     var noMatch = document.getElementById('myRubricsNoMatch');
     if (noMatch) {
-      if ((query || activeTagFilter) && list.length && shown === 0) {
-        noMatch.textContent = 'No saved rubric matches. Try a shorter search word, choose All tags, or click Clear search to see all your rubrics again.';
+      if (list.length && shown === 0 && archivedCount && !showArchived && !query && !activeTagFilter) {
+        noMatch.textContent = 'All your saved rubrics are archived. Tick "Show archived rubrics" above to see them again.';
+        noMatch.style.display = '';
+      } else if ((query || activeTagFilter) && list.length && shown === 0) {
+        noMatch.textContent = 'No saved rubric matches. Try a shorter search word, choose All tags, or click Clear search to see all your rubrics again.' + (archivedCount && !showArchived ? ' Archived rubrics are hidden: tick "Show archived rubrics" to include them.' : '');
         noMatch.style.display = '';
       } else {
         noMatch.textContent = '';
@@ -2210,7 +2251,7 @@
   var selectedBatchNames = {};
   function batchSelectedEntries(){
     return readMyRubrics().filter(function(entry){
-      return !!selectedBatchNames[entry.name || 'Untitled rubric'];
+      return !entryArchived(entry) && !!selectedBatchNames[entry.name || 'Untitled rubric'];
     });
   }
   function updateBatchPrintTools(){
@@ -2314,7 +2355,7 @@
     var list = readMyRubrics();
     var found = -1;
     list.forEach(function(entry, i){ if (entry.name === name) found = i; });
-    var entry = {name: name, savedAt: data.savedAt, data: data, tags: found >= 0 ? entryTags(list[found]) : []};
+    var entry = {name: name, savedAt: data.savedAt, data: data, tags: found >= 0 ? entryTags(list[found]) : [], archived: false, archivedAt: null};
     if (found >= 0) list[found] = entry;
     else list.unshift(entry);
     writeMyRubrics(list);
@@ -2357,7 +2398,7 @@
     var data = JSON.parse(JSON.stringify(entry.data));
     data.title = copyName;
     data.savedAt = new Date().toISOString();
-    list.splice(index + 1, 0, {name: copyName, savedAt: data.savedAt, data: data, tags: entryTags(entry)});
+    list.splice(index + 1, 0, {name: copyName, savedAt: data.savedAt, data: data, tags: entryTags(entry), archived: false, archivedAt: null});
     writeMyRubrics(list);
     renderMyRubrics();
     var note = document.getElementById('saveNote');
@@ -2638,6 +2679,8 @@
   window.addEventListener('afterprint', endBatchPrint);
   var rubricSearchInput = document.getElementById('rubricSearchInput');
   if (rubricSearchInput) rubricSearchInput.addEventListener('input', renderMyRubrics);
+  var showArchivedToggle = document.getElementById('showArchivedToggle');
+  if (showArchivedToggle) showArchivedToggle.addEventListener('change', function(){ showArchived = !!showArchivedToggle.checked; renderMyRubrics(); });
   var clearRubricSearchBtn = document.getElementById('clearRubricSearchBtn');
   if (clearRubricSearchBtn) clearRubricSearchBtn.addEventListener('click', function(){
     var input = document.getElementById('rubricSearchInput');
