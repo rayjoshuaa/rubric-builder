@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 38 of 48 — Rubric comments (teacher notes on the rubric)
 - **Branch:** `pair/38-rubric-comments`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added a **Teacher notes** box under the grid (below the peer review area, always visible). It is one general note for the whole rubric, separate from the per-criterion comment boxes. The note is saved with the rubric (Save rubric, My Rubrics copies, version history and sharing links all carry it), restored when the rubric is opened again, and cleared when a template is loaded. It prints with the rubric, shows in Preview before print (read-only there), and appears under "Teacher notes:" when the rubric is printed through Print selected (batch print), with line breaks kept. Typing in it works with Undo/Redo. Older saved rubrics without teacher notes open with the box blank. Verified locally: 15 jsdom tests pass (box and label, saved with rubric, stored copies, Undo/Redo, batch print with HTML escaping and line breaks, preview read-only, template load clears it).
 - **Rica's part (to do):**
   1. Rewrite the "Draft:" hint under the Teacher notes box (the teacherNotesHint line) in plain, friendly teacher words: this box is for a general note about the whole rubric or the student, it is saved and printed with the rubric, and it is different from the small comment box under each criterion. Leave no "Draft:" in the teacher-notes wording.

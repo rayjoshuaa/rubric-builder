@@ -156,6 +156,9 @@
   .bulk-table .bulk-total,.bulk-table .bulk-pct,.bulk-table .bulk-grade{text-align:center;font-weight:bold;white-space:nowrap}
   .bulk-remove{font:inherit;font-size:13px;cursor:pointer;background:#fff;color:var(--burgundy);border:1px solid var(--burgundy);border-radius:6px;padding:5px 10px}
   body.dark .bulk-remove{background:#2e2933;color:#f3d27a;border-color:#f3d27a}
+  .teacher-notes{margin-top:18px}
+  .teacher-notes label{display:block;font-weight:600;color:var(--burgundy);margin-bottom:6px}
+  .teacher-notes textarea{width:100%;box-sizing:border-box;min-height:84px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
   .peer-review{margin-top:14px}
   .peer-review .peer-reviewer{margin-bottom:12px}
   .peer-review label{display:block;font-weight:600;color:var(--burgundy);margin-bottom:6px}
@@ -237,6 +240,7 @@
   body.dark td.peer-picked{background:#3a2d52}
   body.dark .peer-review input[type="text"]{background:#2e2933;color:var(--ink)}
   body.dark .self-reflection textarea{background:#2e2933;color:var(--ink)}
+  body.dark .teacher-notes textarea{background:#2e2933;color:var(--ink)}
   body.dark tbody th .remove-btn{color:#f3d27a;border-color:#f3d27a}
   body.dark .drag-handle{color:#f3d27a;border-color:#f3d27a}
   body.dark .drag-handle:hover{background:#3a3340}
@@ -292,6 +296,7 @@
   .batch-page h2{color:var(--burgundy);margin:0 0 6px;font-size:24px}
   .batch-page .batch-meta{color:var(--muted);font-size:14px;margin:0 0 14px}
   .batch-page .batch-max{text-align:right;font-size:16px;margin-top:12px}
+  .batch-page .batch-teacher-notes{margin-top:14px;font-size:15px}
   footer.app{color:var(--muted);font-size:13px;text-align:center;margin-top:8px}
   @media (max-width:760px){
     .fields{grid-template-columns:1fr}
@@ -595,6 +600,11 @@
           <textarea id="peerSuggestion" placeholder="One kind suggestion is... (for example: add one more example to make it even stronger.)"></textarea>
         </div>
       </div>
+    </div>
+    <div class="teacher-notes" id="teacherNotesSection">
+      <label for="teacherNotes">Teacher notes</label>
+      <textarea id="teacherNotes" placeholder="Write a note about this rubric or this student (optional)"></textarea>
+      <p class="hint no-print" id="teacherNotesHint">Use this box for one general note about the whole rubric or this student — for example, what to practise next or a reminder for next time. It is saved and printed with the rubric. This is different from the small comment box under each criterion, which is for a note about that one criterion.</p>
     </div>
     <p class="hint no-print">The maximum score is the highest level points times the weights of all the criteria added together (with every weight at 1, that is the number of criteria times the highest level points). Change any points box and it updates right away. Use + Add criterion to add a row and + Add level to add a column. Each row and column has its own Remove button, and at least one row and one column always stay. Each row has a comment box under its name for a short note about this student on that criterion — it prints with the rubric and is saved with it.</p>
   </section>
@@ -1204,6 +1214,7 @@
       className: document.getElementById('classField').value,
       teacher: document.getElementById('teacherField').value,
       studentName: document.getElementById('studentField').value,
+      teacherNotes: document.getElementById('teacherNotes').value,
       selfReflection: {
         didWell: document.getElementById('selfDidWell').value,
         improve: document.getElementById('selfImprove').value
@@ -1838,6 +1849,7 @@
     document.getElementById('classField').value = data.className || '';
     document.getElementById('teacherField').value = data.teacher || '';
     document.getElementById('studentField').value = data.studentName || '';
+    document.getElementById('teacherNotes').value = (typeof data.teacherNotes === 'string') ? data.teacherNotes : '';
     var savedReflection = (data.selfReflection && typeof data.selfReflection === 'object') ? data.selfReflection : {};
     document.getElementById('selfDidWell').value = savedReflection.didWell || '';
     document.getElementById('selfImprove').value = savedReflection.improve || '';
@@ -2207,6 +2219,10 @@
       html += '</tr>';
     });
     html += '</tbody></table>';
+    if (data.teacherNotes) {
+      html += '<p class="batch-teacher-notes"><strong>Teacher notes:</strong><br>' +
+        batchEscape(data.teacherNotes).replace(/\n/g, '<br>') + '</p>';
+    }
     html += '<p class="batch-max">Maximum score: <strong>' +
       batchEscape(String(Math.round(maxScore * 100) / 100)) + '</strong></p></section>';
     return html;
@@ -2390,7 +2406,7 @@
   document.addEventListener('input', function(e){
     var t = e.target;
     if (!t || !t.matches) return;
-    if (t.matches('#rubricTitle, #subjectField, #classField, #teacherField, #studentField, .level-name, .level-points, .level-guide, .criterion-name, .criterion-weight, .criterion-comment, #selfDidWell, #selfImprove, #peerReviewer, #peerDidWell, #peerSuggestion, #rubricBody td textarea')) {
+    if (t.matches('#rubricTitle, #subjectField, #classField, #teacherField, #studentField, .level-name, .level-points, .level-guide, .criterion-name, .criterion-weight, .criterion-comment, #selfDidWell, #selfImprove, #peerReviewer, #peerDidWell, #peerSuggestion, #teacherNotes, #rubricBody td textarea')) {
       if (t.matches('.criterion-weight')) recalc();
       scheduleHistory();
     }

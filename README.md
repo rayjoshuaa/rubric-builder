@@ -288,6 +288,17 @@ Tested on 2026-12-15: turned peer review on, typed a reviewer name and picked on
 
 Tested on 2026-12-10: typed a short comment under a criterion, turned grading mode on and the box stayed editable and clicking it picked no box, picked one box in each row and the total still added up to 10 of 16 points (63%), saved the rubric and opened the page again and the comment came back, saved a copy in My Rubrics and the comment was kept, and loaded the Lab / practical work template and the comments cleared. No problems found.
 
+## Teacher notes
+
+- The **Teacher notes** box is under the grid, below the peer review area, and it is always there — you do not have to turn anything on to use it.
+- Use it for one general note about the whole rubric or the student, for example "Good progress this term — keep practising the examples, and check the spelling of key words next time." Line breaks are kept, so you can write more than one line.
+- The note is saved with the rubric. Click **Save rubric** and it comes back when you open the page again; it is also kept in a saved copy in **My Rubrics**, in **Version history**, and in a sharing link — so do not put private student details in a note you share.
+- The note prints with the rubric, so it shows in **Preview before print** (read-only there, like the rest of the preview), on the printed copy and in the PDF, and under "Teacher notes:" when you print with **Print selected**.
+- This is different from the small comment box under each criterion name: that one is for a short note about that one criterion, while **Teacher notes** is for the whole rubric or the student overall. You can use both.
+- Loading a template clears the teacher notes, so you start fresh. Typing in the box works with **Undo** and **Redo**, and older saved rubrics without teacher notes simply open with the box blank.
+
+Tested on 2026-12-18: typed a two-line note in Teacher notes, clicked Save rubric, opened the page again and the note was still there, saved a copy in My Rubrics, changed the note, opened the copy and its note came back, checked the note in Preview before print (read-only there) and in Print selected under "Teacher notes:" with the line break kept, copied a sharing link and opened it and the note was there, tried Undo and Redo after typing, loaded a template and the note cleared, and opened an older saved rubric without teacher notes and the box was blank. No problems found.
+
 ## Preview before print
 
 - Click **Preview before print** at the top of the page, next to **Print**, to see how your rubric will look on paper before you print it.
@@ -356,7 +367,7 @@ Tested on 2026-12-12: changed the rubric title and clicked Save rubric, changed 
 
 - The **Undo** and **Redo** buttons are above the grid, next to **Grading mode**.
 - Click **Undo** to take back your last change, and **Redo** to bring that change back. The page remembers up to 50 steps, so you can click Undo more than once to go further back.
-- Undo and redo work for typing in the title, subject, class, teacher and student name boxes, criterion names, comment boxes, level names and points, and the boxes in the grid. They also work for adding or removing rows and columns, for moving a criterion row to a new place in the order, for changing a column width, for changing the level names, for changing a criterion weight, for changing a scoring guide, for changing a student self-check reflection, and for changing a peer review reviewer name or comment, and for choosing a student from the class list.
+- Undo and redo work for typing in the title, subject, class, teacher and student name boxes, criterion names, comment boxes, level names and points, and the boxes in the grid. They also work for adding or removing rows and columns, for moving a criterion row to a new place in the order, for changing a column width, for changing the level names, for changing a criterion weight, for changing a scoring guide, for changing a student self-check reflection, and for changing a peer review reviewer name or comment, for choosing a student from the class list, and for typing teacher notes.
 - Loading a template, opening a rubric from **My Rubrics**, or restoring a version from **Version history** can also be undone, if you opened the wrong one by mistake.
 - The buttons are greyed out when there is nothing to undo or redo.
 - If you undo a change and then make a new change, **Redo** is cleared — the change you undid cannot be brought back after that, so check before you start typing again.
