@@ -10,15 +10,15 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 ## Current task
 
-- **Task:** 38 of 48 — Rubric comments (teacher notes on the rubric)
-- **Branch:** `pair/38-rubric-comments`
+- **Task:** 39 of 48 — Rubric locking (freeze a finished rubric)
+- **Branch:** `pair/39-rubric-locking`
 - **Status:** RICA-DONE
-- **Ray's part (done):** Added a **Teacher notes** box under the grid (below the peer review area, always visible). It is one general note for the whole rubric, separate from the per-criterion comment boxes. The note is saved with the rubric (Save rubric, My Rubrics copies, version history and sharing links all carry it), restored when the rubric is opened again, and cleared when a template is loaded. It prints with the rubric, shows in Preview before print (read-only there), and appears under "Teacher notes:" when the rubric is printed through Print selected (batch print), with line breaks kept. Typing in it works with Undo/Redo. Older saved rubrics without teacher notes open with the box blank. Verified locally: 15 jsdom tests pass (box and label, saved with rubric, stored copies, Undo/Redo, batch print with HTML escaping and line breaks, preview read-only, template load clears it).
+- **Ray's part (done):** Added a **Lock rubric** button at the top of the page. Locking freezes the finished rubric itself: title, subject, class, teacher, level names, points and scoring guides, criterion names and weights, and every grid box become read-only, and Add criterion, Add level, the level-names picker, Remove buttons, column Width buttons and Drag handles are disabled. A gold "This rubric is locked" banner shows while locked and the button becomes **Unlock rubric**. Student name, per-criterion comment boxes, Teacher notes, self-check and peer review writing, and grading / self-check / peer picks still work while locked, so a locked rubric can still be used to grade. Print, Export as PDF, Preview before print, Save rubric and Copy sharing link still work, and leaving Preview does not unlock the rubric. The lock is saved with the rubric (Save rubric, My Rubrics copies, which show a "Locked" label in the list, version history and sharing links all carry it), locking and unlocking work with Undo/Redo, loading a template gives an unlocked rubric, and older saved rubrics without a lock open unlocked. Verified locally: 46 jsdom tests pass (lock/unlock, read-only fields, disabled controls, grading picks while locked, preview exit keeps lock, save/reload, Undo/Redo, My Rubrics Locked label, sharing link opens locked, old saves open unlocked).
 - **Rica's part (to do):**
-  1. Rewrite the "Draft:" hint under the Teacher notes box (the teacherNotesHint line) in plain, friendly teacher words: this box is for a general note about the whole rubric or the student, it is saved and printed with the rubric, and it is different from the small comment box under each criterion. Leave no "Draft:" in the teacher-notes wording.
-  2. Test it: type a note in Teacher notes, click Save rubric, reload the page and check the note is still there. Save a copy in My Rubrics, change the note, open the copy and check its note comes back. Check the note shows in Preview before print and in the print preview, and try Undo after typing.
-  3. Write a short "Teacher notes" guide in README.md: where the box is, what it is for, that it saves and prints with the rubric, and how it differs from the per-criterion comment boxes.
-  4. Commit with clear messages, push to pair/38-rubric-comments, and set the Status above to RICA-DONE in the same push.
+  1. Rewrite the "Draft:" hint under the top buttons (the lockHint line) in plain, friendly teacher words: Lock rubric freezes the finished rubric so it cannot be changed by accident, what stays frozen, what still works while locked (student name, comments, teacher notes and grading picks), Unlock rubric makes it editable again, and the lock is saved with the rubric. Leave no "Draft:" in the locking wording.
+  2. Test it: lock the rubric and try typing in the title, a level name, points and a grid box (they should not change), check Add criterion / Add level / Remove are greyed out, grade a student with picks while locked, type a student name, a comment and a teacher note, click Save rubric, reload and check it is still locked, then unlock and check you can edit again. Check Preview before print and Print still work while locked.
+  3. Write a short "Locking a rubric" guide in README.md: where the button is, what locking freezes, what still works while locked, how to unlock, and that the lock saves with the rubric and shows as "Locked" in My Rubrics.
+  4. Commit with clear messages, push to pair/39-rubric-locking, and set the Status above to RICA-DONE in the same push.
 
 ## Task queue
 
@@ -59,8 +59,8 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 35. Rubric tags / categories — DONE (PR #35, 2026-12-18)
 36. Rubric preview before print — DONE (PR #36, 2026-12-18)
 37. Print multiple rubrics (batch print) — DONE (PR #37, 2026-12-18)
-38. Rubric comments (teacher notes on the rubric) — CURRENT
-39. Rubric locking (freeze a finished rubric)
+38. Rubric comments (teacher notes on the rubric) — DONE (PR #38, 2026-12-19)
+39. Rubric locking (freeze a finished rubric) — CURRENT
 40. Rubric archiving (hide old rubrics)
 41. Accessibility pass (keyboard, screen reader)
 42. Mobile layout pass (small screens)
@@ -110,3 +110,4 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 - PR #35 — Task 35: Rubric tags / categories, merged 2026-12-18. Count now 36 of 48 for Pair Extraordinaire Gold.
 - PR #36 — Task 36: Rubric preview before print, merged 2026-12-18. Count now 37 of 48 for Pair Extraordinaire Gold.
 - PR #37 — Task 37: Print multiple rubrics (batch print), merged 2026-12-18. Count now 38 of 48 for Pair Extraordinaire Gold.
+- PR #38 — Task 38: Rubric comments (teacher notes on the rubric), merged 2026-12-19. Count now 39 of 48 for Pair Extraordinaire Gold.
