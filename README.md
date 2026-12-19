@@ -160,7 +160,7 @@ Tested on 2026-12-07: saved two copies with different names, opened each one bac
 
 ## Duplicate a rubric
 
-- Next to every saved copy under **My Rubrics** there are three buttons: **Open**, **Duplicate**, and **Delete**. Click **Duplicate** to make a copy of that saved rubric.
+- Next to every saved copy under **My Rubrics** there are buttons including **Open**, **Duplicate**, **Archive**, and **Delete**. Click **Duplicate** to make a copy of that saved rubric.
 - The copy appears right below the original in the list, named "<name> (copy)". If you duplicate the same rubric again, the next copy is named "(copy 2)", then "(copy 3)", so nothing is ever overwritten.
 - The copy's title changes to the copy name, and its saved date is refreshed. Opening the copy loads it just like any other saved rubric.
 - The original is not changed. Duplicating never touches the original rubric — you can change or delete the copy and the original stays exactly as it was.
@@ -190,6 +190,17 @@ Tested on 2026-12-17: saved three rubrics with different names, searched for par
 - Filtering never deletes a rubric. It only hides the rubrics that do not match — click **All tags** and clear the search, and everything is still there.
 
 Tested on 2026-12-17: saved three rubrics, gave two of them the English tag and one a different tag and the labels showed on each rubric, clicked the English filter button and only those two stayed, clicked All tags and the full list came back, used the search box together with a tag filter, duplicated a tagged rubric and the copy kept the tags, removed all tags from one rubric, and checked the section in dark mode. No problems found.
+
+## Archiving old rubrics
+
+- Every saved copy under **My Rubrics** has an **Archive** button next to it, alongside **Open**, **Duplicate**, and **Delete**. Click **Archive** when you are finished with a rubric for now but want to keep it.
+- Archiving hides the rubric from the **My Rubrics** list without deleting it. Archiving never deletes anything — the rubric stays saved in this browser, just out of sight, so your list only shows the rubrics you are using.
+- Archived rubrics are also hidden from search and from tag filtering, so searching for an archived rubric will not find it while it is hidden.
+- To see them again, tick **Show archived rubrics** above the list (the number in brackets tells you how many are archived). Archived rubrics then appear in the list with an **Archived** label. Untick the box and they hide again.
+- Click **Unarchive** next to an archived rubric to bring it back into your list for good. It then shows, searches, and filters like any other saved rubric.
+- If every saved rubric is archived, the list tells you so and points you to the **Show archived rubrics** tick box. Archiving a rubric also unticks it from batch printing, a **Duplicate** of an archived rubric starts unarchived, and saving a copy again under the same title brings it back unarchived.
+
+Tested on 2026-12-19: saved two copies in My Rubrics, archived one and it disappeared from the list while the other stayed, ticked Show archived rubrics and it came back with an Archived label and an Unarchive button, unticked and it hid again, searched for the archived rubric while it was hidden and it was not found, opened the page again and the archived rubric was still hidden, then unarchived it and it stayed in the list. No problems found.
 
 ## Templates gallery
 
