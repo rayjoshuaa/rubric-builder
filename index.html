@@ -157,6 +157,9 @@
   .bulk-remove{font:inherit;font-size:13px;cursor:pointer;background:#fff;color:var(--burgundy);border:1px solid var(--burgundy);border-radius:6px;padding:5px 10px}
   body.dark .bulk-remove{background:#2e2933;color:#f3d27a;border-color:#f3d27a}
   .teacher-notes{margin-top:18px}
+  .lock-status{background:#fdf3d7;border:1px solid var(--gold);border-radius:8px;padding:10px 14px;font-weight:600}
+  body.dark .lock-status{background:#3a3320;color:var(--ink)}
+  body.locked .remove-btn,body.locked .drag-handle,body.locked .width-tools{opacity:.35}
   .teacher-notes label{display:block;font-weight:600;color:var(--burgundy);margin-bottom:6px}
   .teacher-notes textarea{width:100%;box-sizing:border-box;min-height:84px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
   .peer-review{margin-top:14px}
@@ -318,6 +321,7 @@
     <button type="button" id="printBtn">Print</button>
     <button type="button" id="exportPdfBtn">Export as PDF</button>
     <button type="button" id="saveRubricBtn">Save rubric</button>
+    <button type="button" id="lockBtn" aria-pressed="false">Lock rubric</button>
     <button type="button" id="shareLinkBtn">Copy sharing link</button>
     <button type="button" id="darkModeBtn" aria-pressed="false">Dark mode</button>
   </div>
@@ -331,6 +335,8 @@
   <p class="hint no-print" id="darkHint">Working late? Click <strong>Dark mode</strong> at the top of the page for a dark page that is easier on your eyes at night, and click <strong>Light mode</strong> to go back. The page remembers your choice in this browser, and printing always uses the light page, so your printout stays clear.</p>
   <p class="hint no-print" id="exportHint">Want a PDF copy? Click <strong>Export as PDF</strong> at the top of the page. In the print window that opens, choose <strong>Save as PDF</strong>. The file name comes from your rubric title — and if you typed a student's name, that is added too, so each student's copy is easy to find.</p>
   <p class="hint no-print" id="shareHint">Want to share this rubric with another teacher? Click <strong>Copy sharing link</strong> at the top of the page, then send the link to them — when they open it, this rubric will appear, ready to use. Please remember: anyone with the link can see everything in the rubric, so do not put private student details in a rubric you share.</p>
+  <p class="hint no-print" id="lockHint">Finished making your rubric? Click <strong>Lock rubric</strong> at the top of the page to freeze it, so it cannot be changed by accident. While it is locked, the title, subject, class and teacher boxes, the level names, points and scoring guides, the criterion names and weights, and every box in the grid stay frozen, and you cannot add or remove rows or levels. You can still type the student's name, write in the comment boxes and <strong>Teacher notes</strong>, and pick boxes to grade a student. Click <strong>Unlock rubric</strong> to make it editable again. The lock is saved with the rubric, so it is still locked when you open it again.</p>
+  <p class="lock-status no-print" id="lockStatus" aria-live="polite" style="display:none">This rubric is locked. The rubric itself cannot be changed, but you can still grade, add student notes, print and save. Click Unlock rubric to edit it again.</p>
   <div class="no-print" id="shareRow" style="display:none;margin:8px 0"><input type="text" id="shareLinkField" readonly aria-label="Sharing link" style="width:100%;box-sizing:border-box;padding:8px"></div>
   <p id="saveNote" class="save-note no-print" aria-live="polite"></p>
   <section class="card no-print" aria-label="Templates" id="templatesSection">
@@ -626,7 +632,44 @@
   var historyTimer = null;
   var HISTORY_STACK_LIMIT = 50;
   var suppressHistory = 0;
+  var rubricLocked = false;
 
+  var LOCKABLE_SELECTOR = '#rubricTitle, #subjectField, #classField, #teacherField, .level-name, .level-points, .level-guide, .criterion-name, .criterion-weight, #rubricBody td textarea';
+  function isLockableField(field){
+    return !!(field && field.matches && field.matches(LOCKABLE_SELECTOR));
+  }
+  function refreshLock(){
+    document.body.classList.toggle('locked', rubricLocked);
+    var btn = document.getElementById('lockBtn');
+    if (btn) {
+      btn.textContent = rubricLocked ? 'Unlock rubric' : 'Lock rubric';
+      btn.setAttribute('aria-pressed', rubricLocked ? 'true' : 'false');
+    }
+    var status = document.getElementById('lockStatus');
+    if (status) status.style.display = rubricLocked ? '' : 'none';
+    document.querySelectorAll(LOCKABLE_SELECTOR).forEach(function(field){
+      field.readOnly = rubricLocked || (typeof previewOn !== 'undefined' && previewOn) ||
+        (field.matches('#rubricBody td textarea') &&
+          (typeof gradingMode !== 'undefined' && gradingMode ||
+           typeof selfAssessmentMode !== 'undefined' && selfAssessmentMode ||
+           typeof peerReviewMode !== 'undefined' && peerReviewMode));
+    });
+    ['addCriterionBtn', 'addLevelBtn', 'applyLevelNamesBtn'].forEach(function(id){
+      var control = document.getElementById(id);
+      if (control) control.disabled = rubricLocked;
+    });
+    var preset = document.getElementById('levelNamePreset');
+    if (preset) preset.disabled = rubricLocked;
+    document.querySelectorAll('.remove-btn, .width-btn, .drag-handle').forEach(function(control){
+      control.disabled = rubricLocked;
+      if (control.classList.contains('drag-handle')) control.draggable = !rubricLocked;
+    });
+  }
+  function setLocked(on){
+    rubricLocked = !!on;
+    refreshLock();
+    recordHistory();
+  }
   function levelCount(){
     return table.querySelectorAll('thead tr th').length - 1;
   }
@@ -664,6 +707,7 @@
     });
   }
   function adjustColumnWidth(index, delta){
+    if (rubricLocked) return false;
     normalizeColumnWidths();
     if (index < 0 || index >= columnWidths.length) return false;
     var target = Math.min(45, Math.max(8, columnWidths[index] + delta));
@@ -904,7 +948,7 @@
     table.classList.toggle('self-assessing', selfAssessmentMode);
     table.classList.toggle('peer-reviewing', peerReviewMode);
     body.querySelectorAll('td textarea').forEach(function(area){
-      area.readOnly = gradingMode || selfAssessmentMode || peerReviewMode;
+      area.readOnly = rubricLocked || gradingMode || selfAssessmentMode || peerReviewMode;
     });
     var btn = document.getElementById('gradingModeBtn');
     if (btn) btn.textContent = gradingMode ? 'Exit grading mode' : 'Grading mode';
@@ -993,6 +1037,7 @@
     });
   }
   function moveCriterionRow(row, target, after){
+    if (rubricLocked) return false;
     if (!row || !target || row === target) return false;
     if (after) {
       if (target.nextSibling === row) return false;
@@ -1052,6 +1097,7 @@
     handle.focus();
   });
   function addCriterion(){
+    if (rubricLocked) return;
     if (suppressHistory === 0) flushHistory();
     var row = document.createElement('tr');
     var th = document.createElement('th');
@@ -1091,17 +1137,19 @@
       var cell = document.createElement('td');
       var area = document.createElement('textarea');
       area.placeholder = 'Describe this level';
-      area.readOnly = gradingMode || selfAssessmentMode || peerReviewMode;
+      area.readOnly = rubricLocked || gradingMode || selfAssessmentMode || peerReviewMode;
       cell.appendChild(area);
       row.appendChild(cell);
     }
     body.appendChild(row);
+    refreshLock();
     clearAllPicks();
     recalc();
     updateRemoveButtons();
     recordHistory();
   }
   function removeCriterion(row){
+    if (rubricLocked) return;
     if (criterionCount() <= 1) return;
     if (suppressHistory === 0) flushHistory();
     row.remove();
@@ -1111,6 +1159,7 @@
     recordHistory();
   }
   function addLevel(){
+    if (rubricLocked) return;
     var headerRow = table.querySelector('thead tr');
     var th = document.createElement('th');
     var name = document.createElement('input');
@@ -1152,16 +1201,18 @@
       var cell = document.createElement('td');
       var area = document.createElement('textarea');
       area.placeholder = 'Describe this level';
-      area.readOnly = gradingMode || selfAssessmentMode || peerReviewMode;
+      area.readOnly = rubricLocked || gradingMode || selfAssessmentMode || peerReviewMode;
       cell.appendChild(area);
       row.appendChild(cell);
     });
+    refreshLock();
     clearAllPicks();
     recalc();
     updateRemoveButtons();
     recordHistory();
   }
   function removeLevel(headerCell){
+    if (rubricLocked) return;
     if (levelCount() <= 1) return;
     var index = Array.prototype.indexOf.call(headerCell.parentNode.children, headerCell);
     columnWidths.splice(index, 1);
@@ -1215,6 +1266,7 @@
       teacher: document.getElementById('teacherField').value,
       studentName: document.getElementById('studentField').value,
       teacherNotes: document.getElementById('teacherNotes').value,
+      locked: rubricLocked,
       selfReflection: {
         didWell: document.getElementById('selfDidWell').value,
         improve: document.getElementById('selfImprove').value
@@ -1835,6 +1887,7 @@
     if (!data || !Array.isArray(data.levels) || !data.levels.length ||
         !Array.isArray(data.criteria) || !data.criteria.length) return false;
     suppressHistory++;
+    rubricLocked = false;
     clearAllPicks();
     while (levelCount() < data.levels.length) addLevel();
     while (levelCount() > data.levels.length) {
@@ -1891,6 +1944,8 @@
     renderColumnWidths();
     recalc();
     updateRemoveButtons();
+    rubricLocked = data.locked === true;
+    refreshLock();
     suppressHistory--;
     recordHistory();
     return true;
@@ -2065,6 +2120,12 @@
       name.className = 'rubric-name';
       name.textContent = entryName;
       item.appendChild(name);
+      if (entry.data && entry.data.locked === true) {
+        var lockedLabel = document.createElement('span');
+        lockedLabel.className = 'rubric-date rubric-locked-label';
+        lockedLabel.textContent = 'Locked';
+        item.appendChild(lockedLabel);
+      }
       var date = document.createElement('span');
       date.className = 'rubric-date';
       date.textContent = entry.savedAt ? 'Saved ' + formatSaveTime(entry.savedAt) : '';
@@ -2360,6 +2421,7 @@
     young: ['Wow!', 'Well Done', 'Keep Trying', 'Need Help']
   };
   function applyLevelNames(){
+    if (rubricLocked) return;
     var select = document.getElementById('levelNamePreset');
     var names = LEVEL_NAME_PRESETS[select ? select.value : 'standard'] || LEVEL_NAME_PRESETS.standard;
     var inputs = table.querySelectorAll('thead .level-name');
@@ -2430,6 +2492,13 @@
   document.getElementById('peerReviewBtn').addEventListener('click', function(){ setPeerReviewMode(!peerReviewMode); });
   document.getElementById('clearPeerBtn').addEventListener('click', clearPeerPicks);
   document.getElementById('saveRubricBtn').addEventListener('click', function(){ saveRubric(true); });
+  document.getElementById('lockBtn').addEventListener('click', function(){
+    setLocked(!rubricLocked);
+    var note = document.getElementById('saveNote');
+    if (note) note.textContent = rubricLocked
+      ? 'Rubric locked. Click Save rubric to keep the lock for next time.'
+      : 'Rubric unlocked. You can edit it again.';
+  });
 
   function pdfFileTitle(){
     var title = document.getElementById('rubricTitle').value.trim() || 'Rubric';
@@ -2463,8 +2532,9 @@
     var fields = document.querySelectorAll('input, textarea');
     for (var i = 0; i < fields.length; i++) {
       if (fields[i].id === 'shareLinkField') continue;
-      fields[i].readOnly = previewOn;
+      fields[i].readOnly = previewOn || (rubricLocked && isLockableField(fields[i]));
     }
+    refreshLock();
     if (previewOn) {
       var exit = document.getElementById('previewExitBtn');
       if (exit) exit.focus();
