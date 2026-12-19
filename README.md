@@ -299,6 +299,16 @@ Tested on 2026-12-10: typed a short comment under a criterion, turned grading mo
 
 Tested on 2026-12-18: typed a two-line note in Teacher notes, clicked Save rubric, opened the page again and the note was still there, saved a copy in My Rubrics, changed the note, opened the copy and its note came back, checked the note in Preview before print (read-only there) and in Print selected under "Teacher notes:" with the line break kept, copied a sharing link and opened it and the note was there, tried Undo and Redo after typing, loaded a template and the note cleared, and opened an older saved rubric without teacher notes and the box was blank. No problems found.
 
+## Locking a rubric
+
+- Click **Lock rubric** at the top of the page, next to **Save rubric**, when your rubric is finished and you do not want it changed by accident. A gold "This rubric is locked" banner shows while it is locked, and the button becomes **Unlock rubric**.
+- Locking freezes the rubric itself: the title, subject, class and teacher boxes, the level names, points and scoring guides, the criterion names and weights, and every box in the grid cannot be typed in. **Add criterion**, **Add level**, the level-names picker, the **Remove** buttons, the column **Width** buttons and the **Drag** handles are greyed out too.
+- A locked rubric can still be used to grade. You can still type the student's name, write in the comment box under each criterion and in **Teacher notes**, use student self-check and peer review writing, and pick boxes in grading, self-check and peer review. **Print**, **Export as PDF**, **Preview before print**, **Save rubric** and **Copy sharing link** still work, and leaving the preview does not unlock the rubric.
+- Click **Unlock rubric** to make the rubric editable again. Locking and unlocking work with **Undo** and **Redo**.
+- The lock is saved with the rubric. Click **Save rubric** and it is still locked when you open the page again; it is also kept in a saved copy in **My Rubrics** (where it shows a "Locked" label in the list), in **Version history**, and in a sharing link. Loading a template gives you an unlocked rubric, and older saved rubrics without a lock simply open unlocked.
+
+Tested on 2026-12-19: locked the rubric and checked the title, a level name, points and a grid box could not be changed and Add criterion, Add level and Remove were greyed out, graded a student with picks while locked, typed a student name, a comment and a teacher note, clicked Save rubric, opened the page again and it was still locked, checked Preview before print and Print still work while locked and leaving the preview kept the lock, then clicked Unlock rubric and checked editing worked again. No problems found.
+
 ## Preview before print
 
 - Click **Preview before print** at the top of the page, next to **Print**, to see how your rubric will look on paper before you print it.
@@ -367,7 +377,7 @@ Tested on 2026-12-12: changed the rubric title and clicked Save rubric, changed 
 
 - The **Undo** and **Redo** buttons are above the grid, next to **Grading mode**.
 - Click **Undo** to take back your last change, and **Redo** to bring that change back. The page remembers up to 50 steps, so you can click Undo more than once to go further back.
-- Undo and redo work for typing in the title, subject, class, teacher and student name boxes, criterion names, comment boxes, level names and points, and the boxes in the grid. They also work for adding or removing rows and columns, for moving a criterion row to a new place in the order, for changing a column width, for changing the level names, for changing a criterion weight, for changing a scoring guide, for changing a student self-check reflection, and for changing a peer review reviewer name or comment, for choosing a student from the class list, and for typing teacher notes.
+- Undo and redo work for typing in the title, subject, class, teacher and student name boxes, criterion names, comment boxes, level names and points, and the boxes in the grid. They also work for adding or removing rows and columns, for moving a criterion row to a new place in the order, for changing a column width, for changing the level names, for changing a criterion weight, for changing a scoring guide, for changing a student self-check reflection, and for changing a peer review reviewer name or comment, for choosing a student from the class list, for typing teacher notes, and for locking or unlocking the rubric.
 - Loading a template, opening a rubric from **My Rubrics**, or restoring a version from **Version history** can also be undone, if you opened the wrong one by mistake.
 - The buttons are greyed out when there is nothing to undo or redo.
 - If you undo a change and then make a new change, **Redo** is cleared — the change you undid cannot be brought back after that, so check before you start typing again.
