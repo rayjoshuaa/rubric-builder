@@ -409,3 +409,17 @@ You do not need a mouse to use the rubric builder.
 - If your device is set to reduce motion, the page respects that setting.
 
 Tested on 2026-12-19: pressed Tab from the top of the page and the Skip to rubric editor link appeared and jumped to the editor; moved through buttons and boxes with the keyboard and the gold outline stayed visible; picked boxes with Enter and with Space in Grading mode, Student self-check and Peer review, and cleared a row the same way; renamed a criterion and a level and the box labels followed the new names; and checked the score total is announced and the templates gallery still shows 7 cards. No problems found.
+
+## Using Rubric Builder on your phone
+
+Rubric Builder works on a phone or any small screen — nothing is hidden, it just arranges itself to fit.
+
+- The buttons at the top and above the grid wrap into rows and are bigger, so they are easy to tap with a finger.
+- The title, subject, class, teacher and student name boxes stack in one column, and the search, tags, class list, level names and template boxes go full width instead of squeezing. On very small screens the template cards also stack in one column.
+- The rubric grid scrolls sideways: swipe to see the rest of the columns, which stay wide enough to read. The criterion column stays in place while you scroll, so you always know which row you are on.
+- Typing boxes use bigger text on small screens, so your phone does not zoom in by itself when you tap a box.
+- Turning your phone sideways gives you more room, which helps when you are grading or reading the whole grid.
+- **Grading mode**, **Student self-check** and **Peer review** still work the same way — tap a box to pick it, and tap the picked box again to clear that row. The **My Rubrics** list and the bulk grading table are still usable too.
+- Printing still fits the page as before: the sideways scroll and the staying-in-place criterion column are only for the screen, and they are turned off when you print or save as PDF.
+
+Tested on 2026-12-20 with a narrow window: the top buttons wrapped into rows with bigger tap areas, the boxes stacked in one column, the grid scrolled sideways with the criterion column staying in place, Grading mode picked and cleared a box, the template cards, My Rubrics list and bulk grading table were still usable, a wider (sideways) window still looked right, and printing still fits the page. No problems found.
