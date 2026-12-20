@@ -10,15 +10,15 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 ## Current task
 
-- **Task:** 41 of 48 — Accessibility pass (keyboard, screen reader)
-- **Branch:** `pair/41-accessibility-pass`
+- **Task:** 42 of 48 — Mobile layout pass (small screens)
+- **Branch:** `pair/42-mobile-layout-pass`
 - **Status:** RICA-DONE
-- **Ray's part (done):** Added a **Skip to rubric editor** link (press Tab on a fresh page and it appears), a main landmark, and a strong gold outline on the button or box you are on when using the keyboard. **Grading mode**, **Student self-check** and **Peer review** now report whether they are on or off to screen readers, and in those modes you can pick a box with **Enter** or **Space** as well as clicking. Every grid box is labelled with its criterion and level (for example "Content Knowledge, Excellent description"), and the level name, points, scoring guide, criterion name, weight, comment, Drag and Remove buttons all have clear labels that update when you rename a criterion or level, add a row or column, or load a template. Score and grade totals are announced politely to screen readers, table headers are marked as row and column headers, and reduced-motion settings are respected. Verified locally: 35 jsdom tests pass (skip link, landmarks, labels and renaming, pressed states, Enter/Space picking in all three modes, live score regions, new row/column labels).
+- **Ray's part (done):** Made the page fit phones and small screens. The top buttons and the grid buttons wrap into rows and are at least 44px tall, so they are easy to tap. The title, subject, class, teacher and student boxes stack in one column, the search, tags, class list, level names and template boxes go full width instead of squeezing, and template cards go to one column on very small screens. The rubric grid now sits in a sideways-scrolling area on small screens: the columns stay wide enough to read, you swipe sideways to see the rest, and the criterion column stays in place while you scroll. Typing boxes use 16px text on small screens so phones do not zoom in by themselves. Nothing is hidden on a small screen, and printing still fits the page as before (the sideways scroll and sticky column are turned off for print). Verified locally: 23 jsdom tests pass (breakpoints, touch targets, scroll area with the table inside, sticky criterion column, grading pick, add criterion and level, save, print reset).
 - **Rica's part (to do):**
-  1. Rewrite the "Draft:" hint above the grid (the accessibilityHint line) in plain, friendly teacher words: Tab moves forward and Shift+Tab moves back, Enter or Space picks a box in grading mode, student self-check and peer review, the gold outline shows where you are, the Skip to rubric editor link appears when you press Tab on a fresh page, grid boxes are labelled for screen readers, and scores are announced. Leave no "Draft:" in the accessibility wording.
-  2. Test it with the keyboard only: press Tab from the top of the page and check the Skip to rubric editor link appears and jumps to the editor, Tab through buttons and boxes and check the gold outline is always visible, turn on Grading mode and pick boxes with Enter and Space, then do the same in Student self-check and Peer review. Rename a criterion and a level and check nothing breaks.
-  3. Write a short "Using the keyboard and screen readers" guide in README.md: the Skip link, Tab and Shift+Tab, Enter/Space picking in the three modes, the gold focus outline, and that grid boxes and scores are labelled and announced for screen readers.
-  4. Commit with clear messages, push to pair/41-accessibility-pass, and set the Status above to RICA-DONE in the same push.
+  1. Rewrite the "Draft:" hint above the grid (the mobileHint line) in plain, friendly teacher words: on a phone the buttons wrap and are bigger to tap, the boxes stack in one column, the grid scrolls sideways with the criterion column staying in place, turning the phone sideways gives more room, nothing is hidden, and printing still fits the page. Leave no "Draft:" in the mobile wording.
+  2. Test it on a phone, or with a narrow browser window: check the top buttons wrap and are easy to tap, the boxes stack in one column, swipe or scroll the grid sideways and check the criterion column stays in place, turn on Grading mode and pick a box, and check the template cards, My Rubrics list and bulk grading table are still usable. Turn the phone sideways and check it still looks right.
+  3. Write a short "Using Rubric Builder on your phone" guide in README.md: buttons wrap and are bigger to tap, boxes stack in one column, the grid scrolls sideways with the criterion column staying in place, turning sideways gives more room, and printing still fits the page.
+  4. Commit with clear messages, push to pair/42-mobile-layout-pass, and set the Status above to RICA-DONE in the same push.
 
 ## Task queue
 
@@ -62,8 +62,8 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 38. Rubric comments (teacher notes on the rubric) — DONE (PR #38, 2026-12-19)
 39. Rubric locking (freeze a finished rubric) — DONE (PR #39, 2026-12-19)
 40. Rubric archiving (hide old rubrics) — DONE (PR #40, 2026-12-19)
-41. Accessibility pass (keyboard, screen reader) — CURRENT
-42. Mobile layout pass (small screens)
+41. Accessibility pass (keyboard, screen reader) — DONE (PR #41, 2026-12-20)
+42. Mobile layout pass (small screens) — CURRENT
 43. Offline support (works without internet)
 44. Multi-language UI (English / Filipino)
 45. Rubric statistics (average score per criterion)
@@ -113,3 +113,4 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 - PR #38 — Task 38: Rubric comments (teacher notes on the rubric), merged 2026-12-19. Count now 39 of 48 for Pair Extraordinaire Gold.
 - PR #39 — Task 39: Rubric locking (freeze a finished rubric), merged 2026-12-19. Count now 40 of 48 for Pair Extraordinaire Gold.
 - PR #40 — Task 40: Rubric archiving (hide old rubrics), merged 2026-12-19. Count now 41 of 48 for Pair Extraordinaire Gold.
+- PR #41 — Task 41: Accessibility pass (keyboard, screen reader), merged 2026-12-20. Count now 42 of 48 for Pair Extraordinaire Gold.
