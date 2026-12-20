@@ -10,15 +10,15 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 ## Current task
 
-- **Task:** 42 of 48 — Mobile layout pass (small screens)
-- **Branch:** `pair/42-mobile-layout-pass`
+- **Task:** 43 of 48 — Offline support (works without internet)
+- **Branch:** `pair/43-offline-support`
 - **Status:** RICA-DONE
-- **Ray's part (done):** Made the page fit phones and small screens. The top buttons and the grid buttons wrap into rows and are at least 44px tall, so they are easy to tap. The title, subject, class, teacher and student boxes stack in one column, the search, tags, class list, level names and template boxes go full width instead of squeezing, and template cards go to one column on very small screens. The rubric grid now sits in a sideways-scrolling area on small screens: the columns stay wide enough to read, you swipe sideways to see the rest, and the criterion column stays in place while you scroll. Typing boxes use 16px text on small screens so phones do not zoom in by themselves. Nothing is hidden on a small screen, and printing still fits the page as before (the sideways scroll and sticky column are turned off for print). Verified locally: 23 jsdom tests pass (breakpoints, touch targets, scroll area with the table inside, sticky criterion column, grading pick, add criterion and level, save, print reset).
+- **Ray's part (done):** Added offline support. After your first visit while online, the browser keeps a copy of the page and the templates on the device (a small service worker file, sw.js), so Rubric Builder opens again even with no internet. A small status pill at the top of the page shows whether you are online or offline, and it changes by itself when the connection drops or comes back. When you are online, the page always loads the newest version first and refreshes the saved copy, so offline use never keeps you on an old version. Saved rubrics, the class list and bulk grades already stay in this browser, so they are there offline too. If the browser cannot save an offline copy (for example opening the file directly), nothing breaks and the page works as before. The status pill and hint do not print. Verified locally: 27 tests pass (status pill online/offline switching, service worker caches the page and templates, offline page load serves the saved copy, old caches cleared, grading and save still work).
 - **Rica's part (to do):**
-  1. Rewrite the "Draft:" hint above the grid (the mobileHint line) in plain, friendly teacher words: on a phone the buttons wrap and are bigger to tap, the boxes stack in one column, the grid scrolls sideways with the criterion column staying in place, turning the phone sideways gives more room, nothing is hidden, and printing still fits the page. Leave no "Draft:" in the mobile wording.
-  2. Test it on a phone, or with a narrow browser window: check the top buttons wrap and are easy to tap, the boxes stack in one column, swipe or scroll the grid sideways and check the criterion column stays in place, turn on Grading mode and pick a box, and check the template cards, My Rubrics list and bulk grading table are still usable. Turn the phone sideways and check it still looks right.
-  3. Write a short "Using Rubric Builder on your phone" guide in README.md: buttons wrap and are bigger to tap, boxes stack in one column, the grid scrolls sideways with the criterion column staying in place, turning sideways gives more room, and printing still fits the page.
-  4. Commit with clear messages, push to pair/42-mobile-layout-pass, and set the Status above to RICA-DONE in the same push.
+  1. Rewrite the "Draft:" hint near the top of the page (the offlineHint line) in plain, friendly teacher words: after the first visit online, Rubric Builder is saved on the device and opens again without internet, saved rubrics, class list and grades stay in the browser so they work offline too, the small pill at the top shows online or offline, and opening the page while online gets the newest version. Leave no "Draft:" in the offline wording.
+  2. Test it: open the page while online first so the offline copy is saved, then turn off Wi-Fi (or use the browser offline setting), reload the page and check it still opens, the pill says you are offline, and you can edit, grade and save a rubric. Turn the internet back on and check the pill changes back.
+  3. Write a short "Using Rubric Builder offline" guide in README.md: visit once online first, then it opens without internet, saved work stays in the browser, the pill shows online or offline, and opening it online again gets the newest version.
+  4. Commit with clear messages, push to pair/43-offline-support, and set the Status above to RICA-DONE in the same push.
 
 ## Task queue
 
@@ -63,8 +63,8 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 39. Rubric locking (freeze a finished rubric) — DONE (PR #39, 2026-12-19)
 40. Rubric archiving (hide old rubrics) — DONE (PR #40, 2026-12-19)
 41. Accessibility pass (keyboard, screen reader) — DONE (PR #41, 2026-12-20)
-42. Mobile layout pass (small screens) — CURRENT
-43. Offline support (works without internet)
+42. Mobile layout pass (small screens) — DONE (PR #42, 2026-12-20)
+43. Offline support (works without internet) — CURRENT
 44. Multi-language UI (English / Filipino)
 45. Rubric statistics (average score per criterion)
 46. Parent view (read-only link for parents)
@@ -114,3 +114,4 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 - PR #39 — Task 39: Rubric locking (freeze a finished rubric), merged 2026-12-19. Count now 40 of 48 for Pair Extraordinaire Gold.
 - PR #40 — Task 40: Rubric archiving (hide old rubrics), merged 2026-12-19. Count now 41 of 48 for Pair Extraordinaire Gold.
 - PR #41 — Task 41: Accessibility pass (keyboard, screen reader), merged 2026-12-20. Count now 42 of 48 for Pair Extraordinaire Gold.
+- PR #42 — Task 42: Mobile layout pass (small screens), merged 2026-12-20. Count now 43 of 48 for Pair Extraordinaire Gold.
