@@ -10,15 +10,15 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 ## Current task
 
-- **Task:** 43 of 48 — Offline support (works without internet)
-- **Branch:** `pair/43-offline-support`
+- **Task:** 44 of 48 — Multi-language UI (English / Filipino)
+- **Branch:** `pair/44-multi-language-ui`
 - **Status:** RICA-DONE
-- **Ray's part (done):** Added offline support. After your first visit while online, the browser keeps a copy of the page and the templates on the device (a small service worker file, sw.js), so Rubric Builder opens again even with no internet. A small status pill at the top of the page shows whether you are online or offline, and it changes by itself when the connection drops or comes back. When you are online, the page always loads the newest version first and refreshes the saved copy, so offline use never keeps you on an old version. Saved rubrics, the class list and bulk grades already stay in this browser, so they are there offline too. If the browser cannot save an offline copy (for example opening the file directly), nothing breaks and the page works as before. The status pill and hint do not print. Verified locally: 27 tests pass (status pill online/offline switching, service worker caches the page and templates, offline page load serves the saved copy, old caches cleared, grading and save still work).
+- **Ray's part (done):** Added a Language picker at the top of the page with English and Filipino. Choosing Filipino changes the main buttons, section headings, field labels, score labels and footer to Filipino, including buttons that change with state (Lock/Unlock, Dark/Light mode, Grading mode, Student self-check, Peer review, Preview). The rubric words themselves are never translated, so criteria, level names and notes stay exactly as typed. The choice is remembered in this browser, so the page opens in the same language next visit, and the page language is set for screen readers. Verified locally: 31 tests pass (switch to Filipino and back, dynamic buttons, saved choice on load, rubric content untouched, grading and save still work).
 - **Rica's part (to do):**
-  1. Rewrite the "Draft:" hint near the top of the page (the offlineHint line) in plain, friendly teacher words: after the first visit online, Rubric Builder is saved on the device and opens again without internet, saved rubrics, class list and grades stay in the browser so they work offline too, the small pill at the top shows online or offline, and opening the page while online gets the newest version. Leave no "Draft:" in the offline wording.
-  2. Test it: open the page while online first so the offline copy is saved, then turn off Wi-Fi (or use the browser offline setting), reload the page and check it still opens, the pill says you are offline, and you can edit, grade and save a rubric. Turn the internet back on and check the pill changes back.
-  3. Write a short "Using Rubric Builder offline" guide in README.md: visit once online first, then it opens without internet, saved work stays in the browser, the pill shows online or offline, and opening it online again gets the newest version.
-  4. Commit with clear messages, push to pair/43-offline-support, and set the Status above to RICA-DONE in the same push.
+  1. Check my Filipino wording like a teacher would read it: switch the Language picker to Filipino, read the buttons, headings and labels, and fix any wording that sounds unnatural or unclear. Rewrite the "Draft:" hint near the top of the page (the languageHint line) in plain, friendly teacher words: choose Filipino in the Language list at the top, the buttons, headings and labels change, your rubric words stay as you typed them, and the page remembers your language in this browser. Leave no "Draft:" in the language wording.
+  2. Test it: switch to Filipino and check the top buttons, My Rubrics, the field labels and the score labels; turn on Grading mode and check its button and score label; switch back to English and check everything returns; reload the page and check it remembers your last language.
+  3. Write a short "Using Rubric Builder in Filipino" guide in README.md: where the Language picker is, what changes to Filipino, that rubric words stay as typed, and that the choice is remembered in the browser.
+  4. Commit with clear messages, push to pair/44-multi-language-ui, and set the Status above to RICA-DONE in the same push.
 
 ## Task queue
 
@@ -64,8 +64,8 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 40. Rubric archiving (hide old rubrics) — DONE (PR #40, 2026-12-19)
 41. Accessibility pass (keyboard, screen reader) — DONE (PR #41, 2026-12-20)
 42. Mobile layout pass (small screens) — DONE (PR #42, 2026-12-20)
-43. Offline support (works without internet) — CURRENT
-44. Multi-language UI (English / Filipino)
+43. Offline support (works without internet) — DONE (PR #43, 2026-12-20)
+44. Multi-language UI (English / Filipino) — CURRENT
 45. Rubric statistics (average score per criterion)
 46. Parent view (read-only link for parents)
 47. Teacher dashboard (all rubrics, one page)
@@ -115,3 +115,4 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 - PR #40 — Task 40: Rubric archiving (hide old rubrics), merged 2026-12-19. Count now 41 of 48 for Pair Extraordinaire Gold.
 - PR #41 — Task 41: Accessibility pass (keyboard, screen reader), merged 2026-12-20. Count now 42 of 48 for Pair Extraordinaire Gold.
 - PR #42 — Task 42: Mobile layout pass (small screens), merged 2026-12-20. Count now 43 of 48 for Pair Extraordinaire Gold.
+- PR #43 — Task 43: Offline support (works without internet), merged 2026-12-20. Count now 44 of 48 for Pair Extraordinaire Gold.
