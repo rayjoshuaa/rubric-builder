@@ -395,3 +395,17 @@ Tested on 2026-12-12: changed the rubric title and clicked Save rubric, changed 
 - You can also use the keyboard: **Ctrl+Z** to undo, and **Ctrl+Y** (or **Ctrl+Shift+Z**) to redo.
 
 Tested on 2026-12-13: changed the rubric title and clicked Undo to take it back, then Redo to bring it back; typed in a grid box and undid it; added a criterion row, undid it, then redid it; removed a row and undid to bring it back; and checked Save rubric, Version history and dark mode still work. No problems found.
+
+## Using the keyboard and screen readers
+
+You do not need a mouse to use the rubric builder.
+
+- Press **Tab** on a fresh page and a **Skip to rubric editor** link appears at the top. Choose it to jump straight to the editor, past the buttons above it.
+- **Tab** moves forward through the buttons and boxes, and **Shift+Tab** moves back. A strong gold outline always shows the button or box you are on, so you never lose your place.
+- In **Grading mode**, **Student self-check** and **Peer review**, move to a box with Tab and press **Enter** or **Space** to pick it — just like clicking it. Press Enter or Space on the picked box again to clear that row.
+- Those three mode buttons also tell a screen reader whether the mode is on or off.
+- Every box in the grid is labelled with its criterion and level for screen readers — for example, "Content Knowledge, Excellent description". The level names, points, scoring guides, criterion names, weights, comment boxes, and the **Drag** and **Remove criterion** buttons are labelled too. If you rename a criterion or a level, the labels follow your new words, and new rows and columns get their labels straight away.
+- Score and grade totals are announced politely to screen readers as they change, so you can hear your total without hunting for it.
+- If your device is set to reduce motion, the page respects that setting.
+
+Tested on 2026-12-19: pressed Tab from the top of the page and the Skip to rubric editor link appeared and jumped to the editor; moved through buttons and boxes with the keyboard and the gold outline stayed visible; picked boxes with Enter and with Space in Grading mode, Student self-check and Peer review, and cleared a row the same way; renamed a criterion and a level and the box labels followed the new names; and checked the score total is announced and the templates gallery still shows 7 cards. No problems found.

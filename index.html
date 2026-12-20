@@ -23,6 +23,11 @@
     color:var(--ink);
   }
   .wrap{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
+  .skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;background:var(--burgundy);color:#fff;padding:10px 16px;border-radius:0 0 8px 0;z-index:20;font-size:15px}
+  .skip-link:focus{left:0;top:0;width:auto;height:auto;overflow:visible;outline:3px solid var(--gold);outline-offset:2px}
+  a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  button:disabled{cursor:not-allowed}
+  @media (prefers-reduced-motion: reduce){*{scroll-behavior:auto !important;transition:none !important;animation:none !important}}
   header.app{
     display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
     border-bottom:3px solid var(--burgundy);padding-bottom:12px;margin-bottom:20px;
@@ -309,7 +314,9 @@
 </style>
 </head>
 <body>
+<a class="skip-link no-print" href="#rubricEditor">Skip to rubric editor</a>
 <div class="wrap">
+<main id="mainContent">
 
   <header class="app">
     <h1>Rubric Builder</h1>
@@ -438,7 +445,7 @@
     <p class="hint no-print" id="exportCsvHint">Want these grades in a spreadsheet? Build the table above and grade your students first, then click <strong>Export grades as CSV</strong> to download a file you can open in Excel or Google Sheets. There is one row for each student, with the level picked for every criterion, plus the total, maximum, percentage and grade. A student you have only partly graded still goes in the file, with blanks where no level is picked yet and no grade. The file name comes from your rubric title.</p>
   </section>
 
-  <section class="card">
+  <section class="card" id="rubricEditor" aria-label="Rubric editor" tabindex="-1">
     <div class="fields">
       <div class="full">
         <label for="rubricTitle">Rubric title</label>
@@ -463,19 +470,20 @@
     </div>
   </section>
 
-  <section class="card">
+  <section class="card" aria-label="Rubric grid editor">
     <div class="grid-tools no-print">
       <button type="button" id="addCriterionBtn">+ Add criterion</button>
       <button type="button" id="addLevelBtn">+ Add level</button>
-      <button type="button" id="gradingModeBtn">Grading mode</button>
+      <button type="button" id="gradingModeBtn" aria-pressed="false">Grading mode</button>
       <button type="button" id="clearPicksBtn" style="display:none">Clear picks</button>
-      <button type="button" id="selfAssessmentBtn">Student self-check</button>
+      <button type="button" id="selfAssessmentBtn" aria-pressed="false">Student self-check</button>
       <button type="button" id="clearSelfBtn" style="display:none">Clear my picks</button>
-      <button type="button" id="peerReviewBtn">Peer review</button>
+      <button type="button" id="peerReviewBtn" aria-pressed="false">Peer review</button>
       <button type="button" id="clearPeerBtn" style="display:none">Clear peer picks</button>
       <button type="button" id="undoBtn" disabled>Undo</button>
       <button type="button" id="redoBtn" disabled>Redo</button>
     </div>
+    <p class="hint no-print" id="accessibilityHint">Using a keyboard? Press <strong>Tab</strong> to move forward through the buttons and boxes, and <strong>Shift+Tab</strong> to go back &mdash; a gold outline always shows where you are. Press Tab on a fresh page and a <strong>Skip to rubric editor</strong> link appears; choose it to jump straight to the editor. In <strong>Grading mode</strong>, <strong>Student self-check</strong> and <strong>Peer review</strong>, press <strong>Enter</strong> or <strong>Space</strong> on a box to pick it, and press it again to clear that row. If you use a screen reader, every grid box is labelled with its criterion and level, and your score totals are announced as they change.</p>
     <p class="hint no-print" id="undoHint">Made a mistake? Click Undo to take back your last change, or Redo to bring it back. They work for typing in the boxes above and in the grid, and for adding or removing rows and columns. The buttons are greyed out when there is nothing to undo or redo. You can also press Ctrl+Z to undo and Ctrl+Y to redo.</p>
     <p class="hint no-print" id="dragHint">Want your criteria in a different order? Drag a row by its Drag handle — the small button at the top of the row's name box — and drop it where you want it. A gold line shows where the row will land. The whole row moves together, with its name, comment and boxes. You can also click the Drag handle and press the up or down arrow key to move the row one step at a time. Moved a row by mistake? Click Undo to take the move back.</p>
     <p class="hint no-print" id="widthHint">Need more room in one column? Use the Width - and + buttons at the top of each column — click + to make that column wider, or - to make it narrower. The other columns share the space that is left, so the table always fills the page width. Your widths are saved with the rubric and print just as you set them. Changed a width by mistake? Click Undo to take it back.</p>
@@ -500,29 +508,29 @@
       <colgroup id="rubricCols"><col><col><col><col><col></colgroup>
       <thead>
         <tr>
-          <th>Criterion<br><span class="width-tools no-print">Width <button type="button" class="width-btn width-narrow" title="Make this column narrower" aria-label="Make criterion column narrower">-</button><button type="button" class="width-btn width-wide" title="Make this column wider" aria-label="Make criterion column wider">+</button></span></th>
-          <th>
+          <th scope="col">Criterion<br><span class="width-tools no-print">Width <button type="button" class="width-btn width-narrow" title="Make this column narrower" aria-label="Make criterion column narrower">-</button><button type="button" class="width-btn width-wide" title="Make this column wider" aria-label="Make criterion column wider">+</button></span></th>
+          <th scope="col">
             <input type="text" class="level-name" aria-label="Level name" value="Excellent">
             <span class="pts"><input type="number" class="level-points" value="4" min="0"> points</span>
             <textarea class="level-guide" aria-label="Scoring guide for this level" placeholder="Scoring guide for this level">Work goes beyond what was asked — complete, correct, and shows extra care or detail.</textarea>
             <br><button type="button" class="remove-btn remove-level" title="Remove this level">Remove level</button>
             <br><span class="width-tools no-print">Width <button type="button" class="width-btn width-narrow" title="Make this column narrower" aria-label="Make this level column narrower">-</button><button type="button" class="width-btn width-wide" title="Make this column wider" aria-label="Make this level column wider">+</button></span>
           </th>
-          <th>
+          <th scope="col">
             <input type="text" class="level-name" aria-label="Level name" value="Good">
             <span class="pts"><input type="number" class="level-points" value="3" min="0"> points</span>
             <textarea class="level-guide" aria-label="Scoring guide for this level" placeholder="Scoring guide for this level">Work meets what was asked, with only small slips that do not get in the way.</textarea>
             <br><button type="button" class="remove-btn remove-level" title="Remove this level">Remove level</button>
             <br><span class="width-tools no-print">Width <button type="button" class="width-btn width-narrow" title="Make this column narrower" aria-label="Make this level column narrower">-</button><button type="button" class="width-btn width-wide" title="Make this column wider" aria-label="Make this level column wider">+</button></span>
           </th>
-          <th>
+          <th scope="col">
             <input type="text" class="level-name" aria-label="Level name" value="Fair">
             <span class="pts"><input type="number" class="level-points" value="2" min="0"> points</span>
             <textarea class="level-guide" aria-label="Scoring guide for this level" placeholder="Scoring guide for this level">Work partly meets what was asked — some parts are missing, unclear, or need fixing.</textarea>
             <br><button type="button" class="remove-btn remove-level" title="Remove this level">Remove level</button>
             <br><span class="width-tools no-print">Width <button type="button" class="width-btn width-narrow" title="Make this column narrower" aria-label="Make this level column narrower">-</button><button type="button" class="width-btn width-wide" title="Make this column wider" aria-label="Make this level column wider">+</button></span>
           </th>
-          <th>
+          <th scope="col">
             <input type="text" class="level-name" aria-label="Level name" value="Needs Improvement">
             <span class="pts"><input type="number" class="level-points" value="1" min="0"> points</span>
             <textarea class="level-guide" aria-label="Scoring guide for this level" placeholder="Scoring guide for this level">Work does not yet meet what was asked — key parts are missing or incorrect.</textarea>
@@ -533,28 +541,28 @@
       </thead>
       <tbody id="rubricBody">
         <tr>
-          <th><button type="button" class="drag-handle no-print" draggable="true" title="Drag to reorder this criterion" aria-label="Drag to reorder this criterion">&#9776; Drag</button><br><input type="text" class="criterion-name" value="Content Knowledge"><br><label class="criterion-weight-wrap">Weight &times; <input type="number" class="criterion-weight" value="1" min="0" step="0.5" aria-label="Criterion weight"></label><textarea class="criterion-comment" placeholder="Add a short note about this student (optional)"></textarea><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
+          <th scope="row"><button type="button" class="drag-handle no-print" draggable="true" title="Drag to reorder this criterion" aria-label="Drag to reorder this criterion">&#9776; Drag</button><br><input type="text" class="criterion-name" value="Content Knowledge"><br><label class="criterion-weight-wrap">Weight &times; <input type="number" class="criterion-weight" value="1" min="0" step="0.5" aria-label="Criterion weight"></label><textarea class="criterion-comment" placeholder="Add a short note about this student (optional)"></textarea><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
           <td><textarea placeholder="Describe this level">Shows a deep and correct understanding of the topic. Explains ideas clearly and uses facts and examples well.</textarea></td>
           <td><textarea placeholder="Describe this level">Shows a good understanding of the topic. Most ideas are correct and clearly explained.</textarea></td>
           <td><textarea placeholder="Describe this level">Shows a basic understanding of the topic. Some ideas are correct, but others are missing or unclear.</textarea></td>
           <td><textarea placeholder="Describe this level">Shows little understanding of the topic. Ideas are missing, incorrect, or very unclear.</textarea></td>
         </tr>
         <tr>
-          <th><button type="button" class="drag-handle no-print" draggable="true" title="Drag to reorder this criterion" aria-label="Drag to reorder this criterion">&#9776; Drag</button><br><input type="text" class="criterion-name" value="Quality of Work"><br><label class="criterion-weight-wrap">Weight &times; <input type="number" class="criterion-weight" value="1" min="0" step="0.5" aria-label="Criterion weight"></label><textarea class="criterion-comment" placeholder="Add a short note about this student (optional)"></textarea><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
+          <th scope="row"><button type="button" class="drag-handle no-print" draggable="true" title="Drag to reorder this criterion" aria-label="Drag to reorder this criterion">&#9776; Drag</button><br><input type="text" class="criterion-name" value="Quality of Work"><br><label class="criterion-weight-wrap">Weight &times; <input type="number" class="criterion-weight" value="1" min="0" step="0.5" aria-label="Criterion weight"></label><textarea class="criterion-comment" placeholder="Add a short note about this student (optional)"></textarea><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
           <td><textarea placeholder="Describe this level">Work is complete, careful, and correct. It is finished to a high standard.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is mostly complete and careful, with only a few small mistakes.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is partly complete. Several mistakes or missing parts make it hard to follow.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is incomplete or rushed, with many mistakes and missing parts.</textarea></td>
         </tr>
         <tr>
-          <th><button type="button" class="drag-handle no-print" draggable="true" title="Drag to reorder this criterion" aria-label="Drag to reorder this criterion">&#9776; Drag</button><br><input type="text" class="criterion-name" value="Presentation"><br><label class="criterion-weight-wrap">Weight &times; <input type="number" class="criterion-weight" value="1" min="0" step="0.5" aria-label="Criterion weight"></label><textarea class="criterion-comment" placeholder="Add a short note about this student (optional)"></textarea><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
+          <th scope="row"><button type="button" class="drag-handle no-print" draggable="true" title="Drag to reorder this criterion" aria-label="Drag to reorder this criterion">&#9776; Drag</button><br><input type="text" class="criterion-name" value="Presentation"><br><label class="criterion-weight-wrap">Weight &times; <input type="number" class="criterion-weight" value="1" min="0" step="0.5" aria-label="Criterion weight"></label><textarea class="criterion-comment" placeholder="Add a short note about this student (optional)"></textarea><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
           <td><textarea placeholder="Describe this level">Work is neat, well organised, and easy to read or follow.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is mostly neat and organised, and easy to follow.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is sometimes hard to read or follow. The layout is unclear in places.</textarea></td>
           <td><textarea placeholder="Describe this level">Work is messy or hard to follow, and the layout is unclear.</textarea></td>
         </tr>
         <tr>
-          <th><button type="button" class="drag-handle no-print" draggable="true" title="Drag to reorder this criterion" aria-label="Drag to reorder this criterion">&#9776; Drag</button><br><input type="text" class="criterion-name" value="Effort and Participation"><br><label class="criterion-weight-wrap">Weight &times; <input type="number" class="criterion-weight" value="1" min="0" step="0.5" aria-label="Criterion weight"></label><textarea class="criterion-comment" placeholder="Add a short note about this student (optional)"></textarea><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
+          <th scope="row"><button type="button" class="drag-handle no-print" draggable="true" title="Drag to reorder this criterion" aria-label="Drag to reorder this criterion">&#9776; Drag</button><br><input type="text" class="criterion-name" value="Effort and Participation"><br><label class="criterion-weight-wrap">Weight &times; <input type="number" class="criterion-weight" value="1" min="0" step="0.5" aria-label="Criterion weight"></label><textarea class="criterion-comment" placeholder="Add a short note about this student (optional)"></textarea><button type="button" class="remove-btn remove-criterion" title="Remove this criterion">Remove criterion</button></th>
           <td><textarea placeholder="Describe this level">Always tries hard, stays focused, and joins in fully.</textarea></td>
           <td><textarea placeholder="Describe this level">Usually tries hard and joins in, and stays focused most of the time.</textarea></td>
           <td><textarea placeholder="Describe this level">Sometimes tries hard and joins in, but needs reminders to stay focused.</textarea></td>
@@ -567,15 +575,15 @@
       <span>Maximum score</span>
       <strong><span id="maxScore">16</span> points</strong>
     </div>
-    <div class="total score" id="scoreResult" style="display:none">
+    <div class="total score" id="scoreResult" style="display:none" aria-live="polite">
       <span id="scoreLabel">Student score</span>
       <strong><span id="pickedScore">0</span> of <span id="pickedMax">16</span> points (<span id="pickedPct">0</span>%)</strong>
     </div>
-    <div class="total score" id="gradeResult" style="display:none">
+    <div class="total score" id="gradeResult" style="display:none" aria-live="polite">
       <span>Grade</span>
       <strong id="gradeText">Pick a box in each row to see the grade.</strong>
     </div>
-    <div class="total score" id="selfScoreResult" style="display:none">
+    <div class="total score" id="selfScoreResult" style="display:none" aria-live="polite">
       <span id="selfScoreLabel">My self-check</span>
       <strong><span id="selfPickedScore">0</span> of <span id="selfPickedMax">16</span> points (<span id="selfPickedPct">0</span>%)</strong>
     </div>
@@ -590,7 +598,7 @@
         <textarea id="selfImprove" placeholder="Next time, I will... (for example: check my work before I finish.)"></textarea>
       </div>
     </div>
-    <div class="total score" id="peerScoreResult" style="display:none">
+    <div class="total score" id="peerScoreResult" style="display:none" aria-live="polite">
       <span id="peerScoreLabel">Peer review</span>
       <strong><span id="peerPickedScore">0</span> of <span id="peerPickedMax">16</span> points (<span id="peerPickedPct">0</span>%)</strong>
     </div>
@@ -619,6 +627,7 @@
     <p class="hint no-print">The maximum score is the highest level points times the weights of all the criteria added together (with every weight at 1, that is the number of criteria times the highest level points). Change any points box and it updates right away. Use + Add criterion to add a row and + Add level to add a column. Each row and column has its own Remove button, and at least one row and one column always stay. Each row has a comment box under its name for a short note about this student on that criterion — it prints with the rubric and is saved with it.</p>
   </section>
 
+  </main>
   <footer class="app">Rubric Builder — made by Ray Joshua and Rica Mae Supa, for teachers everywhere.</footer>
 
 </div>
@@ -748,6 +757,50 @@
     var rounded = Math.round(value * 100) / 100;
     return String(rounded);
   }
+  function refreshAccessibilityLabels(){
+    var levelNames = [];
+    table.querySelectorAll('thead tr th').forEach(function(th, index){
+      th.setAttribute('scope', 'col');
+      if (index === 0) {
+        th.querySelectorAll('.width-narrow').forEach(function(b){ b.setAttribute('aria-label', 'Make criterion column narrower'); });
+        th.querySelectorAll('.width-wide').forEach(function(b){ b.setAttribute('aria-label', 'Make criterion column wider'); });
+        return;
+      }
+      var nameInput = th.querySelector('.level-name');
+      var levelName = nameInput && nameInput.value.trim() ? nameInput.value.trim() : ('Level ' + index);
+      levelNames[index] = levelName;
+      if (nameInput) nameInput.setAttribute('aria-label', 'Level ' + index + ' name');
+      var points = th.querySelector('.level-points');
+      if (points) points.setAttribute('aria-label', 'Points for ' + levelName);
+      var guide = th.querySelector('.level-guide');
+      if (guide) guide.setAttribute('aria-label', 'Scoring guide for ' + levelName);
+      var remove = th.querySelector('.remove-level');
+      if (remove) { remove.setAttribute('aria-label', 'Remove level ' + levelName); remove.title = 'Remove level ' + levelName; }
+      th.querySelectorAll('.width-narrow').forEach(function(b){ b.setAttribute('aria-label', 'Make ' + levelName + ' column narrower'); });
+      th.querySelectorAll('.width-wide').forEach(function(b){ b.setAttribute('aria-label', 'Make ' + levelName + ' column wider'); });
+    });
+    body.querySelectorAll('tr').forEach(function(row, rowIndex){
+      var header = row.querySelector('th');
+      if (header) header.setAttribute('scope', 'row');
+      var nameInput = row.querySelector('.criterion-name');
+      var criterion = nameInput && nameInput.value.trim() ? nameInput.value.trim() : ('Criterion ' + (rowIndex + 1));
+      if (nameInput) nameInput.setAttribute('aria-label', 'Criterion ' + (rowIndex + 1) + ' name');
+      var weight = row.querySelector('.criterion-weight');
+      if (weight) weight.setAttribute('aria-label', 'Weight for ' + criterion);
+      var comment = row.querySelector('.criterion-comment');
+      if (comment) comment.setAttribute('aria-label', 'Comment for ' + criterion);
+      var drag = row.querySelector('.drag-handle');
+      if (drag) { drag.setAttribute('aria-label', 'Move ' + criterion + ' row. Drag, or use up and down arrow keys'); drag.title = 'Drag to reorder ' + criterion + ', or use arrow keys'; }
+      var remove = row.querySelector('.remove-criterion');
+      if (remove) { remove.setAttribute('aria-label', 'Remove criterion ' + criterion); remove.title = 'Remove criterion ' + criterion; }
+      row.querySelectorAll('td').forEach(function(td){
+        var levelName = levelNames[td.cellIndex] || ('Level ' + td.cellIndex);
+        var area = td.querySelector('textarea');
+        if (area) area.setAttribute('aria-label', criterion + ', ' + levelName + ' description');
+        td.setAttribute('aria-label', criterion + ', ' + levelName);
+      });
+    });
+  }
   function recalc(){
     var points = Array.prototype.map.call(
       document.querySelectorAll('.level-points'),
@@ -757,6 +810,7 @@
     var weightTotal = 0;
     body.querySelectorAll('tr').forEach(function(row){ weightTotal += criterionWeight(row); });
     document.getElementById('maxScore').textContent = formatPoints(highest * weightTotal);
+    refreshAccessibilityLabels();
     updateScore();
     if (typeof updateBulkTotals === 'function') updateBulkTotals();
   }
@@ -955,19 +1009,19 @@
       area.readOnly = rubricLocked || gradingMode || selfAssessmentMode || peerReviewMode;
     });
     var btn = document.getElementById('gradingModeBtn');
-    if (btn) btn.textContent = gradingMode ? 'Exit grading mode' : 'Grading mode';
+    if (btn) { btn.textContent = gradingMode ? 'Exit grading mode' : 'Grading mode'; btn.setAttribute('aria-pressed', gradingMode ? 'true' : 'false'); }
     var clearBtn = document.getElementById('clearPicksBtn');
     if (clearBtn) clearBtn.style.display = gradingMode ? '' : 'none';
     var hint = document.getElementById('gradingHint');
     if (hint) hint.style.display = gradingMode ? '' : 'none';
     var selfBtn = document.getElementById('selfAssessmentBtn');
-    if (selfBtn) selfBtn.textContent = selfAssessmentMode ? 'Exit student self-check' : 'Student self-check';
+    if (selfBtn) { selfBtn.textContent = selfAssessmentMode ? 'Exit student self-check' : 'Student self-check'; selfBtn.setAttribute('aria-pressed', selfAssessmentMode ? 'true' : 'false'); }
     var clearSelfBtn = document.getElementById('clearSelfBtn');
     if (clearSelfBtn) clearSelfBtn.style.display = selfAssessmentMode ? '' : 'none';
     var selfHint = document.getElementById('selfHint');
     if (selfHint) selfHint.style.display = selfAssessmentMode ? '' : 'none';
     var peerBtn = document.getElementById('peerReviewBtn');
-    if (peerBtn) peerBtn.textContent = peerReviewMode ? 'Exit peer review' : 'Peer review';
+    if (peerBtn) { peerBtn.textContent = peerReviewMode ? 'Exit peer review' : 'Peer review'; peerBtn.setAttribute('aria-pressed', peerReviewMode ? 'true' : 'false'); }
     var clearPeerBtn = document.getElementById('clearPeerBtn');
     if (clearPeerBtn) clearPeerBtn.style.display = peerReviewMode ? '' : 'none';
     var peerHint = document.getElementById('peerHint');
@@ -1015,6 +1069,18 @@
     if (!peerReviewMode) clearPeerPicks();
     updateScore();
   }
+  body.addEventListener('keydown', function(e){
+    if (!gradingMode && !selfAssessmentMode && !peerReviewMode) return;
+    if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+    var area = e.target.closest ? e.target.closest('td textarea') : null;
+    if (!area) return;
+    var td = area.closest('td');
+    if (!td) return;
+    e.preventDefault();
+    if (gradingMode) togglePick(td);
+    else if (selfAssessmentMode) toggleSelfPick(td);
+    else togglePeerPick(td);
+  });
   body.addEventListener('click', function(e){
     if (!gradingMode && !selfAssessmentMode && !peerReviewMode) return;
     var td = e.target.closest ? e.target.closest('td') : null;
@@ -1051,6 +1117,7 @@
       body.insertBefore(row, target);
     }
     recalc();
+    refreshAccessibilityLabels();
     recordHistory();
     return true;
   }
@@ -2469,6 +2536,7 @@
     inputs.forEach(function(input, i){
       input.value = names[i] || ('Level ' + (i + 1));
     });
+    refreshAccessibilityLabels();
     recordHistory();
   }
   var applyLevelNamesBtn = document.getElementById('applyLevelNamesBtn');
@@ -2479,6 +2547,7 @@
     if (input.value.trim()) { input.value = input.value.trim(); return; }
     var inputs = Array.prototype.slice.call(table.querySelectorAll('thead .level-name'));
     input.value = 'Level ' + (inputs.indexOf(input) + 1);
+    refreshAccessibilityLabels();
     recordHistory();
   });
   table.querySelector('thead').addEventListener('click', function(e){
@@ -2511,6 +2580,7 @@
     if (!t || !t.matches) return;
     if (t.matches('#rubricTitle, #subjectField, #classField, #teacherField, #studentField, .level-name, .level-points, .level-guide, .criterion-name, .criterion-weight, .criterion-comment, #selfDidWell, #selfImprove, #peerReviewer, #peerDidWell, #peerSuggestion, #teacherNotes, #rubricBody td textarea')) {
       if (t.matches('.criterion-weight')) recalc();
+      if (t.matches('.criterion-name, .level-name')) refreshAccessibilityLabels();
       scheduleHistory();
     }
   });
@@ -2688,6 +2758,7 @@
     renderMyRubrics();
   });
   recalc();
+  refreshAccessibilityLabels();
   updateRemoveButtons();
   if (!loadSharedRubric()) loadSavedRubric();
   lastSnapshot = snapshotRubric();
