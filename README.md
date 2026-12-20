@@ -436,3 +436,13 @@ Rubric Builder keeps working when the internet drops — handy in a classroom wi
 - The pill and the offline hint do not print, so your printouts and PDFs stay clean.
 
 Tested on 2026-12-20: opened the page while online so the offline copy was saved, then went offline and reloaded — the page still opened, the pill said I was offline, and I could edit, grade and save a rubric; turned the internet back on and the pill changed back to online. No problems found.
+
+## Using Rubric Builder in Filipino
+
+Mas gusto mo bang Filipino? At the top of the page, next to the other buttons, there is a **Language** list. Choose **Filipino** and the page changes right away: the main buttons (Print, Export as PDF, Save rubric and the rest), the section headings such as **Mga Rubric Ko** (My Rubrics), the field labels such as **Pamagat ng rubric** (Rubric title), **Asignatura** (Subject) and **Pangalan ng mag-aaral** (Student name), and the score labels all become Filipino. Buttons that change as you work change too — for example **Mode ng pagmamarka** (Grading mode) becomes **Lumabas sa mode ng pagmamarka** while grading is on, and the score line reads **Iskor ng mag-aaral** (Student score).
+
+- Only the page itself is translated. Your rubric words — the title, criteria, level names, descriptions, comments and teacher notes — stay exactly as you typed them, in whatever language you wrote them.
+- The page remembers your language in this browser, so it opens in Filipino next time you visit on the same device. Choose **English** in the Language list at any time to go back; nothing in your rubric changes either way.
+- Saved rubrics, your class list and your grades are not affected by the language choice.
+
+Tested on 2026-12-20: switched the Language list to Filipino and checked the top buttons, Mga Rubric Ko and its row buttons, the field labels and the score labels; turned on Grading mode and checked its button and the Iskor ng mag-aaral label; switched back to English and everything returned; reloaded the page and it remembered the last language chosen. Rubric words I had typed stayed exactly as typed in both languages. No problems found.
