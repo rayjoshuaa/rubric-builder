@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 42 of 48 — Mobile layout pass (small screens)
 - **Branch:** `pair/42-mobile-layout-pass`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Made the page fit phones and small screens. The top buttons and the grid buttons wrap into rows and are at least 44px tall, so they are easy to tap. The title, subject, class, teacher and student boxes stack in one column, the search, tags, class list, level names and template boxes go full width instead of squeezing, and template cards go to one column on very small screens. The rubric grid now sits in a sideways-scrolling area on small screens: the columns stay wide enough to read, you swipe sideways to see the rest, and the criterion column stays in place while you scroll. Typing boxes use 16px text on small screens so phones do not zoom in by themselves. Nothing is hidden on a small screen, and printing still fits the page as before (the sideways scroll and sticky column are turned off for print). Verified locally: 23 jsdom tests pass (breakpoints, touch targets, scroll area with the table inside, sticky criterion column, grading pick, add criterion and level, save, print reset).
 - **Rica's part (to do):**
   1. Rewrite the "Draft:" hint above the grid (the mobileHint line) in plain, friendly teacher words: on a phone the buttons wrap and are bigger to tap, the boxes stack in one column, the grid scrolls sideways with the criterion column staying in place, turning the phone sideways gives more room, nothing is hidden, and printing still fits the page. Leave no "Draft:" in the mobile wording.

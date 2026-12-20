@@ -306,10 +306,53 @@
   .batch-page .batch-max{text-align:right;font-size:16px;margin-top:12px}
   .batch-page .batch-teacher-notes{margin-top:14px;font-size:15px}
   footer.app{color:var(--muted);font-size:13px;text-align:center;margin-top:8px}
+  .grid-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .actions{flex-wrap:wrap}
   @media (max-width:760px){
+    .wrap{padding:16px 10px 40px}
+    .card{padding:14px;margin-bottom:14px}
     .fields{grid-template-columns:1fr}
     tbody th{width:110px}
     header.app h1{font-size:24px}
+    header.app p{font-size:14px}
+    .actions{gap:8px}
+    .actions button{flex:1 1 140px;min-height:44px;padding:10px 12px}
+    .grid-tools{gap:8px}
+    .grid-tools button{flex:1 1 130px;min-height:44px;padding:10px 10px}
+    .rubrics-head button,.bulk-tools button,.class-list-tools button,.batch-print-tools button,.level-names-tools button,.template-row button,.template-card button{min-height:44px}
+    .rubrics-list li{gap:8px}
+    .rubrics-list button{min-height:40px;padding:8px 12px}
+    .rubrics-list .rubric-name{min-width:0;flex:1 1 100%}
+    input[type="text"],input[type="number"],input[type="search"],textarea,select{font-size:16px}
+    thead th input{font-size:15px}
+    .level-names-tools select,.class-list-tools select,.template-row select{min-width:0;width:100%;flex:1 1 100%}
+    .rubric-search .rubric-search-field{min-width:0;flex:1 1 100%}
+    .rubric-tags input{min-width:0;flex:1 1 100%}
+    .template-gallery{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+    .grid-scroll{margin:0 -4px;padding:0 4px 8px}
+    #rubricTable{min-width:640px}
+    #rubricTable thead th:first-child,#rubricTable tbody th{position:sticky;left:0;z-index:2}
+    #rubricTable thead th:first-child{z-index:3;background:var(--burgundy)}
+    #rubricTable tbody th{background:#faf7f0;box-shadow:2px 0 0 var(--line)}
+    body.dark #rubricTable tbody th{background:#2e2933}
+    .total{flex-wrap:wrap;justify-content:flex-start;font-size:16px}
+    .preview-bar span{min-width:0;flex:1 1 100%}
+    .preview-bar button{flex:1 1 130px;min-height:44px}
+  }
+  @media (max-width:480px){
+    .wrap{padding:12px 8px 32px}
+    .card{padding:12px;border-radius:8px}
+    header.app h1{font-size:22px}
+    .actions button,.grid-tools button{flex-basis:calc(50% - 4px)}
+    .template-gallery{grid-template-columns:1fr}
+    #rubricTable{min-width:600px}
+    th,td{padding:6px}
+    td textarea{min-height:84px}
+  }
+  @media print{
+    .grid-scroll{overflow:visible;margin:0;padding:0}
+    #rubricTable{min-width:0}
+    #rubricTable thead th:first-child,#rubricTable tbody th{position:static;box-shadow:none}
   }
 </style>
 </head>
@@ -484,6 +527,7 @@
       <button type="button" id="redoBtn" disabled>Redo</button>
     </div>
     <p class="hint no-print" id="accessibilityHint">Using a keyboard? Press <strong>Tab</strong> to move forward through the buttons and boxes, and <strong>Shift+Tab</strong> to go back &mdash; a gold outline always shows where you are. Press Tab on a fresh page and a <strong>Skip to rubric editor</strong> link appears; choose it to jump straight to the editor. In <strong>Grading mode</strong>, <strong>Student self-check</strong> and <strong>Peer review</strong>, press <strong>Enter</strong> or <strong>Space</strong> on a box to pick it, and press it again to clear that row. If you use a screen reader, every grid box is labelled with its criterion and level, and your score totals are announced as they change.</p>
+    <p class="hint no-print" id="mobileHint">Using a phone? The buttons wrap into rows and are bigger, so they are easy to tap, and the boxes stack in one column instead of squeezing together. The rubric grid scrolls sideways — swipe to see the rest — and the criterion column stays in place while you scroll, so you always know which row you are on. Turning your phone sideways gives you more room. Nothing is hidden on a small screen, and printing still fits the page as before.</p>
     <p class="hint no-print" id="undoHint">Made a mistake? Click Undo to take back your last change, or Redo to bring it back. They work for typing in the boxes above and in the grid, and for adding or removing rows and columns. The buttons are greyed out when there is nothing to undo or redo. You can also press Ctrl+Z to undo and Ctrl+Y to redo.</p>
     <p class="hint no-print" id="dragHint">Want your criteria in a different order? Drag a row by its Drag handle — the small button at the top of the row's name box — and drop it where you want it. A gold line shows where the row will land. The whole row moves together, with its name, comment and boxes. You can also click the Drag handle and press the up or down arrow key to move the row one step at a time. Moved a row by mistake? Click Undo to take the move back.</p>
     <p class="hint no-print" id="widthHint">Need more room in one column? Use the Width - and + buttons at the top of each column — click + to make that column wider, or - to make it narrower. The other columns share the space that is left, so the table always fills the page width. Your widths are saved with the rubric and print just as you set them. Changed a width by mistake? Click Undo to take it back.</p>
@@ -504,6 +548,7 @@
     <p class="hint no-print" id="gradingHint" style="display:none">Grading mode is on. Click one box in each row to choose the level for this student. Click the gold box again to clear that row, or click Clear picks to start over. Your total appears below the grid as you pick, and your grade shows under the total as a letter, a word, and Pass or Fail. If you typed the student's name above, it shows next to the total. The comment box under each criterion name still works in grading mode — click it to type a note, and it will not pick a box. Adding or removing a row or column clears your picks.</p>
     <p class="hint no-print" id="selfHint" style="display:none">Your turn to check your own work! Click one box in each row — pick the level that matches your work best, and your box turns teal. Click the teal box again to clear that row, or click Clear my picks to start over. Your total appears below the grid as you pick. Then, in the two boxes below the grid, write one thing you did well and one thing you will improve next time. Your writing is saved with the rubric and prints with it. Adding or removing a row or column clears your picks.</p>
     <p class="hint no-print" id="peerHint" style="display:none">Time to review your partner's work — be kind and honest! First, write your name in the Reviewed by box below the grid. Then click one box in each row — pick the level that matches your partner's work best, and your box turns purple. Click the purple box again to clear that row, or click Clear peer picks to start over. Your partner's total appears below the grid as you pick. Then, in the two boxes below the grid, write one thing your partner did well and one kind suggestion to help them improve. Adding or removing a row or column clears your picks.</p>
+    <div class="grid-scroll" id="gridScroll" tabindex="0" aria-label="Rubric grid, scroll sideways on small screens">
     <table id="rubricTable" aria-label="Rubric grid">
       <colgroup id="rubricCols"><col><col><col><col><col></colgroup>
       <thead>
@@ -570,6 +615,7 @@
         </tr>
       </tbody>
     </table>
+    </div>
 
     <div class="total">
       <span>Maximum score</span>
