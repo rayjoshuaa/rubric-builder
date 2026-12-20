@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7b1e2b">
 <title>Rubric Builder — a general rubric maker for teachers</title>
 <style>
   :root{
@@ -82,6 +83,10 @@
   }
   .total.score strong{background:var(--gold);color:var(--ink)}
   .hint{color:var(--muted);font-size:13px;margin-top:10px}
+  .offline-status{display:inline-block;border:1px solid var(--gold);border-radius:999px;padding:5px 12px;font-size:13px;margin:0 0 12px;background:#fff8e1;color:var(--ink)}
+  .offline-status.is-offline{background:var(--burgundy);border-color:var(--burgundy);color:#fff}
+  body.dark .offline-status{background:#3a3320;color:var(--ink)}
+  body.dark .offline-status.is-offline{background:var(--burgundy);color:#fff}
   .save-note{color:var(--muted);font-size:13px;margin:-8px 0 20px;min-height:18px}
   .rubrics-list{list-style:none;margin:14px 0 0;padding:0}
   .rubrics-list li{
@@ -375,6 +380,8 @@
     <button type="button" id="shareLinkBtn">Copy sharing link</button>
     <button type="button" id="darkModeBtn" aria-pressed="false">Dark mode</button>
   </div>
+  <p class="offline-status no-print" id="offlineStatus" aria-live="polite">Checking your connection...</p>
+  <p class="hint no-print" id="offlineHint">No internet? No problem. Visit Rubric Builder once while you are online, and it is saved on this device, so you can open it again and keep working without internet — handy in a classroom with weak Wi-Fi. Your saved rubrics, class list and grades stay in this browser, so they are there offline too. The small pill at the top of the page tells you whether you are online or offline, and it changes by itself when your connection drops or comes back. When you open the page while online, you always get the newest version.</p>
   <p class="hint no-print" id="previewHint">Want to check it before you print? Click <strong>Preview before print</strong> at the top of the page to see how your rubric will look on paper. Editing is paused in the preview, so nothing can be changed by accident. Click <strong>Print this</strong> to print it, or <strong>Back to editing</strong> (or press the <strong>Escape</strong> key) to return to the editor.</p>
   <div class="preview-bar" id="previewBar" role="region" aria-label="Print preview">
     <strong>Print preview</strong>
@@ -2849,6 +2856,43 @@
     bulkBodyEl.addEventListener('input', function(){ syncBulkFromDom(); writeBulkGrades(); });
   }
   loadBulkGrades();
+
+  // Task 43: offline support. A service worker (sw.js) keeps a copy of
+  // index.html and templates.js on the device after the first online visit,
+  // so the page opens again without internet. Saved rubrics already live in
+  // localStorage. Registration is skipped quietly where service workers are
+  // not available (for example opening the file directly), and the page
+  // still works exactly as before.
+  var offlineReady = false;
+  function updateOfflineStatus(){
+    var el = document.getElementById('offlineStatus');
+    if (!el) return;
+    var online = navigator.onLine !== false;
+    el.classList.toggle('is-offline', !online);
+    el.setAttribute('data-connection', online ? 'online' : 'offline');
+    el.setAttribute('data-offline-ready', offlineReady ? 'yes' : 'no');
+    if (!online) {
+      el.textContent = 'You are offline. You can keep working - your rubrics stay saved in this browser.';
+    } else if (offlineReady) {
+      el.textContent = 'Online. Rubric Builder is saved on this device, so it will also open without internet.';
+    } else {
+      el.textContent = 'Online.';
+    }
+  }
+  window.addEventListener('online', updateOfflineStatus);
+  window.addEventListener('offline', updateOfflineStatus);
+  updateOfflineStatus();
+  if ('serviceWorker' in navigator &&
+      (window.location.protocol === 'https:' ||
+       window.location.hostname === 'localhost' ||
+       window.location.hostname === '127.0.0.1')) {
+    navigator.serviceWorker.register('sw.js').then(function(){
+      return navigator.serviceWorker.ready;
+    }).then(function(){
+      offlineReady = true;
+      updateOfflineStatus();
+    }).catch(function(){ /* offline copy is a bonus; never break the page */ });
+  }
 </script>
 </body>
 </html>

@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 43 of 48 — Offline support (works without internet)
 - **Branch:** `pair/43-offline-support`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added offline support. After your first visit while online, the browser keeps a copy of the page and the templates on the device (a small service worker file, sw.js), so Rubric Builder opens again even with no internet. A small status pill at the top of the page shows whether you are online or offline, and it changes by itself when the connection drops or comes back. When you are online, the page always loads the newest version first and refreshes the saved copy, so offline use never keeps you on an old version. Saved rubrics, the class list and bulk grades already stay in this browser, so they are there offline too. If the browser cannot save an offline copy (for example opening the file directly), nothing breaks and the page works as before. The status pill and hint do not print. Verified locally: 27 tests pass (status pill online/offline switching, service worker caches the page and templates, offline page load serves the saved copy, old caches cleared, grading and save still work).
 - **Rica's part (to do):**
   1. Rewrite the "Draft:" hint near the top of the page (the offlineHint line) in plain, friendly teacher words: after the first visit online, Rubric Builder is saved on the device and opens again without internet, saved rubrics, class list and grades stay in the browser so they work offline too, the small pill at the top shows online or offline, and opening the page while online gets the newest version. Leave no "Draft:" in the offline wording.

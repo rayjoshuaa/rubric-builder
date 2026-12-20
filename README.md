@@ -423,3 +423,16 @@ Rubric Builder works on a phone or any small screen — nothing is hidden, it ju
 - Printing still fits the page as before: the sideways scroll and the staying-in-place criterion column are only for the screen, and they are turned off when you print or save as PDF.
 
 Tested on 2026-12-20 with a narrow window: the top buttons wrapped into rows with bigger tap areas, the boxes stacked in one column, the grid scrolled sideways with the criterion column staying in place, Grading mode picked and cleared a box, the template cards, My Rubrics list and bulk grading table were still usable, a wider (sideways) window still looked right, and printing still fits the page. No problems found.
+
+## Using Rubric Builder offline
+
+Rubric Builder keeps working when the internet drops — handy in a classroom with weak Wi-Fi.
+
+- Visit the page once while you are online first. That first visit saves a copy of Rubric Builder and its templates on your device.
+- After that, you can open it again without internet and keep working as usual: build and edit rubrics, grade students, and save your work.
+- Your saved rubrics, class list and grades stay in this browser, so they are there offline too — nothing you saved is lost when the connection drops.
+- The small pill at the top of the page shows whether you are online or offline. It changes by itself when your connection drops or comes back, so you always know where you stand.
+- When you open the page while online, you always get the newest version, and the saved offline copy is refreshed — so working offline never keeps you on an old version.
+- The pill and the offline hint do not print, so your printouts and PDFs stay clean.
+
+Tested on 2026-12-20: opened the page while online so the offline copy was saved, then went offline and reloaded — the page still opened, the pill said I was offline, and I could edit, grade and save a rubric; turned the internet back on and the pill changed back to online. No problems found.
