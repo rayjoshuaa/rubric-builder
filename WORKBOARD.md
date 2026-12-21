@@ -10,15 +10,15 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 ## Current task
 
-- **Task:** 45 of 48 — Rubric statistics (average score per criterion)
-- **Branch:** `pair/45-rubric-statistics`
+- **Task:** 46 of 48 — Parent view (read-only link for parents)
+- **Branch:** `pair/46-parent-view`
 - **Status:** RICA-DONE
-- **Ray's part (done):** Added a "Rubric statistics" box under the Bulk grading table. For each criterion it shows how many students are graded so far and the average score for that criterion (for example "Average 3.5 of 4 (88%)"), counting only students with a level picked in that column, so blank picks never pull the average down. Under the list it names the strongest criterion so far and the one that needs most practice. The box updates right away as levels are picked, changed or cleared, hides when the bulk table is cleared, and its heading and average label follow the Language picker (Filipino included). Verified locally: 19 tests pass (hidden before build, per-criterion averages, blank picks not counted, strongest/weakest line, clearing a pick, Filipino labels, clear hides it, grading and save still work).
+- **Ray's part (done):** Added a "Copy parent view link" button at the top, next to Copy sharing link. It copies a link ending in #parent= with the whole rubric inside it. When a parent opens that link they see a clean read-only copy: a Parent view banner with a Print this button, the rubric title, subject, class, teacher and student name, the grid, comments and teacher notes, and the maximum score. Every box is read-only, all editing buttons are off, and the templates, My Rubrics, version history, class list and bulk grading sections are hidden, so parents cannot change anything or see other students. The button and banner follow the Language picker (Filipino included). A broken parent link just opens the page normally. Verified locally: 28 tests pass (link copied, parent copy carries title/student/notes, all fields read-only, print stays on, save/add off, broken link opens normally, sharing link still opens an editable copy, Filipino labels, grading and save still work).
 - **Rica's part (to do):**
-  1. Rewrite the "Draft:" hint in the Rubric statistics box (the statsHint line in index.html) in plain, friendly teacher words: the box shows the average score for each criterion from the bulk grading table above, blank picks are not counted, it updates as you pick levels, and the strongest / needs-most-practice line helps you decide what to reteach. Leave no "Draft:" in the statistics wording.
-  2. Test it: build the bulk grading table, pick levels for a few students in two or more criteria, and check each average and graded count; leave one student blank in a criterion and check the average does not count them; check the strongest and needs-most-practice line names the right criteria; clear a pick and check the numbers update.
-  3. Write a short "Rubric statistics" guide in README.md: where the box is (under Bulk grading), what the average and graded count mean, that blank picks are not counted, and how the strongest / needs-most-practice line can help plan the next lesson.
-  4. Commit with clear messages, push to pair/45-rubric-statistics, and set the Status above to RICA-DONE in the same push.
+  1. Rewrite the "Draft:" hint under the top buttons (the parentHint line in index.html) in plain, friendly teacher words: click Copy parent view link and send the link to parents, they see a clean read-only copy and cannot change anything, they can print it with Print this, the class list and bulk grades are not included, but anyone with the link can see the student name, comments and teacher notes in that rubric, so only send it to that student's parents. Leave no "Draft:" in the parent view wording.
+  2. Test it: type a student name and a teacher note, click Copy parent view link, open the link, and check the rubric shows read-only with the banner, you cannot type in any box, the templates / My Rubrics / class list / bulk grading sections are gone, and Print this is there. Also check the normal sharing link still opens an editable copy.
+  3. Write a short "Parent view" guide in README.md: where the button is, what parents see, that it is read-only with a print button, what is not included (class list, bulk grades), and the privacy note about who to send the link to.
+  4. Commit with clear messages, push to pair/46-parent-view, and set the Status above to RICA-DONE in the same push.
 
 ## Task queue
 
@@ -66,8 +66,8 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 42. Mobile layout pass (small screens) — DONE (PR #42, 2026-12-20)
 43. Offline support (works without internet) — DONE (PR #43, 2026-12-20)
 44. Multi-language UI (English / Filipino) — DONE (PR #44, 2026-12-21)
-45. Rubric statistics (average score per criterion) — CURRENT
-46. Parent view (read-only link for parents)
+45. Rubric statistics (average score per criterion) — DONE (PR #45, 2026-12-21)
+46. Parent view (read-only link for parents) — CURRENT
 47. Teacher dashboard (all rubrics, one page)
 48. Final polish pass (README, help page, tidy-up)
 
@@ -117,3 +117,4 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 - PR #42 — Task 42: Mobile layout pass (small screens), merged 2026-12-20. Count now 43 of 48 for Pair Extraordinaire Gold.
 - PR #43 — Task 43: Offline support (works without internet), merged 2026-12-20. Count now 44 of 48 for Pair Extraordinaire Gold.
 - PR #44 — Task 44: Multi-language UI (English / Filipino), merged 2026-12-21. Count now 45 of 48 for Pair Extraordinaire Gold.
+- PR #45 — Task 45: Rubric statistics (average score per criterion), merged 2026-12-21. Count now 46 of 48 for Pair Extraordinaire Gold.
