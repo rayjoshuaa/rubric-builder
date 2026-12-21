@@ -170,6 +170,17 @@ Tested on 2026-12-06: saved a rubric with a new title, a renamed level, changed 
 
 Tested on 2026-12-07: saved two copies with different names, opened each one back and the right rubric came back each time, saved a copy with the same name and it updated instead of adding a second one, and deleted one copy and then the last one — the list updated each time and the "no saved rubrics yet" message came back when the list was empty. No problems found.
 
+## Teacher dashboard
+
+- The **Teacher dashboard** is near the top of the page, above the templates. It is your overview on one page, so you can see everything you have saved at a glance without scrolling through each section.
+- The count boxes show: **Saved rubrics** (your saved copies that are not archived), **Archived** (rubrics you have hidden away), **Locked** (finished rubrics you have frozen), **Tags** (how many different tags you use), **Students in class list**, **Students fully graded (bulk)** — for example "1 of 2" when one of two students in the bulk table has every criterion picked — and **Saved versions** from your version history.
+- The **Go to** buttons jump straight to **My Rubrics**, the templates, your class list or bulk grading, so you do not have to scroll to find them.
+- Under **Recently saved rubrics** you will see your five newest saved rubrics, newest first, each with its saved date, its tags, and an **Archived** or **Locked** label when it has one. Click **Open** next to one to load that rubric and work on it again. If you have not saved any rubrics yet, the dashboard says so and invites you to save a copy in My Rubrics.
+- The dashboard updates by itself as you work — save, archive or lock a rubric, add students to your class list, or grade students in the bulk table, and the numbers change right away. There is nothing to press or refresh, and the dashboard does not print.
+- Everything counted on the dashboard stays in this browser only, just like your saved rubrics. A different browser or computer has its own dashboard. In Filipino, the dashboard is headed **Dashboard ng guro**.
+
+Tested on 2026-12-21: saved a copy of a rubric and the Saved rubrics count and Recently saved list updated right away, saved a second rubric and it appeared first in the list with its tags, archived the first rubric and the Archived count went up while Saved went down, locked and re-saved the second rubric and the Locked count and label appeared, added two students to the class list and the students count updated, graded one of two students fully in the bulk table and the progress box showed "1 of 2", saved a version and that count updated, clicked the Go to buttons and they jumped to the right sections, opened a rubric from the Recently saved list and the right rubric loaded, and checked the Filipino labels, dark mode and the templates gallery. No problems found.
+
 ## Duplicate a rubric
 
 - Next to every saved copy under **My Rubrics** there are buttons including **Open**, **Duplicate**, **Archive**, and **Delete**. Click **Duplicate** to make a copy of that saved rubric.
