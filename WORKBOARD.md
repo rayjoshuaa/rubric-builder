@@ -10,15 +10,15 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 ## Current task
 
-- **Task:** 44 of 48 — Multi-language UI (English / Filipino)
-- **Branch:** `pair/44-multi-language-ui`
+- **Task:** 45 of 48 — Rubric statistics (average score per criterion)
+- **Branch:** `pair/45-rubric-statistics`
 - **Status:** RICA-DONE
-- **Ray's part (done):** Added a Language picker at the top of the page with English and Filipino. Choosing Filipino changes the main buttons, section headings, field labels, score labels and footer to Filipino, including buttons that change with state (Lock/Unlock, Dark/Light mode, Grading mode, Student self-check, Peer review, Preview). The rubric words themselves are never translated, so criteria, level names and notes stay exactly as typed. The choice is remembered in this browser, so the page opens in the same language next visit, and the page language is set for screen readers. Verified locally: 31 tests pass (switch to Filipino and back, dynamic buttons, saved choice on load, rubric content untouched, grading and save still work).
+- **Ray's part (done):** Added a "Rubric statistics" box under the Bulk grading table. For each criterion it shows how many students are graded so far and the average score for that criterion (for example "Average 3.5 of 4 (88%)"), counting only students with a level picked in that column, so blank picks never pull the average down. Under the list it names the strongest criterion so far and the one that needs most practice. The box updates right away as levels are picked, changed or cleared, hides when the bulk table is cleared, and its heading and average label follow the Language picker (Filipino included). Verified locally: 19 tests pass (hidden before build, per-criterion averages, blank picks not counted, strongest/weakest line, clearing a pick, Filipino labels, clear hides it, grading and save still work).
 - **Rica's part (to do):**
-  1. Check my Filipino wording like a teacher would read it: switch the Language picker to Filipino, read the buttons, headings and labels, and fix any wording that sounds unnatural or unclear. Rewrite the "Draft:" hint near the top of the page (the languageHint line) in plain, friendly teacher words: choose Filipino in the Language list at the top, the buttons, headings and labels change, your rubric words stay as you typed them, and the page remembers your language in this browser. Leave no "Draft:" in the language wording.
-  2. Test it: switch to Filipino and check the top buttons, My Rubrics, the field labels and the score labels; turn on Grading mode and check its button and score label; switch back to English and check everything returns; reload the page and check it remembers your last language.
-  3. Write a short "Using Rubric Builder in Filipino" guide in README.md: where the Language picker is, what changes to Filipino, that rubric words stay as typed, and that the choice is remembered in the browser.
-  4. Commit with clear messages, push to pair/44-multi-language-ui, and set the Status above to RICA-DONE in the same push.
+  1. Rewrite the "Draft:" hint in the Rubric statistics box (the statsHint line in index.html) in plain, friendly teacher words: the box shows the average score for each criterion from the bulk grading table above, blank picks are not counted, it updates as you pick levels, and the strongest / needs-most-practice line helps you decide what to reteach. Leave no "Draft:" in the statistics wording.
+  2. Test it: build the bulk grading table, pick levels for a few students in two or more criteria, and check each average and graded count; leave one student blank in a criterion and check the average does not count them; check the strongest and needs-most-practice line names the right criteria; clear a pick and check the numbers update.
+  3. Write a short "Rubric statistics" guide in README.md: where the box is (under Bulk grading), what the average and graded count mean, that blank picks are not counted, and how the strongest / needs-most-practice line can help plan the next lesson.
+  4. Commit with clear messages, push to pair/45-rubric-statistics, and set the Status above to RICA-DONE in the same push.
 
 ## Task queue
 
@@ -65,8 +65,8 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 41. Accessibility pass (keyboard, screen reader) — DONE (PR #41, 2026-12-20)
 42. Mobile layout pass (small screens) — DONE (PR #42, 2026-12-20)
 43. Offline support (works without internet) — DONE (PR #43, 2026-12-20)
-44. Multi-language UI (English / Filipino) — CURRENT
-45. Rubric statistics (average score per criterion)
+44. Multi-language UI (English / Filipino) — DONE (PR #44, 2026-12-21)
+45. Rubric statistics (average score per criterion) — CURRENT
 46. Parent view (read-only link for parents)
 47. Teacher dashboard (all rubrics, one page)
 48. Final polish pass (README, help page, tidy-up)
@@ -116,3 +116,4 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 - PR #41 — Task 41: Accessibility pass (keyboard, screen reader), merged 2026-12-20. Count now 42 of 48 for Pair Extraordinaire Gold.
 - PR #42 — Task 42: Mobile layout pass (small screens), merged 2026-12-20. Count now 43 of 48 for Pair Extraordinaire Gold.
 - PR #43 — Task 43: Offline support (works without internet), merged 2026-12-20. Count now 44 of 48 for Pair Extraordinaire Gold.
+- PR #44 — Task 44: Multi-language UI (English / Filipino), merged 2026-12-21. Count now 45 of 48 for Pair Extraordinaire Gold.
