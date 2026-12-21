@@ -375,6 +375,17 @@ Tested on 2026-12-11: clicked Export as PDF with a student name typed and the pr
 
 Tested on 2026-12-12: made a small rubric, clicked Copy sharing link and the link was copied and shown in the box, opened the link in a new page and the same rubric appeared with its title, student name, criteria and comments, changed the title and copied a new link and the new link showed the change while the old link still showed the old rubric, saved a copy of the shared rubric in My Rubrics, and checked Save rubric and Export as PDF still work. No problems found.
 
+## Parent view
+
+- Click **Copy parent view link** at the top of the page, next to **Copy sharing link**. The link is copied for you, and it also appears in a box under the buttons so you can copy it by hand if you need to. Send the link to a student's parents — by email, chat, or however you like.
+- When parents open the link, they see a clean, read-only copy of the rubric: a **Parent view** banner at the top, the rubric title, subject, class, teacher and student name, the grid, comments, teacher notes and the maximum score.
+- Parents cannot change anything — every box is read-only and the editing buttons are off. They can click **Print this** in the banner to print a copy.
+- Your class list and bulk grades are not included, and the templates, **My Rubrics** and version history sections are hidden too, so parents never see other students or your other rubrics.
+- **Please be careful:** anyone with the link can see everything in that rubric, including the student name, comments and teacher notes. Only send a parent view link to that student's parents.
+- This is different from the sharing link above: a sharing link opens an editable copy for another teacher, while a parent view link is read-only. If you change the rubric after copying a parent view link, click **Copy parent view link** again to get a new link with your changes.
+
+Tested on 2026-12-21: typed a student name and a teacher note, clicked Copy parent view link and opened the link — the rubric showed read-only with the Parent view banner, the student name and teacher note were there, no box could be typed in, the templates, My Rubrics, version history, class list and bulk grading sections were gone, and Print this was there and worked. Also checked the normal sharing link still opens an editable copy, a broken parent link opens the page normally, and the banner and Print this button follow the Language picker in Filipino. No problems found.
+
 ## Dark mode
 
 - Click **Dark mode** at the top of the page, next to **Copy sharing link**. The whole page turns dark — the rubric grid, the templates, My Rubrics and all the boxes — which can be easier on your eyes when you are working at night.

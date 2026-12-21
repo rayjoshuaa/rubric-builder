@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 46 of 48 — Parent view (read-only link for parents)
 - **Branch:** `pair/46-parent-view`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added a "Copy parent view link" button at the top, next to Copy sharing link. It copies a link ending in #parent= with the whole rubric inside it. When a parent opens that link they see a clean read-only copy: a Parent view banner with a Print this button, the rubric title, subject, class, teacher and student name, the grid, comments and teacher notes, and the maximum score. Every box is read-only, all editing buttons are off, and the templates, My Rubrics, version history, class list and bulk grading sections are hidden, so parents cannot change anything or see other students. The button and banner follow the Language picker (Filipino included). A broken parent link just opens the page normally. Verified locally: 28 tests pass (link copied, parent copy carries title/student/notes, all fields read-only, print stays on, save/add off, broken link opens normally, sharing link still opens an editable copy, Filipino labels, grading and save still work).
 - **Rica's part (to do):**
   1. Rewrite the "Draft:" hint under the top buttons (the parentHint line in index.html) in plain, friendly teacher words: click Copy parent view link and send the link to parents, they see a clean read-only copy and cannot change anything, they can print it with Print this, the class list and bulk grades are not included, but anyone with the link can see the student name, comments and teacher notes in that rubric, so only send it to that student's parents. Leave no "Draft:" in the parent view wording.
