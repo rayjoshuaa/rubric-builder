@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 44 of 48 — Multi-language UI (English / Filipino)
 - **Branch:** `pair/44-multi-language-ui`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added a Language picker at the top of the page with English and Filipino. Choosing Filipino changes the main buttons, section headings, field labels, score labels and footer to Filipino, including buttons that change with state (Lock/Unlock, Dark/Light mode, Grading mode, Student self-check, Peer review, Preview). The rubric words themselves are never translated, so criteria, level names and notes stay exactly as typed. The choice is remembered in this browser, so the page opens in the same language next visit, and the page language is set for screen readers. Verified locally: 31 tests pass (switch to Filipino and back, dynamic buttons, saved choice on load, rubric content untouched, grading and save still work).
 - **Rica's part (to do):**
   1. Check my Filipino wording like a teacher would read it: switch the Language picker to Filipino, read the buttons, headings and labels, and fix any wording that sounds unnatural or unclear. Rewrite the "Draft:" hint near the top of the page (the languageHint line) in plain, friendly teacher words: choose Filipino in the Language list at the top, the buttons, headings and labels change, your rubric words stay as you typed them, and the page remembers your language in this browser. Leave no "Draft:" in the language wording.

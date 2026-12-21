@@ -83,6 +83,8 @@
   }
   .total.score strong{background:var(--gold);color:var(--ink)}
   .hint{color:var(--muted);font-size:13px;margin-top:10px}
+  .language-picker{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+  .language-picker select{padding:6px;border-radius:6px}
   .offline-status{display:inline-block;border:1px solid var(--gold);border-radius:999px;padding:5px 12px;font-size:13px;margin:0 0 12px;background:#fff8e1;color:var(--ink)}
   .offline-status.is-offline{background:var(--burgundy);border-color:var(--burgundy);color:#fff}
   body.dark .offline-status{background:#3a3320;color:var(--ink)}
@@ -362,13 +364,13 @@
 </style>
 </head>
 <body>
-<a class="skip-link no-print" href="#rubricEditor">Skip to rubric editor</a>
+<a class="skip-link no-print" id="skipLink" href="#rubricEditor">Skip to rubric editor</a>
 <div class="wrap">
 <main id="mainContent">
 
   <header class="app">
     <h1>Rubric Builder</h1>
-    <p>A general rubric maker for teachers. Type into any box, and the total updates as you type.</p>
+    <p id="tagline">A general rubric maker for teachers. Type into any box, and the total updates as you type.</p>
   </header>
 
   <div class="actions no-print">
@@ -379,7 +381,14 @@
     <button type="button" id="lockBtn" aria-pressed="false">Lock rubric</button>
     <button type="button" id="shareLinkBtn">Copy sharing link</button>
     <button type="button" id="darkModeBtn" aria-pressed="false">Dark mode</button>
+    <label class="language-picker"><span id="languageLabel">Language</span>
+      <select id="languageSelect" aria-label="Language">
+        <option value="en">English</option>
+        <option value="fil">Filipino</option>
+      </select>
+    </label>
   </div>
+  <p class="hint no-print" id="languageHint">Prefer Filipino? Choose <strong>Filipino</strong> in the <strong>Language</strong> list at the top of the page, and the buttons, headings and labels change to Filipino — for example, My Rubrics becomes <strong>Mga Rubric Ko</strong>. Your rubric words stay exactly as you typed them; they are never translated. The page remembers your language in this browser, so it opens in the same language next time. Choose <strong>English</strong> at any time to go back.</p>
   <p class="offline-status no-print" id="offlineStatus" aria-live="polite">Checking your connection...</p>
   <p class="hint no-print" id="offlineHint">No internet? No problem. Visit Rubric Builder once while you are online, and it is saved on this device, so you can open it again and keep working without internet — handy in a classroom with weak Wi-Fi. Your saved rubrics, class list and grades stay in this browser, so they are there offline too. The small pill at the top of the page tells you whether you are online or offline, and it changes by itself when your connection drops or comes back. When you open the page while online, you always get the newest version.</p>
   <p class="hint no-print" id="previewHint">Want to check it before you print? Click <strong>Preview before print</strong> at the top of the page to see how your rubric will look on paper. Editing is paused in the preview, so nothing can be changed by accident. Click <strong>Print this</strong> to print it, or <strong>Back to editing</strong> (or press the <strong>Escape</strong> key) to return to the editor.</p>
@@ -398,7 +407,7 @@
   <p id="saveNote" class="save-note no-print" aria-live="polite"></p>
   <section class="card no-print" aria-label="Templates" id="templatesSection">
     <div class="template-row">
-      <strong>Start from a template</strong>
+      <strong id="templatesHeading">Start from a template</strong>
     </div>
     <div class="template-gallery" id="templateGallery"></div>
     <p class="hint">Choose a card below and click Use this template to fill in the grid with a ready-made rubric. Each card shows how many criteria the template has and its maximum points. Using a template replaces the rubric on this page, so save your work first if you want to keep it.</p>
@@ -407,7 +416,7 @@
 
   <section class="card no-print" aria-label="My rubrics">
     <div class="rubrics-head">
-      <h2>My Rubrics</h2>
+      <h2 id="myRubricsHeading">My Rubrics</h2>
       <button type="button" id="saveCopyBtn">Save a copy of this rubric</button>
     </div>
     <div class="rubric-search" id="rubricSearchRow" style="display:none">
@@ -440,7 +449,7 @@
 
   <section class="card no-print" aria-label="Version history">
     <div class="rubrics-head">
-      <h2>Version history</h2>
+      <h2 id="versionHeading">Version history</h2>
       <button type="button" id="clearHistoryBtn">Clear history</button>
     </div>
     <p id="historyEmpty" class="rubrics-empty">No saved versions yet. Click "Save rubric" at the top of the page and a version will appear here.</p>
@@ -450,7 +459,7 @@
 
   <section class="card no-print" aria-label="Class list">
     <div class="rubrics-head">
-      <h2>Class list</h2>
+      <h2 id="classListHeading">Class list</h2>
       <button type="button" id="clearClassListBtn" style="display:none">Clear class list</button>
     </div>
     <p id="classListEmpty" class="rubrics-empty">No students saved yet — add your class here! Type each student's name in the box below, one name on each line, then click Save class list.</p>
@@ -472,7 +481,7 @@
 
   <section class="card" aria-label="Bulk grading">
     <div class="rubrics-head">
-      <h2>Bulk grading</h2>
+      <h2 id="bulkHeading">Bulk grading</h2>
       <button type="button" id="clearBulkBtn" class="no-print" style="display:none">Clear bulk grades</button>
     </div>
     <p id="bulkEmpty" class="rubrics-empty">No grades table yet — let’s grade the whole class together! Save your class list above first, then click Build from class list to make one table where you can grade every student.</p>
@@ -625,7 +634,7 @@
     </div>
 
     <div class="total">
-      <span>Maximum score</span>
+      <span id="maxScoreLabel">Maximum score</span>
       <strong><span id="maxScore">16</span> points</strong>
     </div>
     <div class="total score" id="scoreResult" style="display:none" aria-live="polite">
@@ -633,7 +642,7 @@
       <strong><span id="pickedScore">0</span> of <span id="pickedMax">16</span> points (<span id="pickedPct">0</span>%)</strong>
     </div>
     <div class="total score" id="gradeResult" style="display:none" aria-live="polite">
-      <span>Grade</span>
+      <span id="gradeLabel">Grade</span>
       <strong id="gradeText">Pick a box in each row to see the grade.</strong>
     </div>
     <div class="total score" id="selfScoreResult" style="display:none" aria-live="polite">
@@ -681,13 +690,90 @@
   </section>
 
   </main>
-  <footer class="app">Rubric Builder — made by Ray Joshua and Rica Mae Supa, for teachers everywhere.</footer>
+  <footer class="app" id="appFooter">Rubric Builder — made by Ray Joshua and Rica Mae Supa, for teachers everywhere.</footer>
 
 </div>
 <div id="batchPrintArea" aria-hidden="true"></div>
 
 <script src="templates.js"></script>
 <script>
+  // Task 44: multi-language UI (English / Filipino). uiLang is read from
+  // this browser; t(en, fil) picks the current language for dynamic text,
+  // and applyLanguage() swaps the static buttons, headings and labels.
+  // The rubric content itself is never translated.
+  var LANG_KEY = 'rubric-builder-lang';
+  var uiLang = 'en';
+  try { if (localStorage.getItem(LANG_KEY) === 'fil') uiLang = 'fil'; } catch (e) {}
+  function t(en, fil){ return uiLang === 'fil' ? fil : en; }
+  var STATIC_FIL = {
+    skipLink:'Dumiretso sa rubric editor',
+    tagline:'Isang pangkalahatang rubric maker para sa mga guro. Mag-type sa kahit anong kahon, at agad na nag-a-update ang kabuuan.',
+    printBtn:'I-print', exportPdfBtn:'I-export bilang PDF', saveRubricBtn:'I-save ang rubric',
+    shareLinkBtn:'Kopyahin ang link para ibahagi', languageLabel:'Wika',
+    previewPrintBtn:'I-print ito', previewExitBtn:'Bumalik sa pag-edit',
+    templatesHeading:'Magsimula gamit ang template', myRubricsHeading:'Mga Rubric Ko',
+    saveCopyBtn:'I-save ang kopya ng rubric na ito', clearRubricSearchBtn:'Burahin ang paghahanap',
+    batchSelectAllBtn:'Piliin lahat', batchClearBtn:'Alisin ang pinili',
+    versionHeading:'Kasaysayan ng bersyon', clearHistoryBtn:'Burahin ang kasaysayan',
+    classListHeading:'Listahan ng klase', clearClassListBtn:'Burahin ang listahan ng klase',
+    saveClassListBtn:'I-save ang listahan ng klase', useStudentBtn:'Gamitin ang mag-aaral na ito',
+    bulkHeading:'Pagmamarka ng buong klase', clearBulkBtn:'Burahin ang mga marka ng klase',
+    buildBulkBtn:'Buuin mula sa listahan ng klase', addBulkRowBtn:'Magdagdag ng mag-aaral',
+    exportCsvBtn:'I-export ang mga marka bilang CSV', importCsvBtn:'I-import ang mga marka mula sa CSV',
+    addCriterionBtn:'+ Magdagdag ng criterion', addLevelBtn:'+ Magdagdag ng antas',
+    clearPicksBtn:'Alisin ang mga pinili', clearSelfBtn:'Alisin ang aking mga pinili',
+    clearPeerBtn:'Alisin ang pinili para sa kapwa mag-aaral',
+    undoBtn:'I-undo', redoBtn:'I-redo', applyLevelNamesBtn:'Gamitin ang mga pangalang ito',
+    maxScoreLabel:'Pinakamataas na iskor', gradeLabel:'Marka',
+    appFooter:'Rubric Builder — ginawa nina Ray Joshua at Rica Mae Supa, para sa mga guro saanman.'
+  };
+  var LABEL_FIL = {
+    rubricSearchInput:'Hanapin ang mga rubric ko',
+    classListInput:'Mga pangalan ng iyong mga mag-aaral (isang pangalan bawat linya)',
+    rubricTitle:'Pamagat ng rubric', subjectField:'Asignatura', classField:'Klase',
+    teacherField:'Guro', studentField:'Pangalan ng mag-aaral',
+    selfDidWell:'Isang bagay na nagawa ko nang maayos',
+    selfImprove:'Isang bagay na pagbubutihin ko sa susunod',
+    peerReviewer:'Sinuri ni',
+    peerDidWell:'Isang bagay na nagawa nang maayos ng aking kapwa mag-aaral',
+    peerSuggestion:'Isang mabait na mungkahi para sa aking kapwa mag-aaral',
+    teacherNotes:'Mga tala ng guro'
+  };
+  var staticEn = {};
+  function applyLanguage(){
+    document.documentElement.lang = uiLang === 'fil' ? 'fil' : 'en';
+    Object.keys(STATIC_FIL).forEach(function(id){
+      var el = document.getElementById(id);
+      if (!el) return;
+      if (!(id in staticEn)) staticEn[id] = el.textContent;
+      el.textContent = uiLang === 'fil' ? STATIC_FIL[id] : staticEn[id];
+    });
+    Object.keys(LABEL_FIL).forEach(function(forId){
+      var el = document.querySelector('label[for="' + forId + '"]');
+      if (!el) return;
+      var key = 'label:' + forId;
+      if (!(key in staticEn)) staticEn[key] = el.textContent;
+      el.textContent = uiLang === 'fil' ? LABEL_FIL[forId] : staticEn[key];
+    });
+    var select = document.getElementById('languageSelect');
+    if (select) { select.value = uiLang; select.setAttribute('aria-label', t('Language', 'Wika')); }
+    // Dynamic buttons/labels re-render in the new language.
+    if (typeof refreshLock === 'function') refreshLock();
+    if (typeof applyTheme === 'function') applyTheme(document.body.classList.contains('dark'));
+    if (typeof refreshPickingMode === 'function') refreshPickingMode();
+    if (typeof updateScore === 'function') updateScore();
+    if (typeof renderMyRubrics === 'function') renderMyRubrics();
+    var previewBtn = document.getElementById('previewBtn');
+    if (previewBtn) previewBtn.textContent = (typeof previewOn !== 'undefined' && previewOn)
+      ? t('Back to editing', 'Bumalik sa pag-edit')
+      : t('Preview before print', 'I-preview bago i-print');
+  }
+  var languageSelect = document.getElementById('languageSelect');
+  if (languageSelect) languageSelect.addEventListener('change', function(){
+    uiLang = languageSelect.value === 'fil' ? 'fil' : 'en';
+    try { localStorage.setItem(LANG_KEY, uiLang); } catch (e) {}
+    applyLanguage();
+  });
   var table = document.getElementById('rubricTable');
   var body = document.getElementById('rubricBody');
   var undoStack = [];
@@ -708,7 +794,7 @@
     document.body.classList.toggle('locked', rubricLocked);
     var btn = document.getElementById('lockBtn');
     if (btn) {
-      btn.textContent = rubricLocked ? 'Unlock rubric' : 'Lock rubric';
+      btn.textContent = rubricLocked ? t('Unlock rubric','I-unlock ang rubric') : t('Lock rubric','I-lock ang rubric');
       btn.setAttribute('aria-pressed', rubricLocked ? 'true' : 'false');
     }
     var status = document.getElementById('lockStatus');
@@ -877,7 +963,7 @@
     updatePeerScore();
     var name = (document.getElementById('studentField').value || '').trim();
     var label = document.getElementById('scoreLabel');
-    if (label) label.textContent = name ? 'Student score: ' + name : 'Student score';
+    if (label) label.textContent = name ? t('Student score: ','Iskor ng mag-aaral: ') + name : t('Student score','Iskor ng mag-aaral');
     if (!gradingMode) return;
     var max = parseFloat(document.getElementById('maxScore').textContent) || 0;
     var total = 0;
@@ -914,7 +1000,7 @@
     if (reflection) reflection.style.display = selfAssessmentMode ? '' : 'none';
     var name = (document.getElementById('studentField').value || '').trim();
     var label = document.getElementById('selfScoreLabel');
-    if (label) label.textContent = name ? 'My self-check: ' + name : 'My self-check';
+    if (label) label.textContent = name ? t('My self-check: ','Ang aking sariling pagsusuri: ') + name : t('My self-check','Ang aking sariling pagsusuri');
     if (!selfAssessmentMode) return;
     var max = parseFloat(document.getElementById('maxScore').textContent) || 0;
     var total = 0;
@@ -949,10 +1035,10 @@
     var reviewer = reviewerBox ? (reviewerBox.value || '').trim() : '';
     var label = document.getElementById('peerScoreLabel');
     if (label) {
-      if (student && reviewer) label.textContent = 'Peer review: ' + student + ' by ' + reviewer;
-      else if (student) label.textContent = 'Peer review: ' + student;
-      else if (reviewer) label.textContent = 'Peer review by ' + reviewer;
-      else label.textContent = 'Peer review';
+      if (student && reviewer) label.textContent = t('Peer review: ','Pagsusuri ng kapwa mag-aaral: ') + student + t(' by ',' ni ') + reviewer;
+      else if (student) label.textContent = t('Peer review: ','Pagsusuri ng kapwa mag-aaral: ') + student;
+      else if (reviewer) label.textContent = t('Peer review by ','Pagsusuri ng kapwa mag-aaral ni ') + reviewer;
+      else label.textContent = t('Peer review','Pagsusuri ng kapwa mag-aaral');
     }
     if (!peerReviewMode) return;
     var max = parseFloat(document.getElementById('maxScore').textContent) || 0;
@@ -1062,19 +1148,19 @@
       area.readOnly = rubricLocked || gradingMode || selfAssessmentMode || peerReviewMode;
     });
     var btn = document.getElementById('gradingModeBtn');
-    if (btn) { btn.textContent = gradingMode ? 'Exit grading mode' : 'Grading mode'; btn.setAttribute('aria-pressed', gradingMode ? 'true' : 'false'); }
+    if (btn) { btn.textContent = gradingMode ? t('Exit grading mode','Lumabas sa mode ng pagmamarka') : t('Grading mode','Mode ng pagmamarka'); btn.setAttribute('aria-pressed', gradingMode ? 'true' : 'false'); }
     var clearBtn = document.getElementById('clearPicksBtn');
     if (clearBtn) clearBtn.style.display = gradingMode ? '' : 'none';
     var hint = document.getElementById('gradingHint');
     if (hint) hint.style.display = gradingMode ? '' : 'none';
     var selfBtn = document.getElementById('selfAssessmentBtn');
-    if (selfBtn) { selfBtn.textContent = selfAssessmentMode ? 'Exit student self-check' : 'Student self-check'; selfBtn.setAttribute('aria-pressed', selfAssessmentMode ? 'true' : 'false'); }
+    if (selfBtn) { selfBtn.textContent = selfAssessmentMode ? t('Exit student self-check','Lumabas sa sariling pagsusuri') : t('Student self-check','Sariling pagsusuri ng mag-aaral'); selfBtn.setAttribute('aria-pressed', selfAssessmentMode ? 'true' : 'false'); }
     var clearSelfBtn = document.getElementById('clearSelfBtn');
     if (clearSelfBtn) clearSelfBtn.style.display = selfAssessmentMode ? '' : 'none';
     var selfHint = document.getElementById('selfHint');
     if (selfHint) selfHint.style.display = selfAssessmentMode ? '' : 'none';
     var peerBtn = document.getElementById('peerReviewBtn');
-    if (peerBtn) { peerBtn.textContent = peerReviewMode ? 'Exit peer review' : 'Peer review'; peerBtn.setAttribute('aria-pressed', peerReviewMode ? 'true' : 'false'); }
+    if (peerBtn) { peerBtn.textContent = peerReviewMode ? t('Exit peer review','Lumabas sa pagsusuri ng kapwa mag-aaral') : t('Peer review','Pagsusuri ng kapwa mag-aaral'); peerBtn.setAttribute('aria-pressed', peerReviewMode ? 'true' : 'false'); }
     var clearPeerBtn = document.getElementById('clearPeerBtn');
     if (clearPeerBtn) clearPeerBtn.style.display = peerReviewMode ? '' : 'none';
     var peerHint = document.getElementById('peerHint');
@@ -1468,13 +1554,13 @@
       var restore = document.createElement('button');
       restore.type = 'button';
       restore.className = 'restore-btn';
-      restore.textContent = 'Restore';
+      restore.textContent = t('Restore','Ibalik');
       restore.addEventListener('click', function(){ restoreVersion(index); });
       item.appendChild(restore);
       var del = document.createElement('button');
       del.type = 'button';
       del.className = 'delete-version-btn';
-      del.textContent = 'Delete';
+      del.textContent = t('Delete','Burahin');
       del.addEventListener('click', function(){ deleteVersion(index); });
       item.appendChild(del);
       ul.appendChild(item);
@@ -2247,7 +2333,7 @@
     var archiveRow = document.getElementById('rubricArchiveRow');
     if (archiveRow) archiveRow.style.display = archivedCount ? '' : 'none';
     var archiveLabel = document.getElementById('showArchivedLabel');
-    if (archiveLabel) archiveLabel.textContent = 'Show archived rubrics (' + archivedCount + ')';
+    if (archiveLabel) archiveLabel.textContent = t('Show archived rubrics (','Ipakita ang mga naka-archive na rubric (') + archivedCount + ')';
     var archiveToggle = document.getElementById('showArchivedToggle');
     if (archiveToggle) archiveToggle.checked = showArchived;
     ul.innerHTML = '';
@@ -2269,13 +2355,13 @@
       if (entry.data && entry.data.locked === true) {
         var lockedLabel = document.createElement('span');
         lockedLabel.className = 'rubric-date rubric-locked-label';
-        lockedLabel.textContent = 'Locked';
+        lockedLabel.textContent = t('Locked','Naka-lock');
         item.appendChild(lockedLabel);
       }
       if (entryArchived(entry)) {
         var archivedLabel = document.createElement('span');
         archivedLabel.className = 'rubric-date rubric-archived-label';
-        archivedLabel.textContent = 'Archived';
+        archivedLabel.textContent = t('Archived','Naka-archive');
         item.appendChild(archivedLabel);
       }
       var date = document.createElement('span');
@@ -2295,30 +2381,30 @@
         updateBatchPrintTools();
       });
       batchLabel.appendChild(batchBox);
-      batchLabel.appendChild(document.createTextNode('Print'));
+      batchLabel.appendChild(document.createTextNode(t('Print','I-print')));
       item.appendChild(batchLabel);
       var load = document.createElement('button');
       load.type = 'button';
       load.className = 'load-btn';
-      load.textContent = 'Open';
+      load.textContent = t('Open','Buksan');
       load.addEventListener('click', function(){ loadMyRubric(index); });
       item.appendChild(load);
       var dup = document.createElement('button');
       dup.type = 'button';
       dup.className = 'duplicate-btn';
-      dup.textContent = 'Duplicate';
+      dup.textContent = t('Duplicate','Gumawa ng kopya');
       dup.addEventListener('click', function(){ duplicateMyRubric(index); });
       item.appendChild(dup);
       var arch = document.createElement('button');
       arch.type = 'button';
       arch.className = 'archive-btn';
-      arch.textContent = entryArchived(entry) ? 'Unarchive' : 'Archive';
+      arch.textContent = entryArchived(entry) ? t('Unarchive','Ibalik mula sa archive') : t('Archive','I-archive');
       arch.addEventListener('click', function(){ setRubricArchived(index, !entryArchived(entry)); });
       item.appendChild(arch);
       var del = document.createElement('button');
       del.type = 'button';
       del.className = 'delete-btn';
-      del.textContent = 'Delete';
+      del.textContent = t('Delete','Burahin');
       del.addEventListener('click', function(){ deleteMyRubric(index); });
       item.appendChild(del);
       var tagsRow = document.createElement('div');
@@ -2335,7 +2421,7 @@
       tagsInput.setAttribute('aria-label', 'Tags for ' + entryName);
       tagsRow.appendChild(tagsInput);
       var saveTags = document.createElement('button');
-      saveTags.type = 'button'; saveTags.className = 'save-tags-btn'; saveTags.textContent = 'Save tags';
+      saveTags.type = 'button'; saveTags.className = 'save-tags-btn'; saveTags.textContent = t('Save tags','I-save ang mga tag');
       saveTags.addEventListener('click', function(){ saveRubricTags(index, tagsInput); });
       tagsRow.appendChild(saveTags);
       item.appendChild(tagsRow);
@@ -2386,7 +2472,7 @@
     var count = batchSelectedEntries().length;
     var btn = document.getElementById('batchPrintBtn');
     if (btn) {
-      btn.textContent = 'Print selected (' + count + ')';
+      btn.textContent = t('Print selected (','I-print ang pinili (') + count + ')';
       btn.disabled = count === 0;
     }
     var note = document.getElementById('batchPrintNote');
@@ -2691,7 +2777,7 @@
     var btn = document.getElementById('previewBtn');
     if (btn) {
       btn.setAttribute('aria-pressed', previewOn ? 'true' : 'false');
-      btn.textContent = previewOn ? 'Back to editing' : 'Preview before print';
+      btn.textContent = previewOn ? t('Back to editing','Bumalik sa pag-edit') : t('Preview before print','I-preview bago i-print');
     }
     var fields = document.querySelectorAll('input, textarea');
     for (var i = 0; i < fields.length; i++) {
@@ -2766,7 +2852,7 @@
   function applyTheme(dark){
     document.body.classList.toggle('dark', !!dark);
     var btn = document.getElementById('darkModeBtn');
-    if (btn) { btn.textContent = dark ? 'Light mode' : 'Dark mode'; btn.setAttribute('aria-pressed', dark ? 'true' : 'false'); }
+    if (btn) { btn.textContent = dark ? t('Light mode','Mode na maliwanag') : t('Dark mode','Mode na madilim'); btn.setAttribute('aria-pressed', dark ? 'true' : 'false'); }
   }
   function loadTheme(){
     var saved = null;
@@ -2782,6 +2868,7 @@
     try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
   });
   loadTheme();
+  applyLanguage();
   renderTemplateGallery();
   var saveCopyBtn = document.getElementById('saveCopyBtn');
   if (saveCopyBtn) saveCopyBtn.addEventListener('click', saveCopyRubric);
