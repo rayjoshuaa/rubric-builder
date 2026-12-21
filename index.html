@@ -166,6 +166,12 @@
   .bulk-table select{font:inherit;font-size:14px;width:100%;border:1px solid var(--line);border-radius:6px;padding:6px;background:#fff;color:var(--ink)}
   body.dark .bulk-table select{background:#2e2933;color:var(--ink)}
   .bulk-table .bulk-total,.bulk-table .bulk-pct,.bulk-table .bulk-grade{text-align:center;font-weight:bold;white-space:nowrap}
+  .stats-box{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+  .stats-box h3{margin:0 0 8px;font-size:17px}
+  .stats-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .stats-list li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#faf7f0;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+  body.dark .stats-list li{background:#2e2933}
+  .stats-list .stats-avg{font-weight:bold;white-space:nowrap}
   .bulk-remove{font:inherit;font-size:13px;cursor:pointer;background:#fff;color:var(--burgundy);border:1px solid var(--burgundy);border-radius:6px;padding:5px 10px}
   body.dark .bulk-remove{background:#2e2933;color:#f3d27a;border-color:#f3d27a}
   .teacher-notes{margin-top:18px}
@@ -499,6 +505,12 @@
       </table>
     </div>
     <p id="bulkSummary" class="hint" aria-live="polite" style="display:none">How many students are fully graded, and the class average, will show here once you build the table.</p>
+    <div id="rubricStats" class="stats-box" style="display:none">
+      <h3 id="statsHeading">Rubric statistics</h3>
+      <ul id="statsList" class="stats-list" aria-live="polite"></ul>
+      <p id="statsStrongWeak" class="hint" aria-live="polite"></p>
+      <p class="hint no-print" id="statsHint">This box shows the average score for each criterion in the bulk grading table above, with how many students are graded so far — for example, Average 3.5 of 4 (88%). Students you have not graded yet in a criterion are not counted, so blank picks never pull the average down. The numbers update right away as you pick, change or clear levels. The line above naming your strongest criterion and the one that needs most practice can help you decide what to reteach or give more practice in your next lesson.</p>
+    </div>
     <p class="hint no-print" id="bulkHint">Click <strong>Build from class list</strong> to make the table, then pick one level for each student in each criterion column. Each student’s total, percentage and grade update as you pick, and weights and level points count the same way as in grading mode. Use <strong>Add student</strong> for one more blank row, or <strong>Remove</strong> to take a row off. Building again refreshes the names and criterion columns and keeps the picks it can match. Your bulk grades stay in this browser only — they are not saved inside the rubric and are not sent in a sharing link. <strong>Clear bulk grades</strong> removes the whole table.</p>
     <p class="hint no-print" id="importCsvHint">Already have grades in a spreadsheet? Click <strong>Import grades from CSV</strong> and choose a grades file you exported earlier, or one you saved as CSV from Excel or Google Sheets, to bring your students and their picked levels back into the table above. The first row needs to be the header row, with <strong>Student</strong> first and then one column for each criterion. Each cell can hold a level name like Excellent, a level with its points like Excellent (4), or just the points number. Blank cells stay unpicked, so a partly graded student comes back partly graded. The Total, Maximum, % and Grade columns are ignored — they are worked out again here from the levels picked. Importing replaces the table above, and you will be asked to confirm first.</p>
     <p class="hint no-print" id="exportCsvHint">Want these grades in a spreadsheet? Build the table above and grade your students first, then click <strong>Export grades as CSV</strong> to download a file you can open in Excel or Google Sheets. There is one row for each student, with the level picked for every criterion, plus the total, maximum, percentage and grade. A student you have only partly graded still goes in the file, with blanks where no level is picked yet and no grade. The file name comes from your rubric title.</p>
@@ -719,7 +731,7 @@
     saveClassListBtn:'I-save ang listahan ng klase', useStudentBtn:'Gamitin ang mag-aaral na ito',
     bulkHeading:'Pagmamarka ng buong klase', clearBulkBtn:'Burahin ang mga marka ng klase',
     buildBulkBtn:'Buuin mula sa listahan ng klase', addBulkRowBtn:'Magdagdag ng mag-aaral',
-    exportCsvBtn:'I-export ang mga marka bilang CSV', importCsvBtn:'I-import ang mga marka mula sa CSV',
+    exportCsvBtn:'I-export ang mga marka bilang CSV', importCsvBtn:'I-import ang mga marka mula sa CSV', statsHeading:'Estadistika ng rubric',
     addCriterionBtn:'+ Magdagdag ng criterion', addLevelBtn:'+ Magdagdag ng antas',
     clearPicksBtn:'Alisin ang mga pinili', clearSelfBtn:'Alisin ang aking mga pinili',
     clearPeerBtn:'Alisin ang pinili para sa kapwa mag-aaral',
@@ -763,6 +775,7 @@
     if (typeof refreshPickingMode === 'function') refreshPickingMode();
     if (typeof updateScore === 'function') updateScore();
     if (typeof renderMyRubrics === 'function') renderMyRubrics();
+    if (typeof updateBulkTotals === 'function') updateBulkTotals();
     var previewBtn = document.getElementById('previewBtn');
     if (previewBtn) previewBtn.textContent = (typeof previewOn !== 'undefined' && previewOn)
       ? t('Back to editing', 'Bumalik sa pag-edit')
@@ -1773,6 +1786,8 @@
     if (clearBtn) clearBtn.style.display = hasRows ? '' : 'none';
     if (exportBtn) exportBtn.style.display = hasRows ? '' : 'none';
     if (summary) summary.style.display = hasRows ? '' : 'none';
+    var statsBox = document.getElementById('rubricStats');
+    if (statsBox && !hasRows) statsBox.style.display = 'none';
     head.innerHTML = '';
     bulkBody.innerHTML = '';
     if (!hasRows) return;
@@ -1838,9 +1853,62 @@
     });
     updateBulkTotals();
   }
+  function updateRubricStats(levels){
+    var box = document.getElementById('rubricStats');
+    var list = document.getElementById('statsList');
+    var strongWeak = document.getElementById('statsStrongWeak');
+    if (!box || !list) return;
+    var bulkBody = document.getElementById('bulkBody');
+    var rows = bulkBody ? bulkBody.querySelectorAll('tr') : [];
+    if (!rows.length || !bulkCriteria.length) { box.style.display = 'none'; return; }
+    var highest = levels.reduce(function(m, l){ return Math.max(m, l.points); }, 0);
+    var stats = bulkCriteria.map(function(criterion, colIndex){
+      var sum = 0, graded = 0;
+      Array.prototype.forEach.call(rows, function(row){
+        var select = row.querySelectorAll('.bulk-pick')[colIndex];
+        if (!select || select.value === '') return;
+        var level = levels[parseInt(select.value, 10)];
+        if (!level) return;
+        graded++; sum += level.points;
+      });
+      var avg = graded ? sum / graded : null;
+      return {criterion: criterion, graded: graded, total: rows.length, avg: avg,
+        pct: (avg !== null && highest > 0) ? Math.round(avg / highest * 100) : null};
+    });
+    list.innerHTML = '';
+    stats.forEach(function(st){
+      var li = document.createElement('li');
+      var name = document.createElement('span');
+      name.className = 'stats-name';
+      name.textContent = st.criterion + ' (' + st.graded + t(' of ', ' sa ') + st.total + t(' graded', ' ang may marka') + ')';
+      var avgEl = document.createElement('span');
+      avgEl.className = 'stats-avg';
+      avgEl.textContent = st.avg === null
+        ? t('No grades yet', 'Wala pang marka')
+        : t('Average ', 'Karaniwang iskor ') + (Math.round(st.avg * 10) / 10) + t(' of ', ' sa ') + formatPoints(highest) +
+          (st.pct === null ? '' : ' (' + st.pct + '%)');
+      li.appendChild(name); li.appendChild(avgEl); list.appendChild(li);
+    });
+    var gradedStats = stats.filter(function(st){ return st.avg !== null; });
+    if (strongWeak) {
+      if (gradedStats.length >= 2) {
+        var strongest = gradedStats.reduce(function(a, b){ return b.avg > a.avg ? b : a; });
+        var weakest = gradedStats.reduce(function(a, b){ return b.avg < a.avg ? b : a; });
+        strongWeak.textContent = strongest.criterion === weakest.criterion
+          ? t('All graded criteria have the same average so far.', 'Pare-pareho ang karaniwan ng mga criterion na may marka sa ngayon.')
+          : t('Strongest so far: ', 'Pinakamalakas sa ngayon: ') + strongest.criterion +
+            t('. Needs most practice: ', '. Pinakakailangan ng pagsasanay: ') + weakest.criterion + '.';
+      } else {
+        strongWeak.textContent = gradedStats.length === 1
+          ? t('Grade at least one more criterion to compare strongest and weakest.', 'Markahan pa ang kahit isang criterion para maikumpara ang pinakamalakas at pinakamahina.')
+          : t('Pick levels in the table above and the averages will appear here.', 'Pumili ng antas sa talahanayan sa itaas at lalabas dito ang mga karaniwan.');
+      }
+    }
+    box.style.display = '';
+  }
   function updateBulkTotals(){
     var bulkBody = document.getElementById('bulkBody');
-    if (!bulkBody || !bulkBody.children.length) return;
+    if (!bulkBody || !bulkBody.children.length) { updateRubricStats(currentLevels()); return; }
     var levels = currentLevels();
     var rows = body.querySelectorAll('tr');
     var max = parseFloat(document.getElementById('maxScore').textContent) || 0;
@@ -1872,6 +1940,7 @@
       var average = fullyGraded ? Math.round(pctSum / fullyGraded) + '%' : '-';
       summary.textContent = fullyGraded + ' of ' + count + ' students are fully graded so far. Class average for fully graded students: ' + average + '.';
     }
+    updateRubricStats(levels);
   }
   function buildBulkFromClassList(){
     syncBulkFromDom();

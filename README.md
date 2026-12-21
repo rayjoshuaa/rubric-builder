@@ -49,6 +49,18 @@ Tested on 2026-12-16: typed student names one on each line with a repeated name 
 
 Tested on 2026-12-16: saved a class list with a few students, built the bulk table, picked levels for two students and their totals, percentages and grades were right, left one student partly picked and no grade showed yet, checked the summary count and class average, added a student row and typed a name, removed one row, opened the page again and the table was still there, changed a criterion weight and the bulk totals updated, checked the section in dark mode, and checked grading mode still works. No problems found.
 
+## Rubric statistics
+
+Once you build the bulk grading table, a **Rubric statistics** box appears under it, below the class summary. It is a quick picture of how your whole class did on each criterion, so you can see what they have learned well and what still needs work.
+
+- Each criterion gets its own line, with how many students are graded in it so far and the class average for that criterion — for example, "Content Knowledge (2 of 3 graded) — Average 3.5 of 4 (88%)". The average is out of the highest level points, and the percentage is that average as a share of the highest points.
+- Students you have not graded yet in a criterion are not counted. A blank pick never pulls the average down, so you can start grading and trust the numbers even before everyone is done. A criterion with no picks at all says "No grades yet".
+- The numbers update right away as you pick, change or clear levels in the table above — no button to press.
+- Under the list, one line names your **strongest** criterion so far and the one that **needs most practice**. Use it to plan your next lesson: the needs-most-practice criterion is a good choice for reteaching, a worked example, or extra practice, while the strongest one may only need a quick review. If every graded criterion has the same average, the line says so instead.
+- Clearing the bulk grades table hides the statistics box again. In Filipino, the box is headed **Estadistika ng rubric** and the average reads **Karaniwang iskor**.
+
+Tested on 2026-12-21: built the bulk table for three students and the statistics box appeared with every criterion at "No grades yet"; picked levels for two students in one criterion and all three in another, leaving one student blank, and the averages and graded counts were right with the blank student not counted; checked the strongest and needs-most-practice line named the right criteria; cleared a pick and changed another and the numbers updated right away; switched to Filipino and the heading and average label changed too; cleared the bulk table and the box disappeared; and checked dark mode, saving a rubric and the templates gallery still work. No problems found.
+
 ## Export grades as CSV
 
 - Build and grade your table in the **Bulk grading** section first (see above), then click **Export grades as CSV**. The button sits with **Build from class list** and **Add student**, and it appears only while a bulk table exists — clear the table and the button disappears again.

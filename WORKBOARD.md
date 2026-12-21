@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 45 of 48 — Rubric statistics (average score per criterion)
 - **Branch:** `pair/45-rubric-statistics`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added a "Rubric statistics" box under the Bulk grading table. For each criterion it shows how many students are graded so far and the average score for that criterion (for example "Average 3.5 of 4 (88%)"), counting only students with a level picked in that column, so blank picks never pull the average down. Under the list it names the strongest criterion so far and the one that needs most practice. The box updates right away as levels are picked, changed or cleared, hides when the bulk table is cleared, and its heading and average label follow the Language picker (Filipino included). Verified locally: 19 tests pass (hidden before build, per-criterion averages, blank picks not counted, strongest/weakest line, clearing a pick, Filipino labels, clear hides it, grading and save still work).
 - **Rica's part (to do):**
   1. Rewrite the "Draft:" hint in the Rubric statistics box (the statsHint line in index.html) in plain, friendly teacher words: the box shows the average score for each criterion from the bulk grading table above, blank picks are not counted, it updates as you pick levels, and the strongest / needs-most-practice line helps you decide what to reteach. Leave no "Draft:" in the statistics wording.
