@@ -509,7 +509,7 @@
       <h3 id="statsHeading">Rubric statistics</h3>
       <ul id="statsList" class="stats-list" aria-live="polite"></ul>
       <p id="statsStrongWeak" class="hint" aria-live="polite"></p>
-      <p class="hint no-print" id="statsHint">Draft: This shows the average score for each criterion from the bulk grading table above, so you can see which criterion your class did best on and which one needs more practice. Blank picks are not counted. It updates as you pick levels.</p>
+      <p class="hint no-print" id="statsHint">This box shows the average score for each criterion in the bulk grading table above, with how many students are graded so far — for example, Average 3.5 of 4 (88%). Students you have not graded yet in a criterion are not counted, so blank picks never pull the average down. The numbers update right away as you pick, change or clear levels. The line above naming your strongest criterion and the one that needs most practice can help you decide what to reteach or give more practice in your next lesson.</p>
     </div>
     <p class="hint no-print" id="bulkHint">Click <strong>Build from class list</strong> to make the table, then pick one level for each student in each criterion column. Each student’s total, percentage and grade update as you pick, and weights and level points count the same way as in grading mode. Use <strong>Add student</strong> for one more blank row, or <strong>Remove</strong> to take a row off. Building again refreshes the names and criterion columns and keeps the picks it can match. Your bulk grades stay in this browser only — they are not saved inside the rubric and are not sent in a sharing link. <strong>Clear bulk grades</strong> removes the whole table.</p>
     <p class="hint no-print" id="importCsvHint">Already have grades in a spreadsheet? Click <strong>Import grades from CSV</strong> and choose a grades file you exported earlier, or one you saved as CSV from Excel or Google Sheets, to bring your students and their picked levels back into the table above. The first row needs to be the header row, with <strong>Student</strong> first and then one column for each criterion. Each cell can hold a level name like Excellent, a level with its points like Excellent (4), or just the points number. Blank cells stay unpicked, so a partly graded student comes back partly graded. The Total, Maximum, % and Grade columns are ignored — they are worked out again here from the levels picked. Importing replaces the table above, and you will be asked to confirm first.</p>
@@ -1880,12 +1880,12 @@
       var li = document.createElement('li');
       var name = document.createElement('span');
       name.className = 'stats-name';
-      name.textContent = st.criterion + ' (' + st.graded + ' of ' + st.total + ' graded)';
+      name.textContent = st.criterion + ' (' + st.graded + t(' of ', ' sa ') + st.total + t(' graded', ' ang may marka') + ')';
       var avgEl = document.createElement('span');
       avgEl.className = 'stats-avg';
       avgEl.textContent = st.avg === null
         ? t('No grades yet', 'Wala pang marka')
-        : t('Average ', 'Karaniwan ') + (Math.round(st.avg * 10) / 10) + ' of ' + formatPoints(highest) +
+        : t('Average ', 'Karaniwang iskor ') + (Math.round(st.avg * 10) / 10) + t(' of ', ' sa ') + formatPoints(highest) +
           (st.pct === null ? '' : ' (' + st.pct + '%)');
       li.appendChild(name); li.appendChild(avgEl); list.appendChild(li);
     });
