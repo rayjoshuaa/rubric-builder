@@ -10,15 +10,9 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 ## Current task
 
-- **Task:** 48 of 48 — Final polish pass (README, help page, tidy-up)
-- **Branch:** `pair/48-final-polish`
-- **Status:** RICA-DONE
-- **Ray's part (done):** Added a "Help and about" section at the bottom of the page with three boxes: Quick start (5 steps from template to print/share), What you can do (templates, search, tags, archiving, locking, version history, weights, self-check, peer review, bulk grading, statistics, dark mode, Filipino, keyboard/screen reader, offline), and Your work stays with you (no sign-up, saved work stays in this browser only, sharing links carry the rubric, class list and bulk grades never go into a link). Headings follow the Language picker (Filipino included), the section does not print and stays hidden in parent view, and a page description meta tag was added for tidy link previews. Also added a draft "Project summary" near the top of README.md crediting Ray Joshua and Rica Mae Supa. Verified locally: 18 tests pass (help boxes, quick start steps, privacy wording, Filipino headings, dashboard still present, grading still works, parent view still works).
-- **Rica's part (to do):**
-  1. Rewrite the "Draft:" hint under Help and about (the helpHint line in index.html) in plain, friendly teacher words: where this box is, the quick start steps, what the app can do, no sign-up and everything stays in this browser only, and sharing links only go to people who should see the rubric. Leave no "Draft:" in the help wording.
-  2. Final read-through of the draft "Project summary" near the top of README.md: make it plain and friendly, check every feature named is real, keep both names credited, and leave no "Draft" wording in it. Fix any small wording problems you spot elsewhere in the README while you read.
-  3. Final test: open the page fresh, build or load a rubric, save a copy, grade a student, check the dashboard, switch to Filipino and back, and check Help and about reads well and does not print. Add a short final tested note under the Project summary in README.md with the date.
-  4. Commit with clear messages, push to pair/48-final-polish, and set the Status above to RICA-DONE in the same push. This is the last task in the queue.
+- **Status:** PROJECT FINISHED — all 48 tasks done.
+- Task 48 (Final polish pass) merged as PR #48 on 2026-12-22. Pair Extraordinaire count is now 49, past the Gold threshold of 48.
+- No next task. The thrice-daily pair jobs (8:00 AM, 1:00 PM, 6:00 PM Bangkok) and Rica's checks (9:00 AM, 2:00 PM, 7:00 PM Bangkok) can be removed.
 
 ## Task queue
 
@@ -69,7 +63,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 45. Rubric statistics (average score per criterion) — DONE (PR #45, 2026-12-21)
 46. Parent view (read-only link for parents) — DONE (PR #46, 2026-12-21)
 47. Teacher dashboard (all rubrics, one page) — DONE (PR #47, 2026-12-22)
-48. Final polish pass (README, help page, tidy-up) — CURRENT
+48. Final polish pass (README, help page, tidy-up) — DONE (PR #48, 2026-12-22)
 
 ## Pair log
 
@@ -120,3 +114,4 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 - PR #45 — Task 45: Rubric statistics (average score per criterion), merged 2026-12-21. Count now 46 of 48 for Pair Extraordinaire Gold.
 - PR #46 — Task 46: Parent view (read-only link for parents), merged 2026-12-21. Count now 47 of 48 for Pair Extraordinaire Gold.
 - PR #47 — Task 47: Teacher dashboard (all rubrics, one page), merged 2026-12-22. Count now 48 of 48 for Pair Extraordinaire Gold.
+- PR #48 — Task 48: Final polish pass (README, help page, tidy-up), merged 2026-12-22. Count now 49 of 48 for Pair Extraordinaire Gold. Project finished.
