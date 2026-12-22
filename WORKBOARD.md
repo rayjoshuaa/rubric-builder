@@ -10,15 +10,15 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 ## Current task
 
-- **Task:** 47 of 48 — Teacher dashboard (all rubrics, one page)
-- **Branch:** `pair/47-teacher-dashboard`
+- **Task:** 48 of 48 — Final polish pass (README, help page, tidy-up)
+- **Branch:** `pair/48-final-polish`
 - **Status:** RICA-DONE
-- **Ray's part (done):** Added a "Teacher dashboard" section near the top of the page, above the templates. It is a read-only overview of everything saved in this browser: count tiles for saved rubrics, archived, locked, tags, students in the class list, bulk grading progress (for example 1 of 2 students fully graded) and saved versions, quick "Go to" buttons that jump to My Rubrics, templates, class list and bulk grading, and the five most recently saved rubrics (newest first, with saved date, tags, Archived/Locked labels and an Open button that loads that rubric). The dashboard updates by itself when rubrics, the class list, versions or bulk grades change, shows a friendly empty note when nothing is saved yet, follows the Language picker (Filipino included), does not print, and stays hidden in parent view. Verified locally: 30 tests pass (counts, unique tags, bulk progress, newest-first recent list with labels, Open loads the rubric, updates after saving a copy, Filipino labels, empty state, broken saved data, parent view still works, grading still works).
+- **Ray's part (done):** Added a "Help and about" section at the bottom of the page with three boxes: Quick start (5 steps from template to print/share), What you can do (templates, search, tags, archiving, locking, version history, weights, self-check, peer review, bulk grading, statistics, dark mode, Filipino, keyboard/screen reader, offline), and Your work stays with you (no sign-up, saved work stays in this browser only, sharing links carry the rubric, class list and bulk grades never go into a link). Headings follow the Language picker (Filipino included), the section does not print and stays hidden in parent view, and a page description meta tag was added for tidy link previews. Also added a draft "Project summary" near the top of README.md crediting Ray Joshua and Rica Mae Supa. Verified locally: 18 tests pass (help boxes, quick start steps, privacy wording, Filipino headings, dashboard still present, grading still works, parent view still works).
 - **Rica's part (to do):**
-  1. Rewrite the "Draft:" hint under the dashboard (the dashboardHint line in index.html) in plain, friendly teacher words: this box is your overview on one page, what each count means, the Go to buttons jump to each section, recently saved rubrics open with the Open button, everything stays in this browser only, and the numbers update by themselves as you work. Leave no "Draft:" in the dashboard wording.
-  2. Test it: save a copy of a rubric and check the dashboard count and recently saved list update, archive or lock a rubric and check those counts, add students to the class list, grade part of the bulk table and check the progress tile, click a Go to button, and open a rubric from the recently saved list.
-  3. Write a short "Teacher dashboard" guide in README.md: where the dashboard is, what each count tile means, the Go to buttons, the recently saved list with Open, that it updates by itself, and that everything stays in this browser only.
-  4. Commit with clear messages, push to pair/47-teacher-dashboard, and set the Status above to RICA-DONE in the same push.
+  1. Rewrite the "Draft:" hint under Help and about (the helpHint line in index.html) in plain, friendly teacher words: where this box is, the quick start steps, what the app can do, no sign-up and everything stays in this browser only, and sharing links only go to people who should see the rubric. Leave no "Draft:" in the help wording.
+  2. Final read-through of the draft "Project summary" near the top of README.md: make it plain and friendly, check every feature named is real, keep both names credited, and leave no "Draft" wording in it. Fix any small wording problems you spot elsewhere in the README while you read.
+  3. Final test: open the page fresh, build or load a rubric, save a copy, grade a student, check the dashboard, switch to Filipino and back, and check Help and about reads well and does not print. Add a short final tested note under the Project summary in README.md with the date.
+  4. Commit with clear messages, push to pair/48-final-polish, and set the Status above to RICA-DONE in the same push. This is the last task in the queue.
 
 ## Task queue
 
@@ -68,8 +68,8 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 44. Multi-language UI (English / Filipino) — DONE (PR #44, 2026-12-21)
 45. Rubric statistics (average score per criterion) — DONE (PR #45, 2026-12-21)
 46. Parent view (read-only link for parents) — DONE (PR #46, 2026-12-21)
-47. Teacher dashboard (all rubrics, one page) — CURRENT
-48. Final polish pass (README, help page, tidy-up)
+47. Teacher dashboard (all rubrics, one page) — DONE (PR #47, 2026-12-22)
+48. Final polish pass (README, help page, tidy-up) — CURRENT
 
 ## Pair log
 
@@ -119,3 +119,4 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 - PR #44 — Task 44: Multi-language UI (English / Filipino), merged 2026-12-21. Count now 45 of 48 for Pair Extraordinaire Gold.
 - PR #45 — Task 45: Rubric statistics (average score per criterion), merged 2026-12-21. Count now 46 of 48 for Pair Extraordinaire Gold.
 - PR #46 — Task 46: Parent view (read-only link for parents), merged 2026-12-21. Count now 47 of 48 for Pair Extraordinaire Gold.
+- PR #47 — Task 47: Teacher dashboard (all rubrics, one page), merged 2026-12-22. Count now 48 of 48 for Pair Extraordinaire Gold.
