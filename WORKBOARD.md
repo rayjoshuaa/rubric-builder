@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 47 of 48 — Teacher dashboard (all rubrics, one page)
 - **Branch:** `pair/47-teacher-dashboard`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added a "Teacher dashboard" section near the top of the page, above the templates. It is a read-only overview of everything saved in this browser: count tiles for saved rubrics, archived, locked, tags, students in the class list, bulk grading progress (for example 1 of 2 students fully graded) and saved versions, quick "Go to" buttons that jump to My Rubrics, templates, class list and bulk grading, and the five most recently saved rubrics (newest first, with saved date, tags, Archived/Locked labels and an Open button that loads that rubric). The dashboard updates by itself when rubrics, the class list, versions or bulk grades change, shows a friendly empty note when nothing is saved yet, follows the Language picker (Filipino included), does not print, and stays hidden in parent view. Verified locally: 30 tests pass (counts, unique tags, bulk progress, newest-first recent list with labels, Open loads the rubric, updates after saving a copy, Filipino labels, empty state, broken saved data, parent view still works, grading still works).
 - **Rica's part (to do):**
   1. Rewrite the "Draft:" hint under the dashboard (the dashboardHint line in index.html) in plain, friendly teacher words: this box is your overview on one page, what each count means, the Go to buttons jump to each section, recently saved rubrics open with the Open button, everything stays in this browser only, and the numbers update by themselves as you work. Leave no "Draft:" in the dashboard wording.

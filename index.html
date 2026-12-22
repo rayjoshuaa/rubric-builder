@@ -311,6 +311,16 @@
   .parent-bar strong{font-size:16px}
   .parent-bar span{flex:1;min-width:200px;font-size:14px}
   .parent-bar button{font:inherit;font-size:14px;cursor:pointer;background:#fff;color:var(--burgundy);border:none;border-radius:8px;padding:8px 14px}
+  .dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+  .dashboard-tile{border:1px solid #d8d2c4;border-radius:10px;padding:10px 12px;background:#fbf9f4}
+  body.dark .dashboard-tile{background:#26282f;border-color:#3a3d47}
+  .dashboard-tile strong{display:block;font-size:1.5rem;line-height:1.2}
+  .dashboard-tile span{font-size:.85rem;opacity:.85}
+  .dashboard-jump{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .dashboard-recent{list-style:none;margin:8px 0;padding:0}
+  .dashboard-recent li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #e6e0d2}
+  body.dark .dashboard-recent li{border-bottom-color:#3a3d47}
+  .dashboard-recent .rubric-date{opacity:.75;font-size:.85rem}
   body.parent-view .parent-bar{display:flex}
   body.parent-view{background:#fff}
   body.parent-view .no-print{display:none !important}
@@ -435,6 +445,18 @@
   <div class="no-print" id="parentRow" style="display:none;margin:8px 0"><input type="text" id="parentLinkField" readonly aria-label="Parent view link" style="width:100%;box-sizing:border-box;padding:8px"></div>
   <div class="no-print" id="shareRow" style="display:none;margin:8px 0"><input type="text" id="shareLinkField" readonly aria-label="Sharing link" style="width:100%;box-sizing:border-box;padding:8px"></div>
   <p id="saveNote" class="save-note no-print" aria-live="polite"></p>
+  <section class="card no-print" aria-label="Teacher dashboard" id="dashboardSection">
+    <div class="rubrics-head">
+      <h2 id="dashboardHeading">Teacher dashboard</h2>
+    </div>
+    <p id="dashboardEmpty" class="rubrics-empty">Nothing here yet. Save a copy of a rubric in My Rubrics below and your dashboard will start filling up.</p>
+    <div class="dashboard-grid" id="dashboardGrid"></div>
+    <div class="dashboard-jump" id="dashboardJump"></div>
+    <h3 id="dashboardRecentHeading">Recently saved rubrics</h3>
+    <ul class="dashboard-recent" id="dashboardRecent"></ul>
+    <p class="hint" id="dashboardHint">This is your overview on one page, so you can see everything at a glance. The boxes count your <strong>saved rubrics</strong> that are not archived, your <strong>archived</strong> and <strong>locked</strong> rubrics, the different <strong>tags</strong> you use, the <strong>students in your class list</strong>, how many students are <strong>fully graded</strong> in bulk grading, and your <strong>saved versions</strong>. Click a <strong>Go to</strong> button to jump straight to My Rubrics, the templates, your class list or bulk grading. Under <strong>Recently saved rubrics</strong>, click <strong>Open</strong> next to one of your five newest rubrics to load it. Everything counted here stays in this browser only, and the numbers update by themselves as you work — there is nothing to press or refresh.</p>
+  </section>
+
   <section class="card no-print" aria-label="Templates" id="templatesSection">
     <div class="template-row">
       <strong id="templatesHeading">Start from a template</strong>
@@ -444,7 +466,7 @@
   </section>
 
 
-  <section class="card no-print" aria-label="My rubrics">
+  <section class="card no-print" aria-label="My rubrics" id="myRubricsSection">
     <div class="rubrics-head">
       <h2 id="myRubricsHeading">My Rubrics</h2>
       <button type="button" id="saveCopyBtn">Save a copy of this rubric</button>
@@ -487,7 +509,7 @@
     <p class="hint" id="historyHint">Changed your mind? Every time you click <strong>Save rubric</strong> at the top of the page, a version of your rubric is kept here, newest first — up to 20 versions, in this browser only. Click <strong>Restore</strong> to bring an older version back onto the page, <strong>Delete</strong> to remove one version, or <strong>Clear history</strong> to remove them all.</p>
   </section>
 
-  <section class="card no-print" aria-label="Class list">
+  <section class="card no-print" aria-label="Class list" id="classListSection">
     <div class="rubrics-head">
       <h2 id="classListHeading">Class list</h2>
       <button type="button" id="clearClassListBtn" style="display:none">Clear class list</button>
@@ -509,7 +531,7 @@
     <p class="hint" id="classListHint">Save your class once, then choose a name from the list each time instead of typing it again. The chosen name goes into the Student name box above the grid, so it shows with the score and prints with the rubric. Your class list stays in this browser only — it is not saved inside the rubric and is not sent in a sharing link, so your students' names stay with you. Click Remove next to a name to take one student off the list, or Clear class list to remove everyone.</p>
   </section>
 
-  <section class="card" aria-label="Bulk grading">
+  <section class="card" aria-label="Bulk grading" id="bulkSection">
     <div class="rubrics-head">
       <h2 id="bulkHeading">Bulk grading</h2>
       <button type="button" id="clearBulkBtn" class="no-print" style="display:none">Clear bulk grades</button>
@@ -748,6 +770,7 @@
     shareLinkBtn:'Kopyahin ang link para ibahagi', parentViewBtn:'Kopyahin ang link para sa magulang',
     parentBarTitle:'Tingin ng magulang', parentBarText:'Ito ay read-only na kopya ng rubric. Walang mababago rito.', parentPrintBtn:'I-print ito', languageLabel:'Wika',
     previewPrintBtn:'I-print ito', previewExitBtn:'Bumalik sa pag-edit',
+    dashboardHeading:'Dashboard ng guro', dashboardRecentHeading:'Mga kamakailang na-save na rubric',
     templatesHeading:'Magsimula gamit ang template', myRubricsHeading:'Mga Rubric Ko',
     saveCopyBtn:'I-save ang kopya ng rubric na ito', clearRubricSearchBtn:'Burahin ang paghahanap',
     batchSelectAllBtn:'Piliin lahat', batchClearBtn:'Alisin ang pinili',
@@ -800,6 +823,7 @@
     if (typeof refreshPickingMode === 'function') refreshPickingMode();
     if (typeof updateScore === 'function') updateScore();
     if (typeof renderMyRubrics === 'function') renderMyRubrics();
+    if (typeof renderDashboard === 'function') renderDashboard();
     if (typeof updateBulkTotals === 'function') updateBulkTotals();
     var previewBtn = document.getElementById('previewBtn');
     if (previewBtn) previewBtn.textContent = (typeof previewOn !== 'undefined' && previewOn)
@@ -1561,6 +1585,7 @@
   }
   function writeVersionHistory(list){
     try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list)); } catch (e) {}
+    if (typeof renderDashboard === 'function') renderDashboard();
   }
   function addVersionToHistory(data){
     var list = readVersionHistory();
@@ -1655,6 +1680,7 @@
   }
   function writeClassList(names){
     try { localStorage.setItem(CLASS_LIST_KEY, JSON.stringify(cleanClassNames(names))); } catch (e) {}
+    if (typeof renderDashboard === 'function') renderDashboard();
   }
   function parseClassListInput(text){
     return cleanClassNames(String(text || '').split(/[\n,;]+/));
@@ -1783,6 +1809,7 @@
   function writeBulkGrades(){
     try {
       localStorage.setItem(BULK_KEY, JSON.stringify({criteria: bulkCriteria, students: bulkStudents}));
+      if (typeof renderDashboard === 'function') renderDashboard();
     } catch (e) {}
   }
   function syncBulkFromDom(){
@@ -2344,6 +2371,7 @@
   }
   function writeMyRubrics(list){
     try { localStorage.setItem(LIST_KEY, JSON.stringify(list)); } catch (e) {}
+    if (typeof renderDashboard === 'function') renderDashboard();
   }
   function rubricSearchQuery(){
     var input = document.getElementById('rubricSearchInput');
@@ -2411,6 +2439,119 @@
     if (note) note.textContent = archived
       ? 'Archived "' + (entry.name || 'Untitled rubric') + '". Tick "Show archived rubrics" to see it again.'
       : 'Unarchived "' + (entry.name || 'Untitled rubric') + '". It is back in My Rubrics.';
+  }
+
+  // Task 47: teacher dashboard (all rubrics, one page). A read-only
+  // overview at the top of the page: counts of saved / archived / locked
+  // rubrics and tags, class list size, bulk grading progress, saved
+  // versions, quick jump buttons to each section, and the five most
+  // recently saved rubrics with Open buttons. It only reads what is
+  // already saved in this browser and re-renders whenever My Rubrics,
+  // the class list, version history or bulk grades change.
+  function renderDashboard(){
+    var grid = document.getElementById('dashboardGrid');
+    var recent = document.getElementById('dashboardRecent');
+    var jump = document.getElementById('dashboardJump');
+    var empty = document.getElementById('dashboardEmpty');
+    if (!grid || !recent || !jump) return;
+    var list = readMyRubrics();
+    var active = list.filter(function(e){ return !entryArchived(e); });
+    var archived = list.length - active.length;
+    var locked = list.filter(function(e){ return e.data && e.data.locked === true; }).length;
+    var tagSeen = {}, tagCount = 0;
+    list.forEach(function(e){ entryTags(e).forEach(function(tag){
+      var key = tag.toLowerCase();
+      if (!tagSeen[key]) { tagSeen[key] = true; tagCount++; }
+    }); });
+    var students = (typeof readClassList === 'function') ? readClassList().length : 0;
+    var versions = (typeof readVersionHistory === 'function') ? readVersionHistory().length : 0;
+    var bulkTotal = (typeof bulkStudents !== 'undefined') ? bulkStudents.length : 0;
+    var bulkDone = 0;
+    if (bulkTotal && typeof bulkCriteria !== 'undefined' && bulkCriteria.length) {
+      bulkStudents.forEach(function(st){
+        var picks = (st && st.picks) || [];
+        var full = bulkCriteria.every(function(_, i){ return typeof picks[i] === 'number'; });
+        if (full) bulkDone++;
+      });
+    }
+    if (empty) empty.style.display = list.length ? 'none' : '';
+    var tiles = [
+      [String(active.length), t('Saved rubrics', 'Mga na-save na rubric')],
+      [String(archived), t('Archived', 'Naka-archive')],
+      [String(locked), t('Locked', 'Naka-lock')],
+      [String(tagCount), t('Tags', 'Mga tag')],
+      [String(students), t('Students in class list', 'Mga mag-aaral sa listahan ng klase')],
+      [bulkTotal ? bulkDone + ' of ' + bulkTotal : '0', t('Students fully graded (bulk)', 'Mga mag-aaral na kumpleto ang marka (bulk)')],
+      [String(versions), t('Saved versions', 'Mga na-save na bersyon')]
+    ];
+    grid.innerHTML = '';
+    tiles.forEach(function(tile){
+      var div = document.createElement('div');
+      div.className = 'dashboard-tile';
+      var strong = document.createElement('strong');
+      strong.textContent = tile[0];
+      var span = document.createElement('span');
+      span.textContent = tile[1];
+      div.appendChild(strong); div.appendChild(span);
+      grid.appendChild(div);
+    });
+    jump.innerHTML = '';
+    [[t('Go to My Rubrics', 'Pumunta sa Mga Rubric Ko'), 'myRubricsSection'],
+     [t('Go to templates', 'Pumunta sa mga template'), 'templatesSection'],
+     [t('Go to class list', 'Pumunta sa listahan ng klase'), 'classListSection'],
+     [t('Go to bulk grading', 'Pumunta sa pagmamarka ng buong klase'), 'bulkSection']
+    ].forEach(function(item){
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.textContent = item[0];
+      btn.addEventListener('click', function(){
+        var target = document.getElementById(item[1]);
+        if (target && target.scrollIntoView) target.scrollIntoView({behavior: 'smooth', block: 'start'});
+      });
+      jump.appendChild(btn);
+    });
+    var sorted = list.map(function(entry, i){ return {entry: entry, index: i}; })
+      .sort(function(a, b){
+        return String(b.entry.savedAt || '') < String(a.entry.savedAt || '') ? -1 : 1;
+      }).slice(0, 5);
+    recent.innerHTML = '';
+    if (!sorted.length) {
+      var li0 = document.createElement('li');
+      li0.textContent = t('No saved rubrics yet.', 'Wala pang na-save na rubric.');
+      recent.appendChild(li0);
+    }
+    sorted.forEach(function(item){
+      var entry = item.entry;
+      var li = document.createElement('li');
+      var name = document.createElement('strong');
+      name.textContent = entry.name || 'Untitled rubric';
+      li.appendChild(name);
+      if (entry.savedAt) {
+        var date = document.createElement('span');
+        date.className = 'rubric-date';
+        date.textContent = t('Saved ', 'Na-save ') + formatSaveTime(entry.savedAt);
+        li.appendChild(date);
+      }
+      entryTags(entry).forEach(function(tag){
+        var label = document.createElement('span');
+        label.className = 'rubric-date'; label.textContent = tag;
+        li.appendChild(label);
+      });
+      if (entryArchived(entry)) {
+        var arch = document.createElement('span');
+        arch.className = 'rubric-date'; arch.textContent = t('Archived', 'Naka-archive');
+        li.appendChild(arch);
+      }
+      if (entry.data && entry.data.locked === true) {
+        var lock = document.createElement('span');
+        lock.className = 'rubric-date'; lock.textContent = t('Locked', 'Naka-lock');
+        li.appendChild(lock);
+      }
+      var open = document.createElement('button');
+      open.type = 'button'; open.textContent = t('Open', 'Buksan');
+      open.addEventListener('click', function(){ loadMyRubric(item.index); });
+      li.appendChild(open);
+      recent.appendChild(li);
+    });
   }
   function renderMyRubrics(){
     var list = readMyRubrics();
@@ -3100,6 +3241,7 @@
     bulkBodyEl.addEventListener('input', function(){ syncBulkFromDom(); writeBulkGrades(); });
   }
   loadBulkGrades();
+  renderDashboard();
   if (parentViewOn) enterParentView();
 
   // Task 43: offline support. A service worker (sw.js) keeps a copy of
