@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#7b1e2b">
+<meta name="description" content="Rubric Builder is a free rubric maker for teachers: build, grade, print and share rubrics in your browser, with templates, bulk grading and a teacher dashboard. No sign-up, and your work stays in your browser.">
 <title>Rubric Builder — a general rubric maker for teachers</title>
 <style>
   :root{
@@ -175,6 +176,14 @@
   .bulk-remove{font:inherit;font-size:13px;cursor:pointer;background:#fff;color:var(--burgundy);border:1px solid var(--burgundy);border-radius:6px;padding:5px 10px}
   body.dark .bulk-remove{background:#2e2933;color:#f3d27a;border-color:#f3d27a}
   .teacher-notes{margin-top:18px}
+  .help-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:14px}
+  .help-box{border:1px solid var(--line);border-radius:8px;padding:14px;background:#faf7f0}
+  body.dark .help-box{background:#2e2933}
+  .help-box h3{margin:0 0 8px;font-size:16px;color:var(--burgundy)}
+  body.dark .help-box h3{color:#f3d27a}
+  .help-box ul,.help-box ol{margin:0;padding-left:20px;line-height:1.55;font-size:14px}
+  .help-box li{margin-bottom:6px}
+
   .lock-status{background:#fdf3d7;border:1px solid var(--gold);border-radius:8px;padding:10px 14px;font-weight:600}
   body.dark .lock-status{background:#3a3320;color:var(--ink)}
   body.locked .remove-btn,body.locked .drag-handle,body.locked .width-tools{opacity:.35}
@@ -747,6 +756,42 @@
     <p class="hint no-print">The maximum score is the highest level points times the weights of all the criteria added together (with every weight at 1, that is the number of criteria times the highest level points). Change any points box and it updates right away. Use + Add criterion to add a row and + Add level to add a column. Each row and column has its own Remove button, and at least one row and one column always stay. Each row has a comment box under its name for a short note about this student on that criterion — it prints with the rubric and is saved with it.</p>
   </section>
 
+  <section class="card no-print" aria-label="Help and about" id="helpSection">
+    <div class="rubrics-head">
+      <h2 id="helpHeading">Help and about</h2>
+    </div>
+    <div class="help-grid">
+      <div class="help-box">
+        <h3 id="helpStartHeading">Quick start</h3>
+        <ol>
+          <li>Start from a template above, or type straight into the rubric grid.</li>
+          <li>Name your criteria, write what each level looks like, and set the points.</li>
+          <li>Click <strong>Save rubric</strong>, then save a copy in <strong>My Rubrics</strong> to keep it for next time.</li>
+          <li>Grade with <strong>Grading mode</strong>, or grade the whole class in <strong>Bulk grading</strong>.</li>
+          <li><strong>Print</strong> it, <strong>Export as PDF</strong>, or copy a sharing or parent view link.</li>
+        </ol>
+      </div>
+      <div class="help-box">
+        <h3 id="helpFeaturesHeading">What you can do</h3>
+        <ul>
+          <li>Templates, search, tags, archiving, locking and version history for your rubrics.</li>
+          <li>Weighted criteria, custom level names, scoring guides and comments.</li>
+          <li>Student self-check, peer review, class list, bulk grading and class statistics.</li>
+          <li>Dark mode, Filipino language, keyboard and screen reader support, and offline use after your first visit.</li>
+        </ul>
+      </div>
+      <div class="help-box">
+        <h3 id="helpPrivacyHeading">Your work stays with you</h3>
+        <ul>
+          <li>No sign-up and no account. Saved rubrics, your class list and grades stay in this browser only.</li>
+          <li>Sharing and parent view links carry the rubric in the link itself, so only send them to people who should see that rubric.</li>
+          <li>Your class list and bulk grades are never put into a sharing or parent view link.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="hint" id="helpHint">New here? This Help and about box sits at the bottom of the page, so you can come back to it any time. Follow the Quick start steps above to go from a template to a finished rubric, and use What you can do as a reminder of everything Rubric Builder can help with, from saving and searching your rubrics to grading the whole class. There is no sign-up and no account to make — your saved rubrics, class list and grades stay in this browser only. Sharing and parent view links carry the rubric in the link itself, so only send them to people who should see that rubric.</p>
+  </section>
+
   </main>
   <footer class="app" id="appFooter">Rubric Builder — made by Ray Joshua and Rica Mae Supa, for teachers everywhere.</footer>
 
@@ -771,6 +816,7 @@
     parentBarTitle:'Tingin ng magulang', parentBarText:'Ito ay read-only na kopya ng rubric. Walang mababago rito.', parentPrintBtn:'I-print ito', languageLabel:'Wika',
     previewPrintBtn:'I-print ito', previewExitBtn:'Bumalik sa pag-edit',
     dashboardHeading:'Dashboard ng guro', dashboardRecentHeading:'Mga kamakailang na-save na rubric',
+    helpHeading:'Tulong at tungkol dito', helpStartHeading:'Mabilisang simula', helpFeaturesHeading:'Ano ang maaari mong gawin', helpPrivacyHeading:'Mananatili sa iyo ang iyong gawain',
     templatesHeading:'Magsimula gamit ang template', myRubricsHeading:'Mga Rubric Ko',
     saveCopyBtn:'I-save ang kopya ng rubric na ito', clearRubricSearchBtn:'Burahin ang paghahanap',
     batchSelectAllBtn:'Piliin lahat', batchClearBtn:'Alisin ang pinili',

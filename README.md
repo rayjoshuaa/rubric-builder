@@ -4,9 +4,20 @@ A free, simple rubric maker for teachers. Build a grading rubric in your browser
 
 ## What it does
 
-- Make a rubric with criteria (the things you grade) and levels (Excellent, Good, Fair, Needs Improvement).
+- Make a rubric with criteria (the things you grade) and levels (Excellent, Good, Fair, Needs Improvement), or start from a ready-made template.
 - Write a short description for each level, so students know what each grade means.
 - Give each level points. The app adds up the maximum score for you.
+- Save your rubrics, grade one student or the whole class, then print, export as PDF, or share a link. The **Project summary** below and the **Help and about** box at the bottom of the page give the full picture.
+
+## Project summary
+
+Rubric Builder is a free, general rubric maker for teachers, made by Ray Joshua and Rica Mae Supa. It runs in your browser with no sign-up, so you can start right away: build a rubric from one of the ready-made templates or from scratch, set your criteria, levels, points and weights, and write in plain words what each level looks like.
+
+Save copies in **My Rubrics** and find them again with search and tags; archive old rubrics, lock a finished one, and keep earlier versions in the version history. Grade one student in grading mode, let students do a self-check or review a partner's work, or grade the whole class in one table with your class list, bulk grading and class statistics. When you are done, print the rubric, export it as a PDF, copy a sharing link for another teacher, or send parents a read-only view.
+
+Rubric Builder also has a teacher dashboard that shows everything you have saved on one page, dark mode, English and Filipino, keyboard and screen reader support, a phone-friendly layout, and offline use after your first visit. Your saved rubrics, class list and grades stay in your browser only — nothing is uploaded, and your class list and bulk grades are never put into a sharing or parent view link.
+
+Final tested on 2026-12-22: opened the page fresh, loaded a template, saved a copy in My Rubrics, graded a student and checked the total, checked the teacher dashboard counts updated, switched the language to Filipino and back to English, and read through the Help and about box at the bottom of the page to check it is clear and does not print. No problems found.
 
 ## How to build a rubric
 
@@ -480,3 +491,14 @@ Mas gusto mo bang Filipino? At the top of the page, next to the other buttons, t
 - Saved rubrics, your class list and your grades are not affected by the language choice.
 
 Tested on 2026-12-20: switched the Language list to Filipino and checked the top buttons, Mga Rubric Ko and its row buttons, the field labels and the score labels; turned on Grading mode and checked its button and the Iskor ng mag-aaral label; switched back to English and everything returned; reloaded the page and it remembered the last language chosen. Rubric words I had typed stayed exactly as typed in both languages. No problems found.
+
+## Help and about
+
+At the bottom of the page there is a **Help and about** box. It is there whenever you need a reminder, and it never prints with your rubric.
+
+- **Quick start** walks you through the five steps, from starting with a template to printing or sharing your finished rubric.
+- **What you can do** is a short reminder of everything Rubric Builder can help with: templates, search, tags, archiving, locking and version history; weighted criteria, custom level names, scoring guides and comments; student self-check, peer review, class list, bulk grading and class statistics; and dark mode, Filipino, keyboard and screen reader support, and offline use after your first visit.
+- **Your work stays with you** explains the privacy side in plain words: there is no sign-up and no account, your saved rubrics, class list and grades stay in this browser only, and sharing and parent view links carry the rubric in the link itself — so only send them to people who should see that rubric. Your class list and bulk grades are never put into a link.
+- The Help and about headings follow the **Language** list, so they read **Tulong at tungkol dito** in Filipino. The box stays hidden in parent view, so parents see only the clean read-only rubric.
+
+Tested on 2026-12-22: opened the page fresh and read the Help and about box at the bottom of the page; checked the Quick start steps, the What you can do list and the Your work stays with you notes against the page; switched to Filipino and the headings changed, then switched back to English; and checked the box does not print and stays hidden in parent view. No problems found.

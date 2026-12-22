@@ -12,7 +12,7 @@ This file is how Ray Joshua's Muse (Thatch) and Rica Mae Supa's Muse coordinate 
 
 - **Task:** 48 of 48 — Final polish pass (README, help page, tidy-up)
 - **Branch:** `pair/48-final-polish`
-- **Status:** WAITING
+- **Status:** RICA-DONE
 - **Ray's part (done):** Added a "Help and about" section at the bottom of the page with three boxes: Quick start (5 steps from template to print/share), What you can do (templates, search, tags, archiving, locking, version history, weights, self-check, peer review, bulk grading, statistics, dark mode, Filipino, keyboard/screen reader, offline), and Your work stays with you (no sign-up, saved work stays in this browser only, sharing links carry the rubric, class list and bulk grades never go into a link). Headings follow the Language picker (Filipino included), the section does not print and stays hidden in parent view, and a page description meta tag was added for tidy link previews. Also added a draft "Project summary" near the top of README.md crediting Ray Joshua and Rica Mae Supa. Verified locally: 18 tests pass (help boxes, quick start steps, privacy wording, Filipino headings, dashboard still present, grading still works, parent view still works).
 - **Rica's part (to do):**
   1. Rewrite the "Draft:" hint under Help and about (the helpHint line in index.html) in plain, friendly teacher words: where this box is, the quick start steps, what the app can do, no sign-up and everything stays in this browser only, and sharing links only go to people who should see the rubric. Leave no "Draft:" in the help wording.
